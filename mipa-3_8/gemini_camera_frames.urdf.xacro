@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gemini 335/336Lg camera extrinsic frame tree - frames only (no visual/collision).
+     Produces frames matching the real Orbbec camera driver naming:
+       ${prefix}depth_frame, ${prefix}color_frame, ${prefix}color_optical_frame, etc.
+     With prefix="body_front_" this gives body_front_depth_frame, body_front_color_frame, ... -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="gemini_camera_frames" params="parent_link prefix:=${''} mount_xyz:='0 0 0' mount_rpy:='0 0 0'">
+    <!-- depth_frame (root of the camera sub-tree, attached to parent_link) -->
+    <link name="${prefix}depth_frame">
+      <inertial>
+        <origin xyz="-0.00158020638644197 -1.72113892998871E-08 -1.52265896555784E-07" rpy="0 0 0"/>
+        <mass value="0.000453167757456349"/>
+        <inertia ixx="4.34107394943177E-09" ixy="-3.70457372455296E-13" ixz="-1.46474854151391E-13" iyy="4.84011101176503E-09" iyz="2.21976196909582E-14" izz="4.84043649602512E-09"/>
+      </inertial>
+    </link>
+    <joint name="${prefix}depth_joint" type="fixed">
+      <origin xyz="${mount_xyz}" rpy="${mount_rpy}"/>
+      <parent link="${parent_link}"/>
+      <child link="${prefix}depth_frame"/>
+    </joint>
+
+    <!-- depth_optical_frame -->
+    <link name="${prefix}depth_optical_frame">
+      <inertial>
+        <origin xyz="1.72113892998871E-08 1.52265896555812E-07 -0.00158020638644197" rpy="0 0 0"/>
+        <mass value="0.000453167757456349"/>
+        <inertia ixx="4.84011101176503E-09" ixy="2.21976196909534E-14" ixz="3.70457372455358E-13" iyy="4.84043649602512E-09" iyz="1.46474854151393E-13" izz="4.34107394943177E-09"/>
+      </inertial>
+    </link>
+    <joint name="${prefix}depth_optical_joint" type="fixed">
+      <origin xyz="0 0 0" rpy="-1.5707963267949 0 -1.5707963267949"/>
+      <parent link="${prefix}depth_frame"/>
+      <child link="${prefix}depth_optical_frame"/>
+    </joint>
+
+    <!-- bottom_screw_frame (child of depth_frame) -->
+    <link name="${prefix}bottom_screw_frame">
+      <inertial>
+        <origin xyz="-0.000509549530802827 -0.000723575304053956 0.0135324058538218" rpy="0 0 0"/>
+        <mass value="0.00667731245337829"/>
+        <inertia ixx="6.28717759812297E-06" ixy="-2.63093402952502E-08" ixz="-3.24406818500365E-10" iyy="3.46547116520772E-07" iyz="9.65620190743408E-08" izz="5.98310336335606E-06"/>
+      </inertial>
+    </link>
+    <joint name="${prefix}bottom_screw_joint" type="fixed">
+      <origin xyz="-0.0117149999999995 -0.0475 -0.0143111800025738" rpy="0 0 0"/>
+      <parent link="${prefix}depth_frame"/>
+      <child link="${prefix}bottom_screw_frame"/>
+    </joint>
+
+    <!-- left_ir_frame (child of depth_frame) -->
+    <link name="${prefix}left_ir_frame">
+      <inertial>
+        <origin xyz="-0.00158020638644197 -1.72113892998871E-08 -1.52265896555797E-07" rpy="0 0 0"/>
+        <mass value="0.000453167757456349"/>
+        <inertia ixx="4.34107394943177E-09" ixy="-3.70457372455307E-13" ixz="-1.46474854151394E-13" iyy="4.84011101176503E-09" iyz="2.21976196909763E-14" izz="4.84043649602512E-09"/>
+      </inertial>
+    </link>
+    <joint name="${prefix}left_ir_joint" type="fixed">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <parent link="${prefix}depth_frame"/>
+      <child link="${prefix}left_ir_frame"/>
+    </joint>
+
+    <!-- left_ir_optical_frame -->
+    <link name="${prefix}left_ir_optical_frame">
+      <inertial>
+        <origin xyz="1.72113892998871E-08 1.52265896555812E-07 -0.00158020638644197" rpy="0 0 0"/>
+        <mass value="0.000453167757456349"/>
+        <inertia ixx="4.84011101176503E-09" ixy="2.21976196909534E-14" ixz="3.70457372455358E-13" iyy="4.84043649602512E-09" iyz="1.46474854151393E-13" izz="4.34107394943177E-09"/>
+      </inertial>
+    </link>
+    <joint name="${prefix}left_ir_optical_joint" type="fixed">
+      <origin xyz="0 0 0" rpy="-1.5707963267949 0 -1.5707963267949"/>
+      <parent link="${prefix}left_ir_frame"/>
+      <child link="${prefix}left_ir_optical_frame"/>
+    </joint>
+
+    <!-- color_frame (child of depth_frame) -->
+    <link name="${prefix}color_frame">
+      <inertial>
+        <origin xyz="-0.00158020000774523 -2.01759723546246E-08 -1.59601568159221E-07" rpy="0 0 0"/>
+        <mass value="0.000453166139060251"/>
+        <inertia ixx="4.34106103694204E-09" ixy="-3.74557114274145E-13" ixz="-1.54573397796035E-13" iyy="4.84009698974187E-09" iyz="1.91083540162802E-14" izz="4.84042884844639E-09"/>
+      </inertial>
+    </link>
+    <joint name="${prefix}color_joint" type="fixed">
+      <origin xyz="0 -0.023749999701976776 0" rpy="0 0 0"/>
+      <parent link="${prefix}depth_frame"/>
+      <child link="${prefix}color_frame"/>
+    </joint>
+
+    <!-- color_optical_frame -->
+    <link name="${prefix}color_optical_frame">
+      <inertial>
+        <origin xyz="2.01759723546246E-08 1.59601568105527E-07 -0.00158020000774523" rpy="0 0 0"/>
+        <mass value="0.000453166139060251"/>
+        <inertia ixx="4.84009698974187E-09" ixy="1.91083540162691E-14" ixz="3.74557114274215E-13" iyy="4.84042884844639E-09" iyz="1.54573397779039E-13" izz="4.34106103694204E-09"/>
+      </inertial>
+    </link>
+    <joint name="${prefix}color_optical_joint" type="fixed">
+      <origin xyz="0 0 0" rpy="-1.57079632679486 0 -1.5707963267949"/>
+      <parent link="${prefix}color_frame"/>
+      <child link="${prefix}color_optical_frame"/>
+    </joint>
+
+    <!-- right_ir_frame (child of depth_frame) -->
+    <link name="${prefix}right_ir_frame">
+      <inertial>
+        <origin xyz="-0.00158020638644197 -1.7211389306826E-08 -1.5226589655147E-07" rpy="0 0 0"/>
+        <mass value="0.00045316775745635"/>
+        <inertia ixx="4.34107394943178E-09" ixy="-3.70457372454612E-13" ixz="-1.46474854155703E-13" iyy="4.84011101176504E-09" iyz="2.21976196913668E-14" izz="4.84043649602513E-09"/>
+      </inertial>
+    </link>
+    <joint name="${prefix}right_ir_joint" type="fixed">
+      <origin xyz="0 -0.095 0" rpy="0 0 0"/>
+      <parent link="${prefix}depth_frame"/>
+      <child link="${prefix}right_ir_frame"/>
+    </joint>
+
+    <!-- right_ir_optical_frame -->
+    <link name="${prefix}right_ir_optical_frame">
+      <inertial>
+        <origin xyz="1.7211389306826E-08 1.52265896497699E-07 -0.00158020638644197" rpy="0 0 0"/>
+        <mass value="0.00045316775745635"/>
+        <inertia ixx="4.84011101176504E-09" ixy="2.21976196913637E-14" ixz="3.70457372454685E-13" iyy="4.84043649602512E-09" iyz="1.46474854138719E-13" izz="4.34107394943178E-09"/>
+      </inertial>
+    </link>
+    <joint name="${prefix}right_ir_optical_joint" type="fixed">
+      <origin xyz="0 0 0" rpy="-1.57079632679486 0 -1.5707963267949"/>
+      <parent link="${prefix}right_ir_frame"/>
+      <child link="${prefix}right_ir_optical_frame"/>
+    </joint>
+
+    <!-- imu_frame (child of depth_frame) -->
+    <link name="${prefix}imu_frame">
+      <inertial>
+        <origin xyz="-0.000485747949726976 -9.01982197890061E-07 -5.03896938954429E-07" rpy="0 0 0"/>
+        <mass value="1.12241987710975E-05"/>
+        <inertia ixx="2.18588933476699E-11" ixy="-6.98281572974588E-20" ixz="9.51263088105533E-24" iyy="1.02152608199458E-11" iyz="3.0508583355698E-24" izz="1.34030857613463E-11"/>
+      </inertial>
+    </link>
+    <joint name="${prefix}imu_joint" type="fixed">
+      <origin xyz="-0.01425 -0.011312 -0.0006871" rpy="0 0 0"/>
+      <parent link="${prefix}depth_frame"/>
+      <child link="${prefix}imu_frame"/>
+    </joint>
+  </xacro:macro>
+</robot>

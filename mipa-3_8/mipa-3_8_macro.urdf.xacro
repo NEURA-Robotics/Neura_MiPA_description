@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<!-- Full-robot macro for mipa-3_8 (base+torso+arms, no end effectors).
+     End effectors attach to left_hand_attach_link / right_hand_attach_link
+     (see README.md). Mesh prefixes are prepended to the relative mesh paths,
+     e.g. "../mipa-3_8_left_arm/" or a package:// URI. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="calibration/calibration_offset_default_relative.urdf.xacro"/>
+  <xacro:include filename="base.urdf.xacro"/>
+  <xacro:include filename="torso.urdf.xacro"/>
+  <xacro:include filename="gemini_camera_frames.urdf.xacro"/>
+  <xacro:include filename="../mipa-3_8_left_arm/left.urdf.xacro"/>
+  <xacro:include filename="../mipa-3_8_right_arm/right.urdf.xacro"/>
+
+  <xacro:macro name="mipa_3_8"
+    params="platform_mesh_prefix:='' left_arm_mesh_prefix:='' right_arm_mesh_prefix:='' use_gemini_extrinsics:=false">
+
+  <xacro:mipa_3_8_platform_base mesh_prefix="${platform_mesh_prefix}"/>
+
+  <link name="torso_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1e-9"/>
+      <inertia ixx="1e-9" ixy="0" ixz="0" iyy="1e-9" iyz="0" izz="1e-9"/>
+    </inertial>
+  </link>
+  <joint name="torso_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="torso_attach_link"/>
+    <child link="torso_link"/>
+  </joint>
+  <xacro:mipa_3_8_platform_torso
+    mesh_prefix="${platform_mesh_prefix}" parent_link="torso_link"/>
+
+  <!-- Optional Gemini optical frames (extrinsics dump). Prefixes match
+       Orbbec driver camera_name (e.g. front_lower_cam_depth_frame). -->
+  <xacro:if value="${use_gemini_extrinsics}">
+    <xacro:gemini_camera_frames parent_link="front_upper_cam_link" prefix="front_upper_cam_" mount_xyz="0 0.0475 -0.0"/>
+    <xacro:gemini_camera_frames parent_link="front_lower_cam_link" prefix="front_lower_cam_" mount_xyz="0 0.0475 -0.0"/>
+    <xacro:gemini_camera_frames parent_link="left_upper_cam_link" prefix="left_upper_cam_" mount_xyz="0 0.0475 -0.0"/>
+    <xacro:gemini_camera_frames parent_link="left_lower_cam_link" prefix="left_lower_cam_" mount_xyz="0 0.0475 -0.0"/>
+    <xacro:gemini_camera_frames parent_link="right_upper_cam_link" prefix="right_upper_cam_" mount_xyz="0 0.0475 -0.0"/>
+    <xacro:gemini_camera_frames parent_link="right_lower_cam_link" prefix="right_lower_cam_" mount_xyz="0 0.0475 -0.0"/>
+    <xacro:gemini_camera_frames parent_link="chassis_left_camera_link" prefix="chassis_left_" mount_xyz="0 0.0475 -0.0"/>
+    <xacro:gemini_camera_frames parent_link="chassis_right_camera_link" prefix="chassis_right_" mount_xyz="0 0.0475 -0.0"/>
+  </xacro:if>
+
+  <link name="left_arm_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1e-9"/>
+      <inertia ixx="1e-9" ixy="0" ixz="0" iyy="1e-9" iyz="0" izz="1e-9"/>
+    </inertial>
+  </link>
+  <joint name="left_arm_attach_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="left_arm_attach_link"/>
+    <child link="left_arm_link"/>
+  </joint>
+  <xacro:mipa_3_8_left_arm
+    mesh_prefix="${left_arm_mesh_prefix}" parent_link="left_arm_link"/>
+
+  <link name="right_arm_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1e-9"/>
+      <inertia ixx="1e-9" ixy="0" ixz="0" iyy="1e-9" iyz="0" izz="1e-9"/>
+    </inertial>
+  </link>
+  <joint name="right_arm_attach_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="right_arm_attach_link"/>
+    <child link="right_arm_link"/>
+  </joint>
+  <xacro:mipa_3_8_right_arm
+    mesh_prefix="${right_arm_mesh_prefix}" parent_link="right_arm_link"/>
+
+  </xacro:macro>
+</robot>
