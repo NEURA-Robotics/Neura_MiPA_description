@@ -3,6 +3,7 @@
 Run from the repo root: pytest tests
 """
 import shutil
+import struct
 import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -73,6 +74,47 @@ def test_all_referenced_meshes_exist(urdf: Path) -> None:
         if not (urdf.parent / attr(mesh, "filename")).is_file()
     ]
     assert not missing
+
+
+def mesh_problem(path: Path) -> str | None:
+    """Why the file isn't a valid mesh of the format its extension names, or None."""
+    data = path.read_bytes()
+    if data.startswith(b"version https://"):
+        return "Git LFS pointer instead of mesh data"
+    suffix = path.suffix.lower()
+    if suffix == ".glb":
+        if len(data) < 12:
+            return "too short for a glb header"
+        magic, version, length = struct.unpack("<4sII", data[:12])
+        if magic != b"glTF" or version != 2 or length != len(data):
+            return "not a valid glTF 2 binary"
+        return None
+    if suffix == ".obj":
+        lines = data.decode(errors="replace").splitlines()
+        vertices = sum(line.startswith("v ") for line in lines)
+        faces = sum(line.startswith("f ") for line in lines)
+        if vertices < 3 or faces < 1:
+            return f"{vertices} vertices and {faces} faces"
+        return None
+    if suffix == ".stl":
+        # Binary: 80-byte header, triangle count, 50 bytes per triangle.
+        # The header may itself start with "solid", so check binary first.
+        if len(data) >= 84 and len(data) == 84 + 50 * struct.unpack("<I", data[80:84])[0]:
+            return None
+        if data.lstrip().startswith(b"solid") and b"facet normal" in data:
+            return None
+        return "neither a valid binary nor ASCII STL"
+    return f"no check for {path.suffix!r} files"
+
+
+def test_meshes_are_valid() -> None:
+    meshes = [path for path in REPO.glob("*/meshes/**/*") if path.is_file()]
+    assert meshes
+    problems = {
+        str(path.relative_to(REPO)): problem for path in meshes
+        if (problem := mesh_problem(path)) is not None
+    }
+    assert not problems
 
 
 @pytest.mark.parametrize("urdf", URDFS, ids=urdf_id)
