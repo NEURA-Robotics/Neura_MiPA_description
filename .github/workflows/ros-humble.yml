@@ -1,0 +1,12 @@
+name: ROS 2 Humble
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  package:
+    uses: ./.github/workflows/ros-build.yml
+    with:
+      distro: humble
