@@ -1,0 +1,32 @@
+# Reusable: build and check the ROS 2 package on one distro.
+# Called by ros-humble.yml, ros-jazzy.yml and ros-lyrical.yml.
+name: ROS 2 build
+
+on:
+  workflow_call:
+    inputs:
+      distro:
+        required: true
+        type: string
+
+jobs:
+  build-and-check:
+    runs-on: ubuntu-24.04
+    container: ros:${{ inputs.distro }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src/neura_mipa_description
+      - run: |
+          apt-get update
+          rosdep update --rosdistro ${{ inputs.distro }}
+          rosdep install --from-paths src --ignore-src -y
+      - run: |
+          source /opt/ros/${{ inputs.distro }}/setup.bash
+          colcon build
+      - run: |
+          source install/setup.bash
+          src/neura_mipa_description/scripts/check_ros_package.sh
