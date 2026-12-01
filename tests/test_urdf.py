@@ -45,7 +45,7 @@ def test_urdf_is_up_to_date(directory, xacro_file, args, urdf):
 
 
 @pytest.mark.parametrize("urdf", URDFS, ids=urdf_id)
-def test_check_urdf(urdf):
+def test_urdf_is_syntactically_valid(urdf):
     if shutil.which("check_urdf") is None:
         pytest.skip("check_urdf not installed (apt install liburdfdom-tools)")
     result = subprocess.run(["check_urdf", str(urdf)], capture_output=True, text=True)
@@ -53,7 +53,7 @@ def test_check_urdf(urdf):
 
 
 @pytest.mark.parametrize("urdf", URDFS, ids=urdf_id)
-def test_meshes_exist(urdf):
+def test_all_referenced_meshes_exist(urdf):
     missing = [
         mesh.get("filename") for mesh in load(urdf).iter("mesh")
         if not (urdf.parent / mesh.get("filename")).is_file()
@@ -62,7 +62,7 @@ def test_meshes_exist(urdf):
 
 
 @pytest.mark.parametrize("urdf", URDFS, ids=urdf_id)
-def test_inertias_are_physical(urdf):
+def test_inertias_are_physically_plausible(urdf):
     for link in load(urdf).findall("link"):
         inertial = link.find("inertial")
         if inertial is None:
