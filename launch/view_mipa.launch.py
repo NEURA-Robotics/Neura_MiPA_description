@@ -1,6 +1,8 @@
 """Show the MiPA robot in RViz with sliders for the joints."""
 from launch import LaunchDescription
-from launch.substitutions import Command, PathJoinSubstitution
+from launch.actions import DeclareLaunchArgument, SetEnvironmentVariable
+from launch.conditions import IfCondition
+from launch.substitutions import Command, LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
@@ -10,18 +12,26 @@ PACKAGE = "neura_mipa_description"
 
 def generate_launch_description() -> LaunchDescription:
     share = FindPackageShare(PACKAGE)
+    software_gl = LaunchConfiguration("software_gl")
     robot_description = ParameterValue(
         Command([
-            "xacro ", PathJoinSubstitution([share, "robots", "mipa-3_8", "mipa-3_8.urdf.xacro"]),
-            f" platform_mesh_prefix:=package://{PACKAGE}/robots/mipa-3_8/",
-            f" left_arm_mesh_prefix:=package://{PACKAGE}/robots/mipa-3_8_left_arm/",
-            f" right_arm_mesh_prefix:=package://{PACKAGE}/robots/mipa-3_8_right_arm/",
-            f" left_hand_mesh_prefix:=package://{PACKAGE}/tools/buh-l_left/",
-            f" right_hand_mesh_prefix:=package://{PACKAGE}/tools/buh-l_right/",
+            "xacro ",
+            PathJoinSubstitution([share, "robots", "mipa-3_8", "mipa-3_8.urdf.xacro"]),
         ]),
         value_type=str,
     )
     return LaunchDescription([
+        DeclareLaunchArgument(
+            "software_gl",
+            default_value="true",
+            description="Use software OpenGL (avoids RViz segfaults in many containers).",
+        ),
+        # RViz often SIGSEGVs on GL init in Docker/VMs; mesa software GL is reliable.
+        SetEnvironmentVariable(
+            name="LIBGL_ALWAYS_SOFTWARE",
+            value="1",
+            condition=IfCondition(software_gl),
+        ),
         Node(
             package="robot_state_publisher",
             executable="robot_state_publisher",

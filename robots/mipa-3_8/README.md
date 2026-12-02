@@ -28,14 +28,14 @@ Regenerate dumps (from repo root; requires `xacro`, e.g. `pip install xacro`):
 # writes mipa-3_8.urdf, mipa-3_8_extrinsics.urdf and both arm URDFs
 ```
 
-Mesh paths are relative to the generated URDF by default. To use other
-paths (e.g. `package://` URIs), override the prefixes:
+Mesh paths default to `package://neura_mipa_description/...`. Override only
+when you need a different root:
 
 ```bash
 xacro mipa-3_8.urdf.xacro \
-  platform_mesh_prefix:=<path>/robots/mipa-3_8/ \
-  left_arm_mesh_prefix:=<path>/robots/mipa-3_8_left_arm/ \
-  right_arm_mesh_prefix:=<path>/robots/mipa-3_8_right_arm/ \
-  left_hand_mesh_prefix:=<path>/tools/buh-l_left/ \
-  right_hand_mesh_prefix:=<path>/tools/buh-l_right/
+  platform_mesh_prefix:=package://neura_mipa_description/robots/mipa-3_8/ \
+  left_arm_mesh_prefix:=package://neura_mipa_description/robots/mipa-3_8_left_arm/ \
+  right_arm_mesh_prefix:=package://neura_mipa_description/robots/mipa-3_8_right_arm/ \
+  left_hand_mesh_prefix:=package://neura_mipa_description/tools/buh-l_left/ \
+  right_hand_mesh_prefix:=package://neura_mipa_description/tools/buh-l_right/
 ```

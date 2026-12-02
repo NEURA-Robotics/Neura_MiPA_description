@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!-- Full-robot macro for mipa-3_8 (base+torso+arms+BUH-L hands with wrist
-     adaptor). Mesh prefixes are prepended to the relative mesh paths,
-     e.g. "../mipa-3_8_left_arm/" or a package:// URI. -->
+     adaptor). Mesh prefixes are prepended to mesh-relative paths under each
+     kit, e.g. package://neura_mipa_description/robots/mipa-3_8_left_arm/. -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:include filename="calibration/calibration_offset_default_relative.urdf.xacro"/>
   <xacro:include filename="base.urdf.xacro"/>

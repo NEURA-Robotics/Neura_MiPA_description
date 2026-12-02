@@ -28,16 +28,12 @@ URDF files for Neura's [MiPA robot][1].
 Robot kits live under `robots/` and end effectors under `tools/`. MiPA-3.8
 ships with BUH-L hands (`tools/buh-l_left/`, `tools/buh-l_right/`) and a
 wrist adaptor on each flange. See
-[`robots/mipa-3_8/README.md`](robots/mipa-3_8/README.md) for the
-mesh-prefix overrides.
-
-## Plain usage
-
-Load the `.urdf` files directly. Mesh paths are relative to the URDF file.
+[`robots/mipa-3_8/README.md`](robots/mipa-3_8/README.md) for kit details.
 
 ## ROS 2
 
-`neura_mipa_description` is an `ament_cmake` package.
+`neura_mipa_description` is an `ament_cmake` package. Mesh paths default to
+`package://neura_mipa_description/...`.
 
 ```bash
 cd ~/ros2_ws/src
@@ -49,21 +45,21 @@ source install/setup.bash
 ros2 launch neura_mipa_description view_mipa.launch.py
 ```
 
-ROS tools need `package://` mesh paths, so don't load the `.urdf` files.
-Run xacro with the mesh prefixes instead:
+Expand the composer (defaults already use `package://`):
 
 ```bash
-xacro $(ros2 pkg prefix --share neura_mipa_description)/robots/mipa-3_8/mipa-3_8.urdf.xacro \
-  platform_mesh_prefix:=package://neura_mipa_description/robots/mipa-3_8/ \
-  left_arm_mesh_prefix:=package://neura_mipa_description/robots/mipa-3_8_left_arm/ \
-  right_arm_mesh_prefix:=package://neura_mipa_description/robots/mipa-3_8_right_arm/ \
-  left_hand_mesh_prefix:=package://neura_mipa_description/tools/buh-l_left/ \
-  right_hand_mesh_prefix:=package://neura_mipa_description/tools/buh-l_right/
+xacro $(ros2 pkg prefix --share neura_mipa_description)/robots/mipa-3_8/mipa-3_8.urdf.xacro
 ```
 
-In your own xacro, include
-`$(find neura_mipa_description)/robots/mipa-3_8/mipa-3_8_macro.urdf.xacro`
-and pass the same prefixes to the `mipa_3_8` macro.
+From another package, include the macro with `$(find …)` after this package
+is built and sourced:
+
+```xml
+<xacro:include filename="$(find neura_mipa_description)/robots/mipa-3_8/mipa-3_8_macro.urdf.xacro"/>
+```
+
+Includes inside this package stay relative so xacro works from source.
+Call `mipa_3_8` and override mesh prefixes only if you need to.
 
 ## Tests
 

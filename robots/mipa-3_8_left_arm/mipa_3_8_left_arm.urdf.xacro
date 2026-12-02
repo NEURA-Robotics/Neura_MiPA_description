@@ -2,7 +2,7 @@
 <!-- Standalone left-arm expand with default joint/link names.
      Left hand attach yaw is fixed in left.urdf.xacro (−π/2). -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="mipa_3_8_left_arm">
-  <xacro:arg name="mesh_prefix" default=""/>
+  <xacro:arg name="mesh_prefix" default="package://neura_mipa_description/robots/mipa-3_8_left_arm/"/>
   <xacro:include filename="calibration/arm_offsets.urdf.xacro"/>
   <xacro:include filename="left.urdf.xacro"/>
   <link name="world"/>

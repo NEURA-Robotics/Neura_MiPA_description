@@ -18,7 +18,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/visual/slide_link.glb"/>
+        <mesh filename="${mesh_prefix}meshes/visual/slide_link.STL"/>
       </geometry>
       <material name="">
         <color rgba="0.866666666666667 0.909803921568627 1 1"/>
@@ -48,7 +48,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="${-pi/2} 0 0"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/visual/front_lower_cam_link.glb"/>
+        <mesh filename="${mesh_prefix}meshes/visual/front_lower_cam_link.STL"/>
       </geometry>
       <material name="">
         <color rgba="1 1 1 1"/>
@@ -77,7 +77,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/visual/front_upper_cam_link.glb"/>
+        <mesh filename="${mesh_prefix}meshes/visual/front_upper_cam_link.STL"/>
       </geometry>
       <material name="">
         <color rgba="1 1 1 1"/>
@@ -106,7 +106,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/visual/left_lower_cam_link.glb"/>
+        <mesh filename="${mesh_prefix}meshes/visual/left_lower_cam_link.STL"/>
       </geometry>
       <material name="">
         <color rgba="1 1 1 1"/>
@@ -135,7 +135,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="${-pi/2} ${0.01164} ${-pi/2}"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/visual/left_upper_cam_link.glb"/>
+        <mesh filename="${mesh_prefix}meshes/visual/left_upper_cam_link.STL"/>
       </geometry>
       <material name="">
         <color rgba="1 1 1 1"/>
@@ -164,7 +164,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/visual/right_lower_cam_link.glb"/>
+        <mesh filename="${mesh_prefix}meshes/visual/right_lower_cam_link.STL"/>
       </geometry>
       <material name="">
         <color rgba="0.803921568627451 0.584313725490196 0.192156862745098 1"/>
@@ -193,7 +193,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="${pi/2} 0 ${pi/2}"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/visual/right_upper_cam_link.glb"/>
+        <mesh filename="${mesh_prefix}meshes/visual/right_upper_cam_link.STL"/>
       </geometry>
       <material name="">
         <color rgba="0.803921568627451 0.584313725490196 0.192156862745098 1"/>
