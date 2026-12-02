@@ -17,10 +17,10 @@ REPO = Path(__file__).resolve().parent.parent
 # (directory, xacro file, xacro args, committed URDF); keep in sync with
 # scripts/generate_urdfs.sh.
 VARIANTS: list[tuple[str, str, list[str], str]] = [
-    ("mipa-3_8", "mipa-3_8.urdf.xacro", [], "mipa-3_8.urdf"),
-    ("mipa-3_8", "mipa-3_8.urdf.xacro", ["use_gemini_extrinsics:=true"], "mipa-3_8_extrinsics.urdf"),
-    ("mipa-3_8_left_arm", "mipa_3_8_left_arm.urdf.xacro", [], "mipa_3_8_left_arm.urdf"),
-    ("mipa-3_8_right_arm", "mipa_3_8_right_arm.urdf.xacro", [], "mipa_3_8_right_arm.urdf"),
+    ("robots/mipa-3_8", "mipa-3_8.urdf.xacro", [], "mipa-3_8.urdf"),
+    ("robots/mipa-3_8", "mipa-3_8.urdf.xacro", ["use_gemini_extrinsics:=true"], "mipa-3_8_extrinsics.urdf"),
+    ("robots/mipa-3_8_left_arm", "mipa_3_8_left_arm.urdf.xacro", [], "mipa_3_8_left_arm.urdf"),
+    ("robots/mipa-3_8_right_arm", "mipa_3_8_right_arm.urdf.xacro", [], "mipa_3_8_right_arm.urdf"),
 ]
 URDFS = [REPO / d / urdf for d, _, _, urdf in VARIANTS]
 
@@ -149,11 +149,11 @@ def canonical(element: ET.Element, base: Path) -> Canonical:
     return (element.tag, sorted(attrs.items()), [canonical(c, base) for c in element])
 
 
-@pytest.mark.parametrize("arm", ["mipa-3_8_left_arm/mipa_3_8_left_arm.urdf",
-                                 "mipa-3_8_right_arm/mipa_3_8_right_arm.urdf"])
+@pytest.mark.parametrize("arm", ["robots/mipa-3_8_left_arm/mipa_3_8_left_arm.urdf",
+                                 "robots/mipa-3_8_right_arm/mipa_3_8_right_arm.urdf"])
 def test_arm_matches_full_robot(arm: str) -> None:
     arm_urdf = REPO / arm
-    full_urdf = REPO / "mipa-3_8/mipa-3_8.urdf"
+    full_urdf = REPO / "robots/mipa-3_8/mipa-3_8.urdf"
     full = {(e.tag, e.get("name")): e for e in load(full_urdf)}
 
     for element in load(arm_urdf):

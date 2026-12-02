@@ -12,10 +12,12 @@ def generate_launch_description() -> LaunchDescription:
     share = FindPackageShare(PACKAGE)
     robot_description = ParameterValue(
         Command([
-            "xacro ", PathJoinSubstitution([share, "mipa-3_8", "mipa-3_8.urdf.xacro"]),
-            f" platform_mesh_prefix:=package://{PACKAGE}/mipa-3_8/",
-            f" left_arm_mesh_prefix:=package://{PACKAGE}/mipa-3_8_left_arm/",
-            f" right_arm_mesh_prefix:=package://{PACKAGE}/mipa-3_8_right_arm/",
+            "xacro ", PathJoinSubstitution([share, "robots", "mipa-3_8", "mipa-3_8.urdf.xacro"]),
+            f" platform_mesh_prefix:=package://{PACKAGE}/robots/mipa-3_8/",
+            f" left_arm_mesh_prefix:=package://{PACKAGE}/robots/mipa-3_8_left_arm/",
+            f" right_arm_mesh_prefix:=package://{PACKAGE}/robots/mipa-3_8_right_arm/",
+            f" left_hand_mesh_prefix:=package://{PACKAGE}/tools/buh-l_left/",
+            f" right_hand_mesh_prefix:=package://{PACKAGE}/tools/buh-l_right/",
         ]),
         value_type=str,
     )

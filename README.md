@@ -25,10 +25,11 @@
 URDF files for Neura's [MiPA robot][1].
 
 
-Each _mipa_ directory holds the `.xacro` sources, ready-to-use `.urdf` files and
-the meshes. This description currently comes without end effectors.
-See
-[`mipa-3_8/README.md`](mipa-3_8/README.md) for how to attach your own.
+Robot kits live under `robots/` and end effectors under `tools/`. MiPA-3.8
+ships with BUH-L hands (`tools/buh-l_left/`, `tools/buh-l_right/`) and a
+wrist adaptor on each flange. See
+[`robots/mipa-3_8/README.md`](robots/mipa-3_8/README.md) for the
+mesh-prefix overrides.
 
 ## Plain usage
 
@@ -52,13 +53,16 @@ ROS tools need `package://` mesh paths, so don't load the `.urdf` files.
 Run xacro with the mesh prefixes instead:
 
 ```bash
-xacro $(ros2 pkg prefix --share neura_mipa_description)/mipa-3_8/mipa-3_8.urdf.xacro \
-  platform_mesh_prefix:=package://neura_mipa_description/mipa-3_8/ \
-  left_arm_mesh_prefix:=package://neura_mipa_description/mipa-3_8_left_arm/ \
-  right_arm_mesh_prefix:=package://neura_mipa_description/mipa-3_8_right_arm/
+xacro $(ros2 pkg prefix --share neura_mipa_description)/robots/mipa-3_8/mipa-3_8.urdf.xacro \
+  platform_mesh_prefix:=package://neura_mipa_description/robots/mipa-3_8/ \
+  left_arm_mesh_prefix:=package://neura_mipa_description/robots/mipa-3_8_left_arm/ \
+  right_arm_mesh_prefix:=package://neura_mipa_description/robots/mipa-3_8_right_arm/ \
+  left_hand_mesh_prefix:=package://neura_mipa_description/tools/buh-l_left/ \
+  right_hand_mesh_prefix:=package://neura_mipa_description/tools/buh-l_right/
 ```
 
-In your own xacro, include `$(find neura_mipa_description)/mipa-3_8/mipa-3_8_macro.urdf.xacro`
+In your own xacro, include
+`$(find neura_mipa_description)/robots/mipa-3_8/mipa-3_8_macro.urdf.xacro`
 and pass the same prefixes to the `mipa_3_8` macro.
 
 ## Tests

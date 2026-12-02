@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Parametric tool hand. Defaults keep NRD names; MiPA kits override via aliases. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="buh-l_left">
+  <xacro:macro name="buh-l_left" params="mesh_prefix:='' palm_link:=left_palm_link index_dip_link:=left_index_dip_link index_mcp_link:=left_index_mcp_link index_pip_link:=left_index_pip_link middle_dip_link:=left_middle_dip_link ring_dip_link:=left_ring_dip_link middle_mcp_link:=left_middle_mcp_link ring_mcp_link:=left_ring_mcp_link middle_pip_link:=left_middle_pip_link ring_pip_link:=left_ring_pip_link pinky_dip_link:=left_pinky_dip_link pinky_mcp_link:=left_pinky_mcp_link pinky_pip_link:=left_pinky_pip_link thumb_dip_link:=left_thumb_dip_link thumb_mcp_link:=left_thumb_mcp_link thumb_pip_link:=left_thumb_pip_link thumb_intermediate_link:=left_thumb_intermediate_link joint_index_mcp:=joint_index_mcp joint_index_pip:=joint_index_pip joint_index_dip:=joint_index_dip joint_middle_mcp:=joint_middle_mcp joint_middle_pip:=joint_middle_pip joint_middle_dip:=joint_middle_dip joint_ring_mcp:=joint_ring_mcp joint_ring_pip:=joint_ring_pip joint_ring_dip:=joint_ring_dip joint_pinky_mcp:=joint_pinky_mcp joint_pinky_pip:=joint_pinky_pip joint_pinky_dip:=joint_pinky_dip joint_thumb_cmc_roll:=joint_thumb_cmc_roll joint_thumb_cmc_pitch:=joint_thumb_cmc_pitch joint_thumb_pip:=joint_thumb_pip joint_thumb_dip:=joint_thumb_dip">
+  <link name="${palm_link}">
+      <inertial>
+        <origin xyz="-0.010080091 -0.003974928 0.055526693" rpy="0 0 0" />
+        <mass value="0.762331770" />
+        <inertia ixx="0.001089044" ixy="0.000014796" ixz="0.000064019" iyy="0.000767355" iyz="0.000017323" izz="0.000462975" />
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/visual/palm_link.glb" />
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/collision/palm_link_convex_hull.obj" />
+        </geometry>
+      </collision>
+    </link>
+    <link name="${index_dip_link}">
+      <inertial>
+        <origin xyz="0.0047 -0.000923344 0.012164752" rpy="0 0 0" />
+        <mass value="0.012871689" />
+        <inertia ixx="0.000000953" ixy="0" ixz="0" iyy="0.000000953" iyz="0.000000059" izz="0.000000343" />
+      </inertial>
+      <visual>
+        <origin xyz="0.0047 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/visual/finger_index_dip_link.glb" />
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.0047 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/collision/finger_index_dip_link_convex_hull.obj" />
+        </geometry>
+      </collision>
+    </link>
+    <link name="${index_mcp_link}">
+      <inertial>
+        <origin xyz="0.005764536 0.002066905 0.021989937" rpy="0 0 0" />
+        <mass value="0.045820945" />
+        <inertia ixx="0.000008471" ixy="0.000000004" ixz="0.000000024" iyy="0.00000871" iyz="-0.000001319" izz="0.000002737" />
+      </inertial>
+      <visual>
+        <origin xyz="0.0057 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/visual/finger_index_mcp_link.glb" />
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.0057 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/collision/finger_index_mcp_link_convex_hull.obj" />
+        </geometry>
+      </collision>
+    </link>
+    <link name="${index_pip_link}">
+      <inertial>
+        <origin xyz="0.005315443 -0.00017146 0.013056849" rpy="0 0 0" />
+        <mass value="0.032440404" />
+        <inertia ixx="0.000003" ixy="0.000000006" ixz="0.000000016" iyy="0.000003179" iyz="-0.000000094" izz="0.000001329" />
+      </inertial>
+      <visual>
+        <origin xyz="0.0052 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/visual/finger_index_pip_link.glb" />
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.0052 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/collision/finger_index_pip_link_convex_hull.obj" />
+        </geometry>
+      </collision>
+    </link>
+    <link name="${middle_dip_link}">
+      <inertial>
+        <origin xyz="0.0047 -0.000923344 0.012164752" rpy="0 0 0" />
+        <mass value="0.012871689" />
+        <inertia ixx="0.000000953" ixy="0" ixz="0" iyy="0.000000953" iyz="0.000000059" izz="0.000000343" />
+      </inertial>
+      <visual>
+        <origin xyz="0.0047 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/visual/finger_middle_dip_link.glb" />
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.0047 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/collision/finger_middle_dip_link_convex_hull.obj" />
+        </geometry>
+      </collision>
+    </link>
+    <link name="${ring_dip_link}">
+      <inertial>
+        <origin xyz="0.0047 -0.000923344 0.012164752" rpy="0 0 0" />
+        <mass value="0.012871689" />
+        <inertia ixx="0.000000953" ixy="0" ixz="0" iyy="0.000000953" iyz="0.000000059" izz="0.000000343" />
+      </inertial>
+      <visual>
+        <origin xyz="0.0047 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/visual/finger_ring_dip_link.glb" />
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.0047 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/collision/finger_ring_dip_link_convex_hull.obj" />
+        </geometry>
+      </collision>
+    </link>
+    <link name="${middle_mcp_link}">
+      <inertial>
+        <origin xyz="0.005764536 0.002066905 0.021989937" rpy="0 0 0" />
+        <mass value="0.045820945" />
+        <inertia ixx="0.000008471" ixy="0.000000004" ixz="0.000000024" iyy="0.00000871" iyz="-0.000001319" izz="0.000002737" />
+      </inertial>
+      <visual>
+        <origin xyz="0.0057 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/visual/finger_middle_mcp_link.glb" />
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.0057 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/collision/finger_middle_mcp_link_convex_hull.obj" />
+        </geometry>
+      </collision>
+    </link>
+    <link name="${ring_mcp_link}">
+      <inertial>
+        <origin xyz="0.005764536 0.002066905 0.021989937" rpy="0 0 0" />
+        <mass value="0.045820945" />
+        <inertia ixx="0.000008471" ixy="0.000000004" ixz="0.000000024" iyy="0.00000871" iyz="-0.000001319" izz="0.000002737" />
+      </inertial>
+      <visual>
+        <origin xyz="0.0057 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/visual/finger_ring_mcp_link.glb" />
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.0057 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/collision/finger_ring_mcp_link_convex_hull.obj" />
+        </geometry>
+      </collision>
+    </link>
+    <link name="${middle_pip_link}">
+      <inertial>
+        <origin xyz="0.005315443 -0.00017146 0.013056849" rpy="0 0 0" />
+        <mass value="0.032440404" />
+        <inertia ixx="0.000003" ixy="0.000000006" ixz="0.000000016" iyy="0.000003179" iyz="-0.000000094" izz="0.000001329" />
+      </inertial>
+      <visual>
+        <origin xyz="0.0052 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/visual/finger_middle_pip_link.glb" />
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.0052 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/collision/finger_middle_pip_link_convex_hull.obj" />
+        </geometry>
+      </collision>
+    </link>
+    <link name="${ring_pip_link}">
+      <inertial>
+        <origin xyz="0.005315443 -0.00017146 0.013056849" rpy="0 0 0" />
+        <mass value="0.032440404" />
+        <inertia ixx="0.000003" ixy="0.000000006" ixz="0.000000016" iyy="0.000003179" iyz="-0.000000094" izz="0.000001329" />
+      </inertial>
+      <visual>
+        <origin xyz="0.0052 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/visual/finger_ring_pip_link.glb" />
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.0052 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/collision/finger_ring_pip_link_convex_hull.obj" />
+        </geometry>
+      </collision>
+    </link>
+    <link name="${pinky_dip_link}">
+      <inertial>
+        <origin xyz="0.0047 -0.000923344 0.012164752" rpy="0 0 0" />
+        <mass value="0.012871689" />
+        <inertia ixx="0.000000953" ixy="0" ixz="0" iyy="0.000000953" iyz="0.000000059" izz="0.000000343" />
+      </inertial>
+      <visual>
+        <origin xyz="0.0047 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/visual/finger_pinky_dip_link.glb" />
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.0047 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/collision/finger_pinky_dip_link_convex_hull.obj" />
+        </geometry>
+      </collision>
+    </link>
+    <link name="${pinky_mcp_link}">
+      <inertial>
+        <origin xyz="0.005764536 0.002066905 0.021989937" rpy="0 0 0" />
+        <mass value="0.045820945" />
+        <inertia ixx="0.000008471" ixy="0.000000004" ixz="0.000000024" iyy="0.00000871" iyz="-0.000001319" izz="0.000002737" />
+      </inertial>
+      <visual>
+        <origin xyz="0.0057 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/visual/finger_pinky_mcp_link.glb" />
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.0057 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/collision/finger_pinky_mcp_link_convex_hull.obj" />
+        </geometry>
+      </collision>
+    </link>
+    <link name="${pinky_pip_link}">
+      <inertial>
+        <origin xyz="0.005315443 -0.00017146 0.013056849" rpy="0 0 0" />
+        <mass value="0.032440404" />
+        <inertia ixx="0.000003" ixy="0.000000006" ixz="0.000000016" iyy="0.000003179" iyz="-0.000000094" izz="0.000001329" />
+      </inertial>
+      <visual>
+        <origin xyz="0.0052 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/visual/finger_pinky_pip_link.glb" />
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.0052 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/collision/finger_pinky_pip_link_convex_hull.obj" />
+        </geometry>
+      </collision>
+    </link>
+    <link name="${thumb_dip_link}">
+      <inertial>
+        <origin xyz="0.0047 -0.000923344 0.012164752" rpy="0 0 0" />
+        <mass value="0.012871689" />
+        <inertia ixx="0.000000953" ixy="0" ixz="0" iyy="0.000000953" iyz="0.000000059" izz="0.000000343" />
+      </inertial>
+      <visual>
+        <origin xyz="0.0047 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/visual/finger_thumb_dip_link.glb" />
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.0047 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/collision/finger_thumb_dip_link_convex_hull.obj" />
+        </geometry>
+      </collision>
+    </link>
+    <link name="${thumb_mcp_link}">
+      <inertial>
+        <origin xyz="0.005764536 0.002066905 0.021989937" rpy="0 0 0" />
+        <mass value="0.045820945" />
+        <inertia ixx="0.000008471" ixy="0.000000004" ixz="0.000000024" iyy="0.00000871" iyz="-0.000001319" izz="0.000002737" />
+      </inertial>
+      <visual>
+        <origin xyz="0.0057 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/visual/finger_thumb_mcp_link.glb" />
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.0057 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/collision/finger_thumb_mcp_link_convex_hull.obj" />
+        </geometry>
+      </collision>
+    </link>
+    <link name="${thumb_pip_link}">
+      <inertial>
+        <origin xyz="0.005315443 -0.00017146 0.013056849" rpy="0 0 0" />
+        <mass value="0.032440404" />
+        <inertia ixx="0.000003" ixy="0.000000006" ixz="0.000000016" iyy="0.000003179" iyz="-0.000000094" izz="0.000001329" />
+      </inertial>
+      <visual>
+        <origin xyz="0.0052 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/visual/finger_thumb_pip_link.glb" />
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.0052 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/collision/finger_thumb_pip_link_convex_hull.obj" />
+        </geometry>
+      </collision>
+    </link>
+    <link name="${thumb_intermediate_link}">
+      <inertial>
+        <origin xyz="0.001440673 -0.000941299 0.023472141" rpy="0 0 0" />
+        <mass value="0.039659641" />
+        <inertia ixx="0.000009749" ixy="0.000000109" ixz="-0.000000334" iyy="0.000009849" iyz="0.000000214" izz="0.000001726" />
+      </inertial>
+      <visual>
+        <origin xyz="-0.006 0.02375 0.0605" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/visual/thumb_intermediate_link.glb" />
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="-0.006 0.02375 0.0605" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="${mesh_prefix}meshes/collision/thumb_intermediate_link_convex_hull.obj" />
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${joint_index_mcp}" type="revolute">
+      <origin xyz="-0.005 -0.039 0.1015" rpy="0.026179939 0 1.570796327" />
+      <axis xyz="1 0 0" />
+      <parent link="${palm_link}" />
+      <child link="${index_mcp_link}" />
+      <limit lower="0" upper="1.544616388" effort="1e+09" velocity="1e+09" />
+      <dynamics damping="0" friction="0" />
+    </joint>
+    <joint name="${joint_index_pip}" type="revolute">
+      <origin xyz="0.0002 0.004 0.044" rpy="-0.044038031 0 0" />
+      <axis xyz="1 0 0" />
+      <parent link="${index_mcp_link}" />
+      <child link="${index_pip_link}" />
+      <limit lower="0" upper="1.605702912" effort="1e+09" velocity="1e+09" />
+      <mimic joint="${joint_index_mcp}" multiplier="1.039" offset="0.0" />
+      <dynamics damping="0" friction="0" />
+    </joint>
+    <joint name="${joint_index_dip}" type="revolute">
+      <origin xyz="0.0002 0 0.028" rpy="0.017858092 0 0" />
+      <axis xyz="1 0 0" />
+      <parent link="${index_pip_link}" />
+      <child link="${index_dip_link}" />
+      <limit lower="0" upper="1.272345025" effort="1e+09" velocity="1e+09" />
+      <mimic joint="${joint_index_mcp}" multiplier="0.8237" offset="0.0" />
+      <dynamics damping="0" friction="0" />
+    </joint>
+    <joint name="${joint_middle_mcp}" type="revolute">
+      <origin xyz="-0.0075 -0.017 0.1065" rpy="0.026179939 0 1.570796327" />
+      <axis xyz="1 0 0" />
+      <parent link="${palm_link}" />
+      <child link="${middle_mcp_link}" />
+      <limit lower="0" upper="1.544616388" effort="1e+09" velocity="1e+09" />
+      <dynamics damping="0" friction="0" />
+    </joint>
+    <joint name="${joint_middle_pip}" type="revolute">
+      <origin xyz="0.0002 0.004 0.044" rpy="-0.044038031 0 0" />
+      <axis xyz="1 0 0" />
+      <parent link="${middle_mcp_link}" />
+      <child link="${middle_pip_link}" />
+      <limit lower="0" upper="1.605702912" effort="1e+09" velocity="1e+09" />
+      <mimic joint="${joint_middle_mcp}" multiplier="1.039" offset="0.0" />
+      <dynamics damping="0" friction="0" />
+    </joint>
+    <joint name="${joint_middle_dip}" type="revolute">
+      <origin xyz="0.0002 0 0.028" rpy="0.017854718 0 0" />
+      <axis xyz="1 0 0" />
+      <parent link="${middle_pip_link}" />
+      <child link="${middle_dip_link}" />
+      <limit lower="0" upper="1.272345025" effort="1e+09" velocity="1e+09" />
+      <mimic joint="${joint_middle_mcp}" multiplier="0.8237" offset="0.0" />
+      <dynamics damping="0" friction="0" />
+    </joint>
+    <joint name="${joint_ring_mcp}" type="revolute">
+      <origin xyz="-0.0075 0.005 0.0975" rpy="0.026179939 0 1.570796327" />
+      <axis xyz="1 0 0" />
+      <parent link="${palm_link}" />
+      <child link="${ring_mcp_link}" />
+      <limit lower="0" upper="1.544616388" effort="1e+09" velocity="1e+09" />
+      <dynamics damping="0" friction="0" />
+    </joint>
+    <joint name="${joint_ring_pip}" type="revolute">
+      <origin xyz="0.0002 0.004 0.044" rpy="-0.044038031 0 0" />
+      <axis xyz="1 0 0" />
+      <parent link="${ring_mcp_link}" />
+      <child link="${ring_pip_link}" />
+      <limit lower="0" upper="1.605702912" effort="1e+09" velocity="1e+09" />
+      <mimic joint="${joint_ring_mcp}" multiplier="1.039" offset="0.0" />
+      <dynamics damping="0" friction="0" />
+    </joint>
+    <joint name="${joint_ring_dip}" type="revolute">
+      <origin xyz="0.0002 0 0.028" rpy="0.017854718 0 0" />
+      <axis xyz="1 0 0" />
+      <parent link="${ring_pip_link}" />
+      <child link="${ring_dip_link}" />
+      <limit lower="0" upper="1.272345025" effort="1e+09" velocity="1e+09" />
+      <mimic joint="${joint_ring_mcp}" multiplier="0.8237" offset="0.0" />
+      <dynamics damping="0" friction="0" />
+    </joint>
+    <joint name="${joint_pinky_mcp}" type="revolute">
+      <origin xyz="-0.005 0.027 0.0895" rpy="0.026179939 0 1.570796327" />
+      <axis xyz="1 0 0" />
+      <parent link="${palm_link}" />
+      <child link="${pinky_mcp_link}" />
+      <limit lower="0" upper="1.544616388" effort="1e+09" velocity="1e+09" />
+      <dynamics damping="0" friction="0" />
+    </joint>
+    <joint name="${joint_pinky_pip}" type="revolute">
+      <origin xyz="0.0002 0.004 0.044" rpy="-0.044038031 0 0" />
+      <axis xyz="1 0 0" />
+      <parent link="${pinky_mcp_link}" />
+      <child link="${pinky_pip_link}" />
+      <limit lower="0" upper="1.605702912" effort="1e+09" velocity="1e+09" />
+      <mimic joint="${joint_pinky_mcp}" multiplier="1.039" offset="0.0" />
+      <dynamics damping="0" friction="0" />
+    </joint>
+    <joint name="${joint_pinky_dip}" type="revolute">
+      <origin xyz="0.0002 0 0.028" rpy="0.017854718 0 0" />
+      <axis xyz="1 0 0" />
+      <parent link="${pinky_pip_link}" />
+      <child link="${pinky_dip_link}" />
+      <limit lower="0" upper="1.272345025" effort="1e+09" velocity="1e+09" />
+      <mimic joint="${joint_pinky_mcp}" multiplier="0.8237" offset="0.0" />
+      <dynamics damping="0" friction="0" />
+    </joint>
+    <joint name="${joint_thumb_cmc_roll}" type="revolute">
+      <origin xyz="0.006 -0.02375 0.0605" rpy="3.141592653 -0.000000000 -1.979853124" />
+      <axis xyz="0 0 -1" />
+      <parent link="${palm_link}" />
+      <child link="${thumb_intermediate_link}" />
+      <limit lower="0" upper="1.710422667" effort="1e+09" velocity="1e+09" />
+      <dynamics damping="0" friction="0" />
+    </joint>
+    <joint name="${joint_thumb_cmc_pitch}" type="revolute">
+      <origin xyz="0.006978772 -0.011667765 0.028" rpy="2.120575041 0 0.996107784" />
+      <axis xyz="1 0 0" />
+      <parent link="${thumb_intermediate_link}" />
+      <child link="${thumb_mcp_link}" />
+      <limit lower="0" upper="0.698131701" effort="1e+09" velocity="1e+09" />
+      <dynamics damping="0" friction="0" />
+    </joint>
+    <joint name="${joint_thumb_pip}" type="revolute">
+      <origin xyz="0.0002 0.004 0.044" rpy="-0.026584738 0 0" />
+      <axis xyz="1 0 0" />
+      <parent link="${thumb_mcp_link}" />
+      <child link="${thumb_pip_link}" />
+      <limit lower="0" upper="0.623082543" effort="1e+09" velocity="1e+09" />
+      <mimic joint="${joint_thumb_cmc_pitch}" multiplier="0.8925" offset="0.0" />
+      <dynamics damping="0" friction="0" />
+    </joint>
+    <joint name="${joint_thumb_dip}" type="revolute">
+      <origin xyz="0.0002 0 0.028" rpy="0.017858092 0 0" />
+      <axis xyz="1 0 0" />
+      <parent link="${thumb_pip_link}" />
+      <child link="${thumb_dip_link}" />
+      <limit lower="0" upper="1.272345025" effort="1e+09" velocity="1e+09" />
+      <mimic joint="${joint_thumb_cmc_pitch}" multiplier="1.8225" offset="0.0" />
+      <dynamics damping="0" friction="0" />
+    </joint>
+  </xacro:macro>
+</robot>
