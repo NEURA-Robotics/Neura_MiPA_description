@@ -12,5 +12,5 @@ frame. Hand calib is `r_link8_to_right_hand_calib_joint`.
 **Inertias:** left-arm CoM tensor, mirrored through the
 link YZ plane (`x -> -x`; negate `ixy`/`ixz`).
 
-Meshes: `meshes/visual` (`.STL`, including
-`right_arm_mount_link.STL`) and `meshes/collision` (convex-hull `.obj`).
+Meshes: `meshes/visual` (`.GLB`, including
+`right_arm_mount_link.GLB`) and `meshes/collision` (convex-hull `.obj`).
