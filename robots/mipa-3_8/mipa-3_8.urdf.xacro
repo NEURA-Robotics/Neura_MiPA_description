@@ -1,18 +1,25 @@
 <?xml version="1.0"?>
-<!-- Full robot mipa-3_8 (base+torso+arms+BUH-L hands with wrist adaptor).
+<!-- Full robot mipa-3_8 (base+torso+selectable arms/hands).
 
      Regenerate the URDFs (from repo root): ./scripts/generate_urdfs.sh -->
 <robot name="mipa-3_8" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="arm_name" default="mipa-3_8"/>
+  <xacro:arg name="hand_name" default="buh-l"/>
+  <!-- ROS package that owns tools/<hand_name>_{left,right}/mount.urdf.xacro -->
+  <xacro:arg name="hand_pkg" default="neura_mipa_description"/>
   <xacro:arg name="use_gemini_extrinsics" default="false"/>
   <xacro:arg name="platform_mesh_prefix" default="package://neura_mipa_description/robots/mipa-3_8/"/>
-  <xacro:arg name="left_arm_mesh_prefix" default="package://neura_mipa_description/robots/mipa-3_8_left_arm/"/>
-  <xacro:arg name="right_arm_mesh_prefix" default="package://neura_mipa_description/robots/mipa-3_8_right_arm/"/>
-  <xacro:arg name="left_hand_mesh_prefix" default="package://neura_mipa_description/tools/buh-l_left/"/>
-  <xacro:arg name="right_hand_mesh_prefix" default="package://neura_mipa_description/tools/buh-l_right/"/>
+  <xacro:arg name="left_arm_mesh_prefix" default="package://neura_mipa_description/robots/$(arg arm_name)_left_arm/"/>
+  <xacro:arg name="right_arm_mesh_prefix" default="package://neura_mipa_description/robots/$(arg arm_name)_right_arm/"/>
+  <xacro:arg name="left_hand_mesh_prefix" default="package://$(arg hand_pkg)/tools/$(arg hand_name)_left/"/>
+  <xacro:arg name="right_hand_mesh_prefix" default="package://$(arg hand_pkg)/tools/$(arg hand_name)_right/"/>
 
   <xacro:include filename="mipa-3_8_macro.urdf.xacro"/>
 
   <xacro:mipa_3_8
+    arm_name="$(arg arm_name)"
+    hand_name="$(arg hand_name)"
+    hand_pkg="$(arg hand_pkg)"
     platform_mesh_prefix="$(arg platform_mesh_prefix)"
     left_arm_mesh_prefix="$(arg left_arm_mesh_prefix)"
     right_arm_mesh_prefix="$(arg right_arm_mesh_prefix)"

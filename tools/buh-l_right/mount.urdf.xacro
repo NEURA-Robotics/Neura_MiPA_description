@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<!-- Mount right BUH-L on right_hand_attach_link (flange → adaptor → palm).
+
+     Expects xacro property neura_ee_mesh_prefix. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="buh-l_right.urdf.xacro"/>
+
+  <joint name="right_hand_base_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="${pi/2} ${-pi/2 - pi/2} 0"/>
+    <parent link="right_hand_attach_link"/>
+    <child link="link_right_hand_base"/>
+  </joint>
+  <link name="link_right_hand_base">
+    <inertial>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+      <mass value="0.169646003"/>
+      <inertia ixx="0.000056195" ixy="0" ixz="0" iyy="0.000056195" iyz="0" izz="0.000086944"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+      <geometry>
+        <cylinder length="0.03" radius="0.025"/>
+      </geometry>
+      <material name="buh_l_adaptor_steel">
+        <color rgba="0.72 0.72 0.74 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+      <geometry>
+        <cylinder length="0.03" radius="0.025"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_adaptor_palm_joint" type="fixed">
+    <origin xyz="0.005 0 0.03" rpy="0 0 0"/>
+    <parent link="link_right_hand_base"/>
+    <child link="link_right_palm"/>
+  </joint>
+  <xacro:buh-l_right
+    mesh_prefix="${neura_ee_mesh_prefix}"
+    palm_link="link_right_palm"
+    joint_index_mcp="right_index_finger_proximal"
+    joint_index_pip="mimic_right_index_intermediate"
+    joint_index_dip="mimic_right_index_distal"
+    joint_middle_mcp="right_middle_finger_proximal"
+    joint_middle_pip="mimic_right_middle_intermediate"
+    joint_middle_dip="mimic_right_middle_distal"
+    joint_ring_mcp="right_ring_finger_proximal"
+    joint_ring_pip="mimic_right_ring_intermediate"
+    joint_ring_dip="mimic_right_ring_distal"
+    joint_pinky_mcp="right_pinky_finger_proximal"
+    joint_pinky_pip="mimic_right_pinky_intermediate"
+    joint_pinky_dip="mimic_right_pinky_distal"
+    joint_thumb_cmc_roll="right_thumb_finger_proximal_yaw"
+    joint_thumb_cmc_pitch="right_thumb_finger_proximal_pitch"
+    joint_thumb_pip="mimic_right_thumb_intermediate"
+    joint_thumb_dip="mimic_right_thumb_distal"/>
+</robot>

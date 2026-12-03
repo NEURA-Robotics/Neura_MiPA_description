@@ -145,7 +145,23 @@ Committed `.urdf` dumps are regenerated from xacro:
 
 ## Examples
 
-### Stock MiPA-3.8 (default arms + BUH-L hands)
+`mipa_3_8` selects arm kits in this package with `arm_name`, and hand kits
+from any ROS package with `hand_name` + `hand_pkg` (defaults `mipa-3_8` +
+`buh-l` in `neura_mipa_description`). Use `none` to omit a role. Hands
+require an arm kit so `*_hand_attach_link` exists.
+
+| Arg | Values today | Meaning |
+|---|---|---|
+| `arm_name` | `mipa-3_8`, `none` | Resolves `robots/<arm_name>_{left,right}_arm/mount.urdf.xacro` in this package |
+| `hand_name` | `buh-l`, `none` | Kit folder name under `tools/` |
+| `hand_pkg` | `neura_mipa_description` | ROS package that owns `tools/<hand_name>_{left,right}/mount.urdf.xacro` |
+
+New hand kit = those `mount.urdf.xacro` files (plus meshes/macros) in
+`hand_pkg`. The full-robot macro includes them by name; you do not edit
+`mipa-3_8_macro`. Mesh prefixes default to
+`package://<hand_pkg>/tools/<hand_name>_{left,right}/`.
+
+### Stock MiPA-3.8
 
 From your own top-level robot xacro, include the **macro** (not the composer):
 
@@ -156,101 +172,66 @@ From your own top-level robot xacro, include the **macro** (not the composer):
 </robot>
 ```
 
-`mipa_3_8` always brings the stock left/right arms and BUH-L hands. To swap
-parts, do **not** call that macro — compose the kits yourself at the attach
-frames below.
-
-### Swap hands (keep stock arms)
-
-Include the platform + arms from this package, then mount your own hand
-macros on `left_hand_attach_link` / `right_hand_attach_link` (with or without
-the wrist adaptor). Example sketch:
+### Arms without hands (open flanges)
 
 ```xml
-<robot name="mipa_custom_hands" xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <!-- Platform + arms (same pieces the full-robot macro uses). -->
-  <xacro:include filename="$(find neura_mipa_description)/robots/mipa-3_8/calibration/calibration_offset_default_relative.urdf.xacro"/>
-  <xacro:include filename="$(find neura_mipa_description)/robots/mipa-3_8/base.urdf.xacro"/>
-  <xacro:include filename="$(find neura_mipa_description)/robots/mipa-3_8/torso.urdf.xacro"/>
-  <xacro:include filename="$(find neura_mipa_description)/robots/mipa-3_8_left_arm/left.urdf.xacro"/>
-  <xacro:include filename="$(find neura_mipa_description)/robots/mipa-3_8_right_arm/right.urdf.xacro"/>
-
-  <!-- Your hand macros (must create geometry under the palm / tool frame you choose). -->
-  <xacro:include filename="$(find my_gripper_pkg)/urdf/my_left_gripper.urdf.xacro"/>
-  <xacro:include filename="$(find my_gripper_pkg)/urdf/my_right_gripper.urdf.xacro"/>
-
-  <xacro:mipa_3_8_platform_base mesh_prefix="package://neura_mipa_description/robots/mipa-3_8/"/>
-
-  <link name="torso_link"/>
-  <joint name="torso_joint" type="fixed">
-    <parent link="torso_attach_link"/>
-    <child link="torso_link"/>
-  </joint>
-  <xacro:mipa_3_8_platform_torso
-    mesh_prefix="package://neura_mipa_description/robots/mipa-3_8/"
-    parent_link="torso_link"/>
-
-  <link name="left_arm_link"/>
-  <joint name="left_arm_attach_joint" type="fixed">
-    <parent link="left_arm_attach_link"/>
-    <child link="left_arm_link"/>
-  </joint>
-  <xacro:mipa_3_8_left_arm
-    mesh_prefix="package://neura_mipa_description/robots/mipa-3_8_left_arm/"
-    parent_link="left_arm_link"/>
-
-  <link name="right_arm_link"/>
-  <joint name="right_arm_attach_joint" type="fixed">
-    <parent link="right_arm_attach_link"/>
-    <child link="right_arm_link"/>
-  </joint>
-  <xacro:mipa_3_8_right_arm
-    mesh_prefix="package://neura_mipa_description/robots/mipa-3_8_right_arm/"
-    parent_link="right_arm_link"/>
-
-  <!-- Swap point: parent your grippers at the wrist attach links. -->
-  <joint name="left_gripper_mount" type="fixed">
-    <parent link="left_hand_attach_link"/>
-    <child link="my_left_gripper_base"/>
-  </joint>
-  <xacro:my_left_gripper/>
-
-  <joint name="right_gripper_mount" type="fixed">
-    <parent link="right_hand_attach_link"/>
-    <child link="my_right_gripper_base"/>
-  </joint>
-  <xacro:my_right_gripper/>
-</robot>
+<xacro:mipa_3_8 hand_name="none"/>
 ```
 
-### Swap arms (keep stock hands)
+Or via the composer:
 
-Same idea: keep `mipa_3_8_platform_*`, drop `mipa_3_8_{left,right}_arm`, and
-mount arm macros that honor the contract (`parent_link` at the slider attach
-pose; expose `left_hand_attach_link` / `right_hand_attach_link`). Then attach
-BUH-L (or your hands) the same way the full-robot macro does — flange →
-optional adaptor → palm:
+```bash
+xacro $(ros2 pkg prefix --share neura_mipa_description)/robots/mipa-3_8/mipa-3_8.urdf.xacro \
+  hand_name:=none
+```
+
+### Platform only (no arms)
 
 ```xml
-  <!-- After your custom arms have created left_hand_attach_link: -->
-  <xacro:include filename="$(find neura_mipa_description)/tools/buh-l_left/buh-l_left.urdf.xacro"/>
-  <joint name="left_hand_base_joint" type="fixed">
-    <origin xyz="0 0 0" rpy="${pi/2} ${-pi} 0"/>
-    <parent link="left_hand_attach_link"/>
-    <child link="link_left_hand_base"/>
-  </joint>
-  <!-- adaptor link + palm joint, then: -->
-  <xacro:buh-l_left
-    mesh_prefix="package://neura_mipa_description/tools/buh-l_left/"
-    palm_link="link_left_palm"/>
+<xacro:mipa_3_8 arm_name="none" hand_name="none"/>
 ```
 
-This package currently ships only the MiPA-3.8 arms and BUH-L hands. Other
-arm/hand kits must live in your package (or a future addition here) and match
-the attach frames above.
+### Hands from another package
 
-Includes *inside* this package stay relative so source-tree xacro still works.
-Override `mesh_prefix` / `*_mesh_prefix` only when you need a different root.
+Ship the same layout in your package (must be on the ament index — build and
+`source` that workspace; `hand_pkg` resolves with `$(find)`):
+
+```
+my_hand_description/
+  tools/
+    my_gripper_left/mount.urdf.xacro
+    my_gripper_right/mount.urdf.xacro
+```
+
+Each mount must attach under `left_hand_attach_link` /
+`right_hand_attach_link` and may use the xacro property
+`neura_ee_mesh_prefix` (set by the full-robot macro before include). Then:
+
+```xml
+<xacro:mipa_3_8 hand_name="my_gripper" hand_pkg="my_hand_description"/>
+```
+
+```bash
+xacro $(ros2 pkg prefix --share neura_mipa_description)/robots/mipa-3_8/mipa-3_8.urdf.xacro \
+  hand_name:=my_gripper hand_pkg:=my_hand_description
+```
+
+Stock hands (`hand_pkg:=neura_mipa_description`) keep relative includes so
+source-tree dumps work without ROS. Override
+`left_hand_mesh_prefix` / `right_hand_mesh_prefix` only when the mesh root is
+not `package://<hand_pkg>/tools/<hand_name>_{left,right}/`.
+
+### Future in-repo arm kits
+
+Add `robots/<name>_{left,right}_arm/mount.urdf.xacro`, then:
+
+```xml
+<xacro:mipa_3_8 arm_name="my_arm" hand_name="buh-l"/>
+```
+
+Out-of-tree **arms** are not selected by name yet: compose them on
+`left_arm_attach_link` / `right_arm_attach_link`, or contribute mounts under
+`robots/` here.
 
 ## Tests
 

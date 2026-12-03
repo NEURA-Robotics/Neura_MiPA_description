@@ -1,19 +1,27 @@
 <?xml version="1.0"?>
-<!-- Full-robot macro for mipa-3_8 (base+torso+arms+BUH-L hands with wrist
-     adaptor). Mesh prefixes are prepended to mesh-relative paths under each
-     kit, e.g. package://neura_mipa_description/robots/mipa-3_8_left_arm/. -->
+<!-- Full-robot macro for mipa-3_8 (base + torso + selectable arms/hands).
+
+     arm_name picks in-repo arm kits. hand_name + hand_pkg pick a hand kit
+     from any ROS package that exposes the tools/ layout below. Use "none"
+     on arm_name / hand_name to omit that role.
+
+     Kit layout (resolved from the names — no per-kit branches here):
+       robots/<arm_name>_left_arm/mount.urdf.xacro   (this package, relative)
+       robots/<arm_name>_right_arm/mount.urdf.xacro
+       tools/<hand_name>_{left,right}/mount.urdf.xacro
+         — relative when hand_pkg is neura_mipa_description
+         — else $(find <hand_pkg>)/tools/...
+
+     Adding a hand kit: ship those mount files in hand_pkg; pass hand_name
+     and hand_pkg. Mesh prefixes are prepended to mesh-relative paths. -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:include filename="calibration/calibration_offset_default_relative.urdf.xacro"/>
   <xacro:include filename="base.urdf.xacro"/>
   <xacro:include filename="torso.urdf.xacro"/>
   <xacro:include filename="gemini_camera_frames.urdf.xacro"/>
-  <xacro:include filename="../mipa-3_8_left_arm/left.urdf.xacro"/>
-  <xacro:include filename="../mipa-3_8_right_arm/right.urdf.xacro"/>
-  <xacro:include filename="../../tools/buh-l_left/buh-l_left.urdf.xacro"/>
-  <xacro:include filename="../../tools/buh-l_right/buh-l_right.urdf.xacro"/>
 
   <xacro:macro name="mipa_3_8"
-    params="platform_mesh_prefix:='' left_arm_mesh_prefix:='' right_arm_mesh_prefix:='' left_hand_mesh_prefix:='' right_hand_mesh_prefix:='' use_gemini_extrinsics:=false">
+    params="arm_name:='mipa-3_8' hand_name:='buh-l' hand_pkg:='neura_mipa_description' platform_mesh_prefix:='' left_arm_mesh_prefix:='' right_arm_mesh_prefix:='' left_hand_mesh_prefix:='' right_hand_mesh_prefix:='' use_gemini_extrinsics:=false">
 
   <xacro:mipa_3_8_platform_base mesh_prefix="${platform_mesh_prefix}"/>
 
@@ -45,165 +53,57 @@
     <xacro:gemini_camera_frames parent_link="chassis_right_camera_link" prefix="chassis_right_" mount_xyz="0 0.0475 -0.0"/>
   </xacro:if>
 
-  <link name="left_arm_link">
-    <inertial>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="1e-9"/>
-      <inertia ixx="1e-9" ixy="0" ixz="0" iyy="1e-9" iyz="0" izz="1e-9"/>
-    </inertial>
-  </link>
-  <joint name="left_arm_attach_joint" type="fixed">
-    <origin xyz="0 0 0" rpy="0 0 0"/>
-    <parent link="left_arm_attach_link"/>
-    <child link="left_arm_link"/>
-  </joint>
-  <xacro:mipa_3_8_left_arm
-    mesh_prefix="${left_arm_mesh_prefix}" parent_link="left_arm_link"/>
+  <xacro:unless value="${arm_name == 'none'}">
+    <xacro:property name="neura_left_arm_mesh_prefix" value="${left_arm_mesh_prefix}"/>
+    <xacro:property name="neura_right_arm_mesh_prefix" value="${right_arm_mesh_prefix}"/>
+    <xacro:include filename="../${arm_name}_left_arm/mount.urdf.xacro"/>
+    <xacro:include filename="../${arm_name}_right_arm/mount.urdf.xacro"/>
 
-  <link name="right_arm_link">
-    <inertial>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="1e-9"/>
-      <inertia ixx="1e-9" ixy="0" ixz="0" iyy="1e-9" iyz="0" izz="1e-9"/>
-    </inertial>
-  </link>
-  <joint name="right_arm_attach_joint" type="fixed">
-    <origin xyz="0 0 0" rpy="0 0 0"/>
-    <parent link="right_arm_attach_link"/>
-    <child link="right_arm_link"/>
-  </joint>
-  <xacro:mipa_3_8_right_arm
-    mesh_prefix="${right_arm_mesh_prefix}" parent_link="right_arm_link"/>
+    <link name="left_tcp">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="1e-6"/>
+        <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+      </inertial>
+    </link>
+    <joint name="left_tcp_joint" type="fixed">
+      <origin xyz="-0.01 -0.12 0" rpy="0.5 -1.57 0"/>
+      <parent link="left_hand_attach_link"/>
+      <child link="left_tcp"/>
+    </joint>
 
-  <link name="left_tcp">
-    <inertial>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="1e-6"/>
-      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
-    </inertial>
-  </link>
-  <joint name="left_tcp_joint" type="fixed">
-    <origin xyz="-0.01 -0.12 0" rpy="0.5 -1.57 0"/>
-    <parent link="left_hand_attach_link"/>
-    <child link="left_tcp"/>
-  </joint>
-  <!-- BUH-L left: flange -> wrist adaptor -> palm (same chain as NRD / mipa_description). -->
-  <joint name="left_hand_base_joint" type="fixed">
-    <origin xyz="0 0 0" rpy="${pi/2} ${-pi/2 - pi/2} 0"/>
-    <parent link="left_hand_attach_link"/>
-    <child link="link_left_hand_base"/>
-  </joint>
-  <link name="link_left_hand_base">
-    <inertial>
-      <origin xyz="0 0 0.015" rpy="0 0 0"/>
-      <mass value="0.169646003"/>
-      <inertia ixx="0.000056195" ixy="0" ixz="0" iyy="0.000056195" iyz="0" izz="0.000086944"/>
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0.015" rpy="0 0 0"/>
-      <geometry>
-        <cylinder length="0.03" radius="0.025"/>
-      </geometry>
-      <material name="buh_l_adaptor_steel">
-        <color rgba="0.72 0.72 0.74 1"/>
-      </material>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0.015" rpy="0 0 0"/>
-      <geometry>
-        <cylinder length="0.03" radius="0.025"/>
-      </geometry>
-    </collision>
-  </link>
-  <joint name="left_adaptor_palm_joint" type="fixed">
-    <origin xyz="0.005 0 0.03" rpy="0 0 0"/>
-    <parent link="link_left_hand_base"/>
-    <child link="link_left_palm"/>
-  </joint>
-  <xacro:buh-l_left
-    mesh_prefix="${left_hand_mesh_prefix}"
-    palm_link="link_left_palm"
-    joint_index_mcp="left_index_finger_proximal"
-    joint_index_pip="mimic_left_index_intermediate"
-    joint_index_dip="mimic_left_index_distal"
-    joint_middle_mcp="left_middle_finger_proximal"
-    joint_middle_pip="mimic_left_middle_intermediate"
-    joint_middle_dip="mimic_left_middle_distal"
-    joint_ring_mcp="left_ring_finger_proximal"
-    joint_ring_pip="mimic_left_ring_intermediate"
-    joint_ring_dip="mimic_left_ring_distal"
-    joint_pinky_mcp="left_pinky_finger_proximal"
-    joint_pinky_pip="mimic_left_pinky_intermediate"
-    joint_pinky_dip="mimic_left_pinky_distal"
-    joint_thumb_cmc_roll="left_thumb_finger_proximal_yaw"
-    joint_thumb_cmc_pitch="left_thumb_finger_proximal_pitch"
-    joint_thumb_pip="mimic_left_thumb_intermediate"
-    joint_thumb_dip="mimic_left_thumb_distal"/>
+    <link name="right_tcp">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="1e-6"/>
+        <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+      </inertial>
+    </link>
+    <joint name="right_tcp_joint" type="fixed">
+      <origin xyz="-0.01 -0.12 0" rpy="-0.5 1.57 3.1416"/>
+      <parent link="right_hand_attach_link"/>
+      <child link="right_tcp"/>
+    </joint>
 
-  <link name="right_tcp">
-    <inertial>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="1e-6"/>
-      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
-    </inertial>
-  </link>
-  <joint name="right_tcp_joint" type="fixed">
-    <origin xyz="-0.01 -0.12 0" rpy="-0.5 1.57 3.1416"/>
-    <parent link="right_hand_attach_link"/>
-    <child link="right_tcp"/>
-  </joint>
-  <!-- BUH-L right: flange -> wrist adaptor -> palm. -->
-  <joint name="right_hand_base_joint" type="fixed">
-    <origin xyz="0 0 0" rpy="${pi/2} ${-pi/2 - pi/2} 0"/>
-    <parent link="right_hand_attach_link"/>
-    <child link="link_right_hand_base"/>
-  </joint>
-  <link name="link_right_hand_base">
-    <inertial>
-      <origin xyz="0 0 0.015" rpy="0 0 0"/>
-      <mass value="0.169646003"/>
-      <inertia ixx="0.000056195" ixy="0" ixz="0" iyy="0.000056195" iyz="0" izz="0.000086944"/>
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0.015" rpy="0 0 0"/>
-      <geometry>
-        <cylinder length="0.03" radius="0.025"/>
-      </geometry>
-      <material name="buh_l_adaptor_steel">
-        <color rgba="0.72 0.72 0.74 1"/>
-      </material>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0.015" rpy="0 0 0"/>
-      <geometry>
-        <cylinder length="0.03" radius="0.025"/>
-      </geometry>
-    </collision>
-  </link>
-  <joint name="right_adaptor_palm_joint" type="fixed">
-    <origin xyz="0.005 0 0.03" rpy="0 0 0"/>
-    <parent link="link_right_hand_base"/>
-    <child link="link_right_palm"/>
-  </joint>
-  <xacro:buh-l_right
-    mesh_prefix="${right_hand_mesh_prefix}"
-    palm_link="link_right_palm"
-    joint_index_mcp="right_index_finger_proximal"
-    joint_index_pip="mimic_right_index_intermediate"
-    joint_index_dip="mimic_right_index_distal"
-    joint_middle_mcp="right_middle_finger_proximal"
-    joint_middle_pip="mimic_right_middle_intermediate"
-    joint_middle_dip="mimic_right_middle_distal"
-    joint_ring_mcp="right_ring_finger_proximal"
-    joint_ring_pip="mimic_right_ring_intermediate"
-    joint_ring_dip="mimic_right_ring_distal"
-    joint_pinky_mcp="right_pinky_finger_proximal"
-    joint_pinky_pip="mimic_right_pinky_intermediate"
-    joint_pinky_dip="mimic_right_pinky_distal"
-    joint_thumb_cmc_roll="right_thumb_finger_proximal_yaw"
-    joint_thumb_cmc_pitch="right_thumb_finger_proximal_pitch"
-    joint_thumb_pip="mimic_right_thumb_intermediate"
-    joint_thumb_dip="mimic_right_thumb_distal"/>
+    <xacro:unless value="${hand_name == 'none'}">
+      <!-- Same-package mounts stay relative so source-tree / pip xacro works
+           without ament_index. Other packages resolve via $(find hand_pkg). -->
+      <xacro:property name="neura_ee_mesh_prefix" value="${left_hand_mesh_prefix}"/>
+      <xacro:if value="${hand_pkg == 'neura_mipa_description'}">
+        <xacro:include filename="../../tools/${hand_name}_left/mount.urdf.xacro"/>
+      </xacro:if>
+      <xacro:unless value="${hand_pkg == 'neura_mipa_description'}">
+        <xacro:include filename="$(find ${hand_pkg})/tools/${hand_name}_left/mount.urdf.xacro"/>
+      </xacro:unless>
+      <xacro:property name="neura_ee_mesh_prefix" value="${right_hand_mesh_prefix}"/>
+      <xacro:if value="${hand_pkg == 'neura_mipa_description'}">
+        <xacro:include filename="../../tools/${hand_name}_right/mount.urdf.xacro"/>
+      </xacro:if>
+      <xacro:unless value="${hand_pkg == 'neura_mipa_description'}">
+        <xacro:include filename="$(find ${hand_pkg})/tools/${hand_name}_right/mount.urdf.xacro"/>
+      </xacro:unless>
+    </xacro:unless>
+  </xacro:unless>
 
   </xacro:macro>
 </robot>
