@@ -13,14 +13,16 @@ import pytest
 Canonical = tuple[str, list[tuple[str, str]], list["Canonical"]]
 
 REPO = Path(__file__).resolve().parent.parent
+PACKAGE = "neura_mipa_description"
+PACKAGE_URI = f"package://{PACKAGE}/"
 
 # (directory, xacro file, xacro args, committed URDF); keep in sync with
 # scripts/generate_urdfs.sh.
 VARIANTS: list[tuple[str, str, list[str], str]] = [
-    ("mipa-3_8", "mipa-3_8.urdf.xacro", [], "mipa-3_8.urdf"),
-    ("mipa-3_8", "mipa-3_8.urdf.xacro", ["use_gemini_extrinsics:=true"], "mipa-3_8_extrinsics.urdf"),
-    ("mipa-3_8_left_arm", "mipa_3_8_left_arm.urdf.xacro", [], "mipa_3_8_left_arm.urdf"),
-    ("mipa-3_8_right_arm", "mipa_3_8_right_arm.urdf.xacro", [], "mipa_3_8_right_arm.urdf"),
+    ("robots/mipa-3_8", "mipa-3_8.urdf.xacro", [], "mipa-3_8.urdf"),
+    ("robots/mipa-3_8", "mipa-3_8.urdf.xacro", ["use_gemini_extrinsics:=true"], "mipa-3_8_extrinsics.urdf"),
+    ("robots/mipa-3_8_left_arm", "mipa_3_8_left_arm.urdf.xacro", [], "mipa_3_8_left_arm.urdf"),
+    ("robots/mipa-3_8_right_arm", "mipa_3_8_right_arm.urdf.xacro", [], "mipa_3_8_right_arm.urdf"),
 ]
 URDFS = [REPO / d / urdf for d, _, _, urdf in VARIANTS]
 
@@ -45,8 +47,15 @@ def attr(element: ET.Element, name: str) -> str:
     return value
 
 
+def resolve_mesh(filename: str, base: Path) -> Path:
+    """Resolve a mesh filename against the package share or a URDF directory."""
+    if filename.startswith(PACKAGE_URI):
+        return (REPO / filename[len(PACKAGE_URI):]).resolve()
+    return (base / filename).resolve()
+
+
 def test_all_urdfs_are_covered() -> None:
-    assert set(REPO.glob("*/*.urdf")) == set(URDFS)
+    assert set(REPO.glob("robots/*/*.urdf")) == set(URDFS)
 
 
 @pytest.mark.parametrize("directory, xacro_file, args, urdf", VARIANTS, ids=[v[3] for v in VARIANTS])
@@ -71,7 +80,7 @@ def test_urdf_is_syntactically_valid(urdf: Path) -> None:
 def test_all_referenced_meshes_exist(urdf: Path) -> None:
     missing = [
         attr(mesh, "filename") for mesh in load(urdf).iter("mesh")
-        if not (urdf.parent / attr(mesh, "filename")).is_file()
+        if not resolve_mesh(attr(mesh, "filename"), urdf.parent).is_file()
     ]
     assert not missing
 
@@ -108,7 +117,7 @@ def mesh_problem(path: Path) -> str | None:
 
 
 def test_meshes_are_valid() -> None:
-    meshes = [path for path in REPO.glob("*/meshes/**/*") if path.is_file()]
+    meshes = [path for path in REPO.glob("**/meshes/**/*") if path.is_file()]
     assert meshes
     problems = {
         str(path.relative_to(REPO)): problem for path in meshes
@@ -142,18 +151,18 @@ def test_joint_limits_are_plausible(urdf: Path) -> None:
 
 
 def canonical(element: ET.Element, base: Path) -> Canonical:
-    """Comparable form of an element; mesh paths resolved relative to base."""
+    """Comparable form of an element; mesh paths resolved to absolute paths."""
     attrs = dict(element.attrib)
     if element.tag == "mesh":
-        attrs["filename"] = str((base / attrs["filename"]).resolve())
+        attrs["filename"] = str(resolve_mesh(attrs["filename"], base))
     return (element.tag, sorted(attrs.items()), [canonical(c, base) for c in element])
 
 
-@pytest.mark.parametrize("arm", ["mipa-3_8_left_arm/mipa_3_8_left_arm.urdf",
-                                 "mipa-3_8_right_arm/mipa_3_8_right_arm.urdf"])
+@pytest.mark.parametrize("arm", ["robots/mipa-3_8_left_arm/mipa_3_8_left_arm.urdf",
+                                 "robots/mipa-3_8_right_arm/mipa_3_8_right_arm.urdf"])
 def test_arm_matches_full_robot(arm: str) -> None:
     arm_urdf = REPO / arm
-    full_urdf = REPO / "mipa-3_8/mipa-3_8.urdf"
+    full_urdf = REPO / "robots/mipa-3_8/mipa-3_8.urdf"
     full = {(e.tag, e.get("name")): e for e in load(full_urdf)}
 
     for element in load(arm_urdf):
