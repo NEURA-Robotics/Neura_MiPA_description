@@ -17,6 +17,11 @@ jobs:
       run:
         shell: bash
     steps:
+      # ros:* images do not ship git-lfs; checkout with lfs: true needs it on PATH.
+      - run: |
+          apt-get update
+          apt-get install -y git-lfs
+          git lfs install
       - uses: actions/checkout@v4
         with:
           path: src/neura_mipa_description
