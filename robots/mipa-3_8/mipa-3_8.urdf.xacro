@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!-- Full robot mipa-3_8 (base+torso+selectable arms/hands).
+
+     Regenerate the URDFs (from repo root): ./scripts/generate_urdfs.sh -->
+<robot name="mipa-3_8" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="arm_name" default="mipa-3_8"/>
+  <xacro:arg name="hand_name" default="buh-l"/>
+  <!-- ROS package that owns tools/<hand_name>_{left,right}/mount.urdf.xacro -->
+  <xacro:arg name="hand_pkg" default="neura_mipa_description"/>
+  <xacro:arg name="use_gemini_extrinsics" default="false"/>
+
+  <xacro:include filename="mipa-3_8_macro.urdf.xacro"/>
+
+  <xacro:mipa_3_8 arm_name="$(arg arm_name)"
+    hand_name="$(arg hand_name)"
+    hand_pkg="$(arg hand_pkg)"
+    use_gemini_extrinsics="$(arg use_gemini_extrinsics)"/>
+</robot>
