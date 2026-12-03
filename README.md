@@ -73,8 +73,7 @@ base_footprint
   wrist.
 - Hands hang off `*_hand_attach_link`. The stock full-robot macro inserts a
   Ø50×30 mm wrist adaptor (`link_*_hand_base`) between flange and palm.
-- Mesh paths are `${mesh_prefix}meshes/...` with
-  `package://neura_mipa_description/...` defaults.
+- Kit meshes use `package://…/meshes/...` URIs hardcoded in each kit.
 
 ```
 robots/
@@ -158,8 +157,7 @@ require an arm kit so `*_hand_attach_link` exists.
 
 New hand kit = those `mount.urdf.xacro` files (plus meshes/macros) in
 `hand_pkg`. The full-robot macro includes them by name; you do not edit
-`mipa-3_8_macro`. Mesh prefixes default to
-`package://<hand_pkg>/tools/<hand_name>_{left,right}/`.
+`mipa-3_8_macro`. Hand kits own their `package://…` mesh URIs.
 
 ### Stock MiPA-3.8
 
@@ -204,8 +202,7 @@ my_hand_description/
 ```
 
 Each mount must attach under `left_hand_attach_link` /
-`right_hand_attach_link` and may use the xacro property
-`neura_ee_mesh_prefix` (set by the full-robot macro before include). Then:
+`right_hand_attach_link` and hardcode its own `package://…` mesh paths. Then:
 
 ```xml
 <xacro:mipa_3_8 hand_name="my_gripper" hand_pkg="my_hand_description"/>
@@ -217,9 +214,7 @@ xacro $(ros2 pkg prefix --share neura_mipa_description)/robots/mipa-3_8/mipa-3_8
 ```
 
 Stock hands (`hand_pkg:=neura_mipa_description`) keep relative includes so
-source-tree dumps work without ROS. Override
-`left_hand_mesh_prefix` / `right_hand_mesh_prefix` only when the mesh root is
-not `package://<hand_pkg>/tools/<hand_name>_{left,right}/`.
+source-tree dumps work without ROS.
 
 ### Future in-repo arm kits
 

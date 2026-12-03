@@ -1,8 +1,5 @@
 <?xml version="1.0"?>
-<!-- Mount left MiPA-3.8 arm on left_arm_attach_link.
-
-     Expects xacro property neura_left_arm_mesh_prefix (package://… or
-     relative prefix for meshes). -->
+<!-- Mount left MiPA-3.8 arm on left_arm_attach_link. -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:include filename="left.urdf.xacro"/>
 
@@ -18,6 +15,5 @@
     <parent link="left_arm_attach_link"/>
     <child link="left_arm_link"/>
   </joint>
-  <xacro:mipa_3_8_left_arm
-    mesh_prefix="${neura_left_arm_mesh_prefix}" parent_link="left_arm_link"/>
+  <xacro:mipa_3_8_left_arm parent_link="left_arm_link"/>
 </robot>

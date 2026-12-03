@@ -5,7 +5,7 @@
     right_arm_mount_link is the flange mesh (was on torso); rbase_joint
     carries the flange offset after the mount.
   -->
-  <xacro:macro name="mipa_3_8_right_arm" params="mesh_prefix:='' parent_link rbase_link:=rbase_link r_link1:=r_link1 r_link2:=r_link2 r_link3:=r_link3 r_link4:=r_link4 r_link5:=r_link5 r_link6:=r_link6 r_link7:=r_link7 r_link8:=r_link8 right_arm_cam_link:=right_arm_cam_link right_hand_attach_link:=right_hand_attach_link right_arm_mount_link:=right_arm_mount_link right_arm_mount_joint:=right_arm_mount_joint rbase_joint:=rbase_joint r_joint1:=r_joint1 r_joint2:=r_joint2 r_joint3:=r_joint3 r_joint4:=r_joint4 r_joint5:=r_joint5 r_joint6:=r_joint6 r_joint7:=r_joint7 r_joint8:=r_joint8 right_arm_cam_joint:=right_arm_cam_joint r_link8_to_right_hand_calib_joint:=r_link8_to_right_hand_calib_joint">
+  <xacro:macro name="mipa_3_8_right_arm" params="parent_link rbase_link:=rbase_link r_link1:=r_link1 r_link2:=r_link2 r_link3:=r_link3 r_link4:=r_link4 r_link5:=r_link5 r_link6:=r_link6 r_link7:=r_link7 r_link8:=r_link8 right_arm_cam_link:=right_arm_cam_link right_hand_attach_link:=right_hand_attach_link right_arm_mount_link:=right_arm_mount_link right_arm_mount_joint:=right_arm_mount_joint rbase_joint:=rbase_joint r_joint1:=r_joint1 r_joint2:=r_joint2 r_joint3:=r_joint3 r_joint4:=r_joint4 r_joint5:=r_joint5 r_joint6:=r_joint6 r_joint7:=r_joint7 r_joint8:=r_joint8 right_arm_cam_joint:=right_arm_cam_joint r_link8_to_right_hand_calib_joint:=r_link8_to_right_hand_calib_joint">
 
   <!-- Flange mount mesh; parent_link is already at the slider attach pose. -->
   <link name="${right_arm_mount_link}">
@@ -17,7 +17,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/visual/right_arm_mount_link.STL"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_right_arm/meshes/visual/right_arm_mount_link.STL"/>
       </geometry>
       <material name="">
         <color rgba="1 1 1 1"/>
@@ -26,7 +26,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/collision/right_arm_mount_link_convex_hull.obj"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_right_arm/meshes/collision/right_arm_mount_link_convex_hull.obj"/>
       </geometry>
     </collision>
   </link>
@@ -46,7 +46,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/visual/rbase_link.STL"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_right_arm/meshes/visual/rbase_link.STL"/>
       </geometry>
       <material name="">
         <color rgba="0.64706 0.61961 0.58824 1"/>
@@ -55,7 +55,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/collision/rbase_link_convex_hull.obj"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_right_arm/meshes/collision/rbase_link_convex_hull.obj"/>
       </geometry>
     </collision>
   </link>
@@ -74,7 +74,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/visual/r_link1.STL"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_right_arm/meshes/visual/r_link1.STL"/>
       </geometry>
       <material name="">
         <color rgba="0.89804 0.91765 0.92941 1"/>
@@ -83,7 +83,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/collision/r_link1_convex_hull.obj"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_right_arm/meshes/collision/r_link1_convex_hull.obj"/>
       </geometry>
     </collision>
   </link>
@@ -103,7 +103,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/visual/r_link2.STL"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_right_arm/meshes/visual/r_link2.STL"/>
       </geometry>
       <material name="">
         <color rgba="0.89804 0.91765 0.92941 1"/>
@@ -112,7 +112,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/collision/r_link2_convex_hull.obj"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_right_arm/meshes/collision/r_link2_convex_hull.obj"/>
       </geometry>
     </collision>
   </link>
@@ -132,7 +132,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 -3.1416"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/visual/r_link3.STL"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_right_arm/meshes/visual/r_link3.STL"/>
       </geometry>
       <material name="">
         <color rgba="0.89804 0.91765 0.92941 1"/>
@@ -141,7 +141,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 -3.1416"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/collision/r_link3_convex_hull.obj"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_right_arm/meshes/collision/r_link3_convex_hull.obj"/>
       </geometry>
     </collision>
   </link>
@@ -161,7 +161,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 -3.1416"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/visual/r_link4.STL"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_right_arm/meshes/visual/r_link4.STL"/>
       </geometry>
       <material name="">
         <color rgba="0.89804 0.91765 0.92941 1"/>
@@ -170,7 +170,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 -3.1416"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/collision/r_link4_convex_hull.obj"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_right_arm/meshes/collision/r_link4_convex_hull.obj"/>
       </geometry>
     </collision>
   </link>
@@ -190,7 +190,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/visual/r_link5.STL"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_right_arm/meshes/visual/r_link5.STL"/>
       </geometry>
       <material name="">
         <color rgba="0.89804 0.91765 0.92941 1"/>
@@ -199,7 +199,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/collision/r_link5_convex_hull.obj"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_right_arm/meshes/collision/r_link5_convex_hull.obj"/>
       </geometry>
     </collision>
   </link>
@@ -219,7 +219,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="-3.1416 0 -1.5708"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/visual/r_link6.STL"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_right_arm/meshes/visual/r_link6.STL"/>
       </geometry>
       <material name="">
         <color rgba="1 1 1 1"/>
@@ -228,7 +228,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="-3.1416 0 -1.5708"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/collision/r_link6_convex_hull.obj"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_right_arm/meshes/collision/r_link6_convex_hull.obj"/>
       </geometry>
     </collision>
   </link>
@@ -248,7 +248,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="1.5708 0 -3.1416"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/visual/r_link7.STL"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_right_arm/meshes/visual/r_link7.STL"/>
       </geometry>
       <material name="">
         <color rgba="0.89804 0.91765 0.92941 1"/>
@@ -257,7 +257,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="1.5708 0 -3.1416"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/collision/r_link7_convex_hull.obj"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_right_arm/meshes/collision/r_link7_convex_hull.obj"/>
       </geometry>
     </collision>
   </link>
@@ -277,7 +277,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 -3.1416"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/visual/r_link8.STL"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_right_arm/meshes/visual/r_link8.STL"/>
       </geometry>
       <material name="">
         <color rgba="0.89804 0.91765 0.92941 1"/>
@@ -286,7 +286,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 -3.1416"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/collision/r_link8_convex_hull.obj"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_right_arm/meshes/collision/r_link8_convex_hull.obj"/>
       </geometry>
     </collision>
   </link>
@@ -305,7 +305,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/visual/right_arm_cam_link.STL"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_right_arm/meshes/visual/right_arm_cam_link.STL"/>
       </geometry>
       <material name="">
         <color rgba="0.89804 0.91765 0.92941 1"/>
@@ -314,7 +314,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <mesh filename="${mesh_prefix}meshes/collision/right_arm_cam_link_convex_hull.obj"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_right_arm/meshes/collision/right_arm_cam_link_convex_hull.obj"/>
       </geometry>
     </collision>
   </link>

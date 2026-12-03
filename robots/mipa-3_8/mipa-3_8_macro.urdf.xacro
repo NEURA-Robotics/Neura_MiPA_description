@@ -12,8 +12,7 @@
          — relative when hand_pkg is neura_mipa_description
          — else $(find <hand_pkg>)/tools/...
 
-     Adding a hand kit: ship those mount files in hand_pkg; pass hand_name
-     and hand_pkg. Mesh prefixes are prepended to mesh-relative paths. -->
+     Each kit hardcodes its own package:// mesh URIs. -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:include filename="calibration/calibration_offset_default_relative.urdf.xacro"/>
   <xacro:include filename="base.urdf.xacro"/>
@@ -21,9 +20,9 @@
   <xacro:include filename="gemini_camera_frames.urdf.xacro"/>
 
   <xacro:macro name="mipa_3_8"
-    params="arm_name:='mipa-3_8' hand_name:='buh-l' hand_pkg:='neura_mipa_description' platform_mesh_prefix:='' left_arm_mesh_prefix:='' right_arm_mesh_prefix:='' left_hand_mesh_prefix:='' right_hand_mesh_prefix:='' use_gemini_extrinsics:=false">
+    params="arm_name:='mipa-3_8' hand_name:='buh-l' hand_pkg:='neura_mipa_description' use_gemini_extrinsics:=false">
 
-  <xacro:mipa_3_8_platform_base mesh_prefix="${platform_mesh_prefix}"/>
+  <xacro:mipa_3_8_platform_base/>
 
   <link name="torso_link">
     <inertial>
@@ -37,8 +36,7 @@
     <parent link="torso_attach_link"/>
     <child link="torso_link"/>
   </joint>
-  <xacro:mipa_3_8_platform_torso
-    mesh_prefix="${platform_mesh_prefix}" parent_link="torso_link"/>
+  <xacro:mipa_3_8_platform_torso parent_link="torso_link"/>
 
   <!-- Optional Gemini optical frames (extrinsics dump). Prefixes match
        Orbbec driver camera_name (e.g. front_lower_cam_depth_frame). -->
@@ -54,8 +52,6 @@
   </xacro:if>
 
   <xacro:unless value="${arm_name == 'none'}">
-    <xacro:property name="neura_left_arm_mesh_prefix" value="${left_arm_mesh_prefix}"/>
-    <xacro:property name="neura_right_arm_mesh_prefix" value="${right_arm_mesh_prefix}"/>
     <xacro:include filename="../${arm_name}_left_arm/mount.urdf.xacro"/>
     <xacro:include filename="../${arm_name}_right_arm/mount.urdf.xacro"/>
 
@@ -88,14 +84,12 @@
     <xacro:unless value="${hand_name == 'none'}">
       <!-- Same-package mounts stay relative so source-tree / pip xacro works
            without ament_index. Other packages resolve via $(find hand_pkg). -->
-      <xacro:property name="neura_ee_mesh_prefix" value="${left_hand_mesh_prefix}"/>
       <xacro:if value="${hand_pkg == 'neura_mipa_description'}">
         <xacro:include filename="../../tools/${hand_name}_left/mount.urdf.xacro"/>
       </xacro:if>
       <xacro:unless value="${hand_pkg == 'neura_mipa_description'}">
         <xacro:include filename="$(find ${hand_pkg})/tools/${hand_name}_left/mount.urdf.xacro"/>
       </xacro:unless>
-      <xacro:property name="neura_ee_mesh_prefix" value="${right_hand_mesh_prefix}"/>
       <xacro:if value="${hand_pkg == 'neura_mipa_description'}">
         <xacro:include filename="../../tools/${hand_name}_right/mount.urdf.xacro"/>
       </xacro:if>
