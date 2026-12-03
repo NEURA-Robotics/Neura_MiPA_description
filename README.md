@@ -22,48 +22,236 @@
   </a>
 </p>
 
-URDF files for Neura's [MiPA robot][1].
+ROS 2 URDF / xacro for Neura's [MiPA robots][1]. Package name:
+`neura_mipa_description`.
 
+This package is the home for MiPA robot descriptions. Every MiPA model
+shares the same kit layout and attach contract below; future models are
+added as sibling folders under `robots/` (and matching tools).
 
-Each _mipa_ directory holds the `.xacro` sources, ready-to-use `.urdf` files and
-the meshes. This description currently comes without end effectors.
-See
-[`mipa-3_8/README.md`](mipa-3_8/README.md) for how to attach your own.
+**Currently shipped:** only **MiPA-3.8**. In paths and xacro identifiers
+that model is spelled `mipa-3_8` (for example
+`robots/mipa-3_8/`, macro `mipa_3_8`). Substitute that for `<model>` in
+the commands and paths in this README until more models land.
 
-## Plain usage
+## Install
 
-Load the `.urdf` files directly. Mesh paths are relative to the URDF file.
-
-## ROS 2
-
-`neura_mipa_description` is an `ament_cmake` package.
+Meshes are stored with [Git LFS](https://git-lfs.com). Install the client
+once, then pull the real mesh blobs (without this, checkout leaves small
+pointer files and RViz cannot load visuals).
 
 ```bash
+# Once per machine (Debian/Ubuntu):
+sudo apt install git-lfs
+git lfs install
+
 cd ~/ros2_ws/src
 git clone https://github.com/NEURA-Robotics/Neura_MiPA_description.git
+cd Neura_MiPA_description
+git lfs pull
 cd ~/ros2_ws
-rosdep install --from-paths src --ignore-src -y
+rosdep install -i --from-path src --rosdistro $ROS_DISTRO -y
 colcon build --packages-select neura_mipa_description
 source install/setup.bash
+```
+
+If meshes were already cloned as pointers, run `git lfs pull` in the
+package repo, then rebuild and `source install/setup.bash` again so the
+install share picks up the real files.
+
+## How MiPA is structured
+
+Each MiPA is assembled from kit roles. Every role is its own folder of
+xacro macros + meshes; the full-robot macro wires them together at fixed
+attach frames. Robot kits live under `robots/`; end effectors under
+`tools/`. Stock models ship with BUH-L hands and a wrist adaptor on each
+flange. Per-model notes live under `robots/<model>/README.md`.
+
+```
+base_footprint
+└── base_link                    # mobile base (wheels, chassis cams, radars)
+    └── … → torso_attach_link
+        └── torso_link / slide_link   # prismatic lift + body cameras
+            ├── left_arm_attach_link  → left arm → left_hand_attach_link  → hand
+            └── right_arm_attach_link → right arm → right_hand_attach_link → hand
+```
+
+| Role | Folder | Macro | Mounts on |
+|---|---|---|---|
+| Platform base | `robots/<model>/` | platform base macro | (root) |
+| Platform torso | `robots/<model>/` | platform torso macro | `torso_link` |
+| Left arm | `robots/<model>_left_arm/` | left-arm macro | `left_arm_attach_link` (via `left_arm_link`) |
+| Right arm | `robots/<model>_right_arm/` | right-arm macro | `right_arm_attach_link` (via `right_arm_link`) |
+| Left hand | `tools/<hand>_left/` | left-hand macro | `left_hand_attach_link` (via wrist adaptor) |
+| Right hand | `tools/<hand>_right/` | right-hand macro | `right_hand_attach_link` (via wrist adaptor) |
+
+**Attach contract**
+
+- Arms take `parent_link` already at the slider attach pose; the arm’s
+  `*_arm_mount_joint` is identity onto that parent, and `*base_joint`
+  carries the flange offset. The arm creates `*_hand_attach_link` at the
+  wrist.
+- Hands hang off `*_hand_attach_link`. The stock full-robot macro inserts a
+  Ø50×30 mm wrist adaptor (`link_*_hand_base`) between flange and palm.
+- Kit meshes use `package://…/meshes/...` URIs hardcoded in each kit.
+
+```
+robots/
+  <model>/                 # base, torso, composer + full-robot macro
+  <model>_left_arm/        # left arm kinematics + meshes
+  <model>_right_arm/       # right arm kinematics + meshes
+tools/
+  <hand>_left/             # left hand
+  <hand>_right/            # right hand
+launch/view_mipa.launch.py
+rviz/view.rviz
+```
+
+## RViz (URDF only)
+
+Joint sliders + robot model — no MoveIt planning:
+
+```bash
 ros2 launch neura_mipa_description view_mipa.launch.py
 ```
 
-ROS tools need `package://` mesh paths, so don't load the `.urdf` files.
-Run xacro with the mesh prefixes instead:
+List launch args:
 
 ```bash
-xacro $(ros2 pkg prefix --share neura_mipa_description)/mipa-3_8/mipa-3_8.urdf.xacro \
-  platform_mesh_prefix:=package://neura_mipa_description/mipa-3_8/ \
-  left_arm_mesh_prefix:=package://neura_mipa_description/mipa-3_8_left_arm/ \
-  right_arm_mesh_prefix:=package://neura_mipa_description/mipa-3_8_right_arm/
+ros2 launch neura_mipa_description view_mipa.launch.py -s
 ```
 
-In your own xacro, include `$(find neura_mipa_description)/mipa-3_8/mipa-3_8_macro.urdf.xacro`
-and pass the same prefixes to the `mipa_3_8` macro.
+Useful args:
+
+| Arg | Default | Meaning |
+|---|---|---|
+| `software_gl` | `false` | Set `LIBGL_ALWAYS_SOFTWARE=1`. Off by default (same as `mipa_moveit_config` demo). Use `software_gl:=true` if GL init segfaults in a container. |
+
+## Composer vs macro
+
+| File | Role |
+|---|---|
+| `robots/<model>/<model>.urdf.xacro` | **Composer** — standalone top-level `<robot>`. Use this for launch, RViz, and URDF dumps. |
+| `robots/<model>/<model>_macro.urdf.xacro` | **Macro** — defines the full-robot xacro so another package can instantiate the assembly inside *its* `<robot>`. |
+
+Do not `<xacro:include>` the composer from another robot xacro: that nests a
+second `<robot>`, which is invalid. Include the macro and call it instead.
+
+MiPA is a full standalone robot, not a sub-mechanism. The macro is an API for
+downstream composers, not a way to mount MiPA under a different robot.
+
+## Expand the URDF
+
+Mesh paths use `package://neura_mipa_description/...`. After the package is
+built and sourced, expand the **composer**:
+
+```bash
+xacro $(ros2 pkg prefix --share neura_mipa_description)/robots/<model>/<model>.urdf.xacro
+```
+
+Gemini optical frames (extrinsics dump), when the model supports them:
+
+```bash
+xacro $(ros2 pkg prefix --share neura_mipa_description)/robots/<model>/<model>.urdf.xacro \
+  use_gemini_extrinsics:=true
+```
+
+Committed `.urdf` dumps are regenerated from xacro:
+
+```bash
+./scripts/generate_urdfs.sh
+```
+
+## Examples
+
+The full-robot macro selects arm kits in this package with `arm_name`, and
+hand kits from any ROS package with `hand_name` + `hand_pkg`. Use `none` to
+omit a role. Hands require an arm kit so `*_hand_attach_link` exists.
+
+| Arg | Meaning |
+|---|---|
+| `arm_name` | Resolves `robots/<arm_name>_{left,right}_arm/mount.urdf.xacro` in this package (`none` to omit) |
+| `hand_name` | Kit folder name under `tools/` (`none` to omit) |
+| `hand_pkg` | ROS package that owns `tools/<hand_name>_{left,right}/mount.urdf.xacro` (default `neura_mipa_description`) |
+
+New hand kit = those `mount.urdf.xacro` files (plus meshes/macros) in
+`hand_pkg`. The full-robot macro includes them by name; you do not edit the
+model macro. Hand kits own their `package://…` mesh URIs.
+
+The full-robot xacro name is the model id with hyphens turned into
+underscores (folder `mipa-3_8` → macro `mipa_3_8`). Examples below use
+`MODEL` for that name.
+
+### Stock model
+
+From your own top-level robot xacro, include the **macro** (not the composer):
+
+```xml
+<robot name="my_bringup" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find neura_mipa_description)/robots/<model>/<model>_macro.urdf.xacro"/>
+  <xacro:MODEL/>
+</robot>
+```
+
+### Arms without hands (open flanges)
+
+```xml
+<xacro:MODEL hand_name="none"/>
+```
+
+Or via the composer:
+
+```bash
+xacro $(ros2 pkg prefix --share neura_mipa_description)/robots/<model>/<model>.urdf.xacro \
+  hand_name:=none
+```
+
+### Platform only (no arms)
+
+```xml
+<xacro:MODEL arm_name="none" hand_name="none"/>
+```
+
+### Hands from another package
+
+Ship the same layout in your package (must be on the ament index — build and
+`source` that workspace; `hand_pkg` resolves with `$(find)`):
+
+```
+my_hand_description/
+  tools/
+    my_gripper_left/mount.urdf.xacro
+    my_gripper_right/mount.urdf.xacro
+```
+
+Each mount must attach under `left_hand_attach_link` /
+`right_hand_attach_link` and hardcode its own `package://…` mesh paths. Then:
+
+```xml
+<xacro:MODEL hand_name="my_gripper" hand_pkg="my_hand_description"/>
+```
+
+```bash
+xacro $(ros2 pkg prefix --share neura_mipa_description)/robots/<model>/<model>.urdf.xacro \
+  hand_name:=my_gripper hand_pkg:=my_hand_description
+```
+
+Stock hands (`hand_pkg:=neura_mipa_description`) keep relative includes so
+source-tree dumps work without ROS.
+
+### Future in-repo arm kits
+
+Add `robots/<name>_{left,right}_arm/mount.urdf.xacro`, then:
+
+```xml
+<xacro:MODEL arm_name="my_arm" hand_name="buh-l"/>
+```
+
+Out-of-tree **arms** are not selected by name yet: compose them on
+`left_arm_attach_link` / `right_arm_attach_link`, or contribute mounts under
+`robots/` here.
 
 ## Tests
-
-To run the URDF checks locally:
 
 ```bash
 sudo apt install liburdfdom-tools   # provides check_urdf
@@ -73,5 +261,11 @@ pytest tests
 
 After changing a `.xacro` file, regenerate the URDFs with
 `./scripts/generate_urdfs.sh` and commit them together.
+
+Installed-package smoke check (sourced workspace after `colcon build`):
+
+```bash
+./scripts/check_ros_package.sh
+```
 
 [1]: https://neura-robotics.com/products/mipa/

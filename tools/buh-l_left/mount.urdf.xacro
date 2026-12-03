@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<!-- Mount left BUH-L on left_hand_attach_link (flange → adaptor → palm). -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="buh-l_left.urdf.xacro"/>
+
+  <joint name="left_hand_base_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="${pi/2} ${-pi/2 - pi/2} 0"/>
+    <parent link="left_hand_attach_link"/>
+    <child link="link_left_hand_base"/>
+  </joint>
+  <link name="link_left_hand_base">
+    <inertial>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+      <mass value="0.169646003"/>
+      <inertia ixx="0.000056195" ixy="0" ixz="0" iyy="0.000056195" iyz="0" izz="0.000086944"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+      <geometry>
+        <cylinder length="0.03" radius="0.025"/>
+      </geometry>
+      <material name="buh_l_adaptor_steel">
+        <color rgba="0.72 0.72 0.74 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+      <geometry>
+        <cylinder length="0.03" radius="0.025"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_adaptor_palm_joint" type="fixed">
+    <origin xyz="0.005 0 0.03" rpy="0 0 0"/>
+    <parent link="link_left_hand_base"/>
+    <child link="link_left_palm"/>
+  </joint>
+  <xacro:buh-l_left palm_link="link_left_palm"
+    joint_index_mcp="left_index_finger_proximal"
+    joint_index_pip="mimic_left_index_intermediate"
+    joint_index_dip="mimic_left_index_distal"
+    joint_middle_mcp="left_middle_finger_proximal"
+    joint_middle_pip="mimic_left_middle_intermediate"
+    joint_middle_dip="mimic_left_middle_distal"
+    joint_ring_mcp="left_ring_finger_proximal"
+    joint_ring_pip="mimic_left_ring_intermediate"
+    joint_ring_dip="mimic_left_ring_distal"
+    joint_pinky_mcp="left_pinky_finger_proximal"
+    joint_pinky_pip="mimic_left_pinky_intermediate"
+    joint_pinky_dip="mimic_left_pinky_distal"
+    joint_thumb_cmc_roll="left_thumb_finger_proximal_yaw"
+    joint_thumb_cmc_pitch="left_thumb_finger_proximal_pitch"
+    joint_thumb_pip="mimic_left_thumb_intermediate"
+    joint_thumb_dip="mimic_left_thumb_distal"/>
+</robot>

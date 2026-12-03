@@ -9,10 +9,7 @@ URDF=$(mktemp --suffix=.urdf)
 
 ros2 launch "$PACKAGE" view_mipa.launch.py --show-args
 
-xacro "$SHARE/mipa-3_8/mipa-3_8.urdf.xacro" \
-  platform_mesh_prefix:="package://$PACKAGE/mipa-3_8/" \
-  left_arm_mesh_prefix:="package://$PACKAGE/mipa-3_8_left_arm/" \
-  right_arm_mesh_prefix:="package://$PACKAGE/mipa-3_8_right_arm/" > "$URDF"
+xacro "$SHARE/robots/mipa-3_8/mipa-3_8.urdf.xacro" > "$URDF"
 check_urdf "$URDF"
 
 missing=0

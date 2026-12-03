@@ -1,0 +1,103 @@
+<?xml version="1.0"?>
+<!-- Full-robot macro for mipa-3_8 (base + torso + selectable arms/hands).
+
+     arm_name picks in-repo arm kits. hand_name + hand_pkg pick a hand kit
+     from any ROS package that exposes the tools/ layout below. Use "none"
+     on arm_name / hand_name to omit that role.
+
+     Kit layout (resolved from the names — no per-kit branches here):
+       robots/<arm_name>_left_arm/mount.urdf.xacro   (this package, relative)
+       robots/<arm_name>_right_arm/mount.urdf.xacro
+       tools/<hand_name>_{left,right}/mount.urdf.xacro
+         — relative when hand_pkg is neura_mipa_description
+         — else $(find <hand_pkg>)/tools/...
+
+     Each kit hardcodes its own package:// mesh URIs. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="calibration/calibration_offset_default_relative.urdf.xacro"/>
+  <xacro:include filename="base.urdf.xacro"/>
+  <xacro:include filename="torso.urdf.xacro"/>
+  <xacro:include filename="gemini_camera_frames.urdf.xacro"/>
+
+  <xacro:macro name="mipa_3_8"
+    params="arm_name:='mipa-3_8' hand_name:='buh-l' hand_pkg:='neura_mipa_description' use_gemini_extrinsics:=false">
+
+  <xacro:mipa_3_8_platform_base/>
+
+  <link name="torso_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1e-9"/>
+      <inertia ixx="1e-9" ixy="0" ixz="0" iyy="1e-9" iyz="0" izz="1e-9"/>
+    </inertial>
+  </link>
+  <joint name="torso_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="torso_attach_link"/>
+    <child link="torso_link"/>
+  </joint>
+  <xacro:mipa_3_8_platform_torso parent_link="torso_link"/>
+
+  <!-- Optional Gemini optical frames (extrinsics dump). Prefixes match
+       Orbbec driver camera_name (e.g. front_lower_cam_depth_frame). -->
+  <xacro:if value="${use_gemini_extrinsics}">
+    <xacro:gemini_camera_frames parent_link="front_upper_cam_link" prefix="front_upper_cam_" mount_xyz="0 0.0475 -0.0"/>
+    <xacro:gemini_camera_frames parent_link="front_lower_cam_link" prefix="front_lower_cam_" mount_xyz="0 0.0475 -0.0"/>
+    <xacro:gemini_camera_frames parent_link="left_upper_cam_link" prefix="left_upper_cam_" mount_xyz="0 0.0475 -0.0"/>
+    <xacro:gemini_camera_frames parent_link="left_lower_cam_link" prefix="left_lower_cam_" mount_xyz="0 0.0475 -0.0"/>
+    <xacro:gemini_camera_frames parent_link="right_upper_cam_link" prefix="right_upper_cam_" mount_xyz="0 0.0475 -0.0"/>
+    <xacro:gemini_camera_frames parent_link="right_lower_cam_link" prefix="right_lower_cam_" mount_xyz="0 0.0475 -0.0"/>
+    <xacro:gemini_camera_frames parent_link="chassis_left_camera_link" prefix="chassis_left_" mount_xyz="0 0.0475 -0.0"/>
+    <xacro:gemini_camera_frames parent_link="chassis_right_camera_link" prefix="chassis_right_" mount_xyz="0 0.0475 -0.0"/>
+  </xacro:if>
+
+  <xacro:unless value="${arm_name == 'none'}">
+    <xacro:include filename="../${arm_name}_left_arm/mount.urdf.xacro"/>
+    <xacro:include filename="../${arm_name}_right_arm/mount.urdf.xacro"/>
+
+    <link name="left_tcp">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="1e-6"/>
+        <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+      </inertial>
+    </link>
+    <joint name="left_tcp_joint" type="fixed">
+      <origin xyz="-0.01 -0.12 0" rpy="0.5 -1.57 0"/>
+      <parent link="left_hand_attach_link"/>
+      <child link="left_tcp"/>
+    </joint>
+
+    <link name="right_tcp">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="1e-6"/>
+        <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+      </inertial>
+    </link>
+    <joint name="right_tcp_joint" type="fixed">
+      <origin xyz="-0.01 -0.12 0" rpy="-0.5 1.57 3.1416"/>
+      <parent link="right_hand_attach_link"/>
+      <child link="right_tcp"/>
+    </joint>
+
+    <xacro:unless value="${hand_name == 'none'}">
+      <!-- Same-package mounts stay relative so source-tree / pip xacro works
+           without ament_index. Other packages resolve via $(find hand_pkg). -->
+      <xacro:if value="${hand_pkg == 'neura_mipa_description'}">
+        <xacro:include filename="../../tools/${hand_name}_left/mount.urdf.xacro"/>
+      </xacro:if>
+      <xacro:unless value="${hand_pkg == 'neura_mipa_description'}">
+        <xacro:include filename="$(find ${hand_pkg})/tools/${hand_name}_left/mount.urdf.xacro"/>
+      </xacro:unless>
+      <xacro:if value="${hand_pkg == 'neura_mipa_description'}">
+        <xacro:include filename="../../tools/${hand_name}_right/mount.urdf.xacro"/>
+      </xacro:if>
+      <xacro:unless value="${hand_pkg == 'neura_mipa_description'}">
+        <xacro:include filename="$(find ${hand_pkg})/tools/${hand_name}_right/mount.urdf.xacro"/>
+      </xacro:unless>
+    </xacro:unless>
+  </xacro:unless>
+
+  </xacro:macro>
+</robot>
