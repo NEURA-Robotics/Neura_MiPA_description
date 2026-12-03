@@ -9,5 +9,5 @@ pose). `lbase_joint` carries the flange offset. Platform
 `slide_link_to_left_arm_calib_joint` is only the slider→attach calib
 frame. Hand calib is `l_link8_to_left_hand_calib_joint`.
 
-Meshes: `meshes/visual` (`.GLB`, including
-`left_arm_mount_link.GLB`) and `meshes/collision` (convex-hull `.obj`).
+Meshes: `meshes/visual` (`.glb`) and `meshes/collision` (convex-hull
+`.obj`).

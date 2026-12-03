@@ -10,7 +10,8 @@ Platform geometry for MiPA-3.8:
   `hand_name:=buh-l`, `hand_pkg:=neura_mipa_description`, or `none` on
   arm/hand names to omit)
 - Full-robot composer: `mipa-3_8.urdf.xacro` (calls `mipa_3_8`)
-- Meshes: `meshes/{visual,collision}/` (visuals are GLB for RViz)
+- Meshes: `meshes/{visual,collision}/` (visuals `.glb`, collision
+  convex-hull `.obj`)
 - Ready dumps: `mipa-3_8.urdf`, `mipa-3_8_extrinsics.urdf`
 - Body/wrist camera links: `front_upper_cam_link`, `front_lower_cam_link`, …,
   `left_arm_cam_link` / `right_arm_cam_link`. Chassis cameras are
