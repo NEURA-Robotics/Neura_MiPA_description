@@ -17,7 +17,7 @@
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_left_arm/meshes/visual/left_arm_mount_link.STL"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_left_arm/meshes/visual/left_arm_mount_link.glb"/>
       </geometry>
       <material name="">
         <color rgba="0.866666666666667 0.909803921568627 1 1"/>
@@ -45,7 +45,7 @@
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_left_arm/meshes/visual/lbase_link.STL"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_left_arm/meshes/visual/lbase_link.glb"/>
       </geometry>
       <material name="">
         <color rgba="0.64706 0.61961 0.58824 1"/>
@@ -73,7 +73,7 @@
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_left_arm/meshes/visual/l_link1.STL"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_left_arm/meshes/visual/l_link1.glb"/>
       </geometry>
       <material name="">
         <color rgba="0.89804 0.91765 0.92941 1"/>
@@ -102,7 +102,7 @@
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_left_arm/meshes/visual/l_link2.STL"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_left_arm/meshes/visual/l_link2.glb"/>
       </geometry>
       <material name="">
         <color rgba="0.89804 0.91765 0.92941 1"/>
@@ -131,7 +131,7 @@
     <visual>
       <origin rpy="0 0 -3.1416" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_left_arm/meshes/visual/l_link3.STL"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_left_arm/meshes/visual/l_link3.glb"/>
       </geometry>
       <material name="">
         <color rgba="0.89804 0.91765 0.92941 1"/>
@@ -160,7 +160,7 @@
     <visual>
       <origin rpy="0 0 -3.1416" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_left_arm/meshes/visual/l_link4.STL"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_left_arm/meshes/visual/l_link4.glb"/>
       </geometry>
       <material name="">
         <color rgba="0.89804 0.91765 0.92941 1"/>
@@ -189,7 +189,7 @@
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_left_arm/meshes/visual/l_link5.STL"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_left_arm/meshes/visual/l_link5.glb"/>
       </geometry>
       <material name="">
         <color rgba="0.89804 0.91765 0.92941 1"/>
@@ -218,7 +218,7 @@
     <visual>
       <origin rpy="-3.1416 0 1.5708" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_left_arm/meshes/visual/l_link6.STL"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_left_arm/meshes/visual/l_link6.glb"/>
       </geometry>
       <material name="">
         <color rgba="1 1 1 1"/>
@@ -247,7 +247,7 @@
     <visual>
       <origin rpy="1.5708 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_left_arm/meshes/visual/l_link7.STL"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_left_arm/meshes/visual/l_link7.glb"/>
       </geometry>
       <material name="">
         <color rgba="0.89804 0.91765 0.92941 1"/>
@@ -276,7 +276,7 @@
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_left_arm/meshes/visual/l_link8.STL"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_left_arm/meshes/visual/l_link8.glb"/>
       </geometry>
       <material name="">
         <color rgba="0.89804 0.91765 0.92941 1"/>
@@ -304,7 +304,7 @@
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_left_arm/meshes/visual/left_arm_cam_link.STL"/>
+        <mesh filename="package://neura_mipa_description/robots/mipa-3_8_left_arm/meshes/visual/left_arm_cam_link.glb"/>
       </geometry>
       <material name="">
         <color rgba="0.89804 0.91765 0.92941 1"/>

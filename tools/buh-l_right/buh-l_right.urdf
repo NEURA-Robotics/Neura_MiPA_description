@@ -9,7 +9,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="-3.141592653 0 0" />
       <geometry>
-        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/palm_link.STL" />
+        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/palm_link.glb" />
       </geometry>
     </visual>
     <collision>
@@ -28,7 +28,7 @@
     <visual>
       <origin xyz="0.0048 -1.734723476e-18 -4.811989732e-29" rpy="1.41303054e-22 1.002497861e-26 4.8360561e-32" />
       <geometry>
-        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_index_dip_link.STL" />
+        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_index_dip_link.glb" />
       </geometry>
     </visual>
     <collision>
@@ -47,7 +47,7 @@
     <visual>
       <origin xyz="0.0058 8.67361738e-19 1.387778781e-17" rpy="3.679613639e-18 2.452040202e-26 -6.203788448e-28" />
       <geometry>
-        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_index_mcp_link.STL" />
+        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_index_mcp_link.glb" />
       </geometry>
     </visual>
     <collision>
@@ -66,7 +66,7 @@
     <visual>
       <origin xyz="0.0053 -1.68827254e-30 9.704618095e-29" rpy="-2.397458805e-18 -1.831060018e-26 -3.185419886e-28" />
       <geometry>
-        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_index_pip_link.STL" />
+        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_index_pip_link.glb" />
       </geometry>
     </visual>
     <collision>
@@ -85,7 +85,7 @@
     <visual>
       <origin xyz="0.0048 -1.734723476e-18 -1.12090451e-28" rpy="-2.063598963e-22 2.335217729e-26 6.42488181e-32" />
       <geometry>
-        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_middle_dip_link.STL" />
+        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_middle_dip_link.glb" />
       </geometry>
     </visual>
     <collision>
@@ -104,7 +104,7 @@
     <visual>
       <origin xyz="0.0058 -3.5981973e-30 -1.387778781e-17" rpy="3.679613639e-18 2.452040202e-26 -6.203788448e-28" />
       <geometry>
-        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_middle_mcp_link_v2.STL" />
+        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_middle_mcp_link_v2.glb" />
       </geometry>
     </visual>
     <collision>
@@ -123,7 +123,7 @@
     <visual>
       <origin xyz="0.0053 8.67361738e-19 -1.143481755e-28" rpy="-1.821044792e-18 2.157512746e-26 -6.822893809e-28" />
       <geometry>
-        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_middle_pip_link.STL" />
+        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_middle_pip_link.glb" />
       </geometry>
     </visual>
     <collision>
@@ -142,7 +142,7 @@
     <visual>
       <origin xyz="0.0048 3.083943269e-34 -1.12090451e-28" rpy="-2.063598963e-22 2.335217729e-26 6.42488181e-32" />
       <geometry>
-        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_pinky_dip_link.STL" />
+        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_pinky_dip_link.glb" />
       </geometry>
     </visual>
     <collision>
@@ -161,7 +161,7 @@
     <visual>
       <origin xyz="0.0058 -3.5981973e-30 -1.422183317e-28" rpy="3.679613639e-18 2.452040202e-26 -6.203788448e-28" />
       <geometry>
-        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_pinky_mcp_link.STL" />
+        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_pinky_mcp_link.glb" />
       </geometry>
     </visual>
     <collision>
@@ -180,7 +180,7 @@
     <visual>
       <origin xyz="0.0052 -8.67361738e-19 -1.121906628e-28" rpy="-1.821044792e-18 2.157512746e-26 -6.822893809e-28" />
       <geometry>
-        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_pinky_pip_link.STL" />
+        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_pinky_pip_link.glb" />
       </geometry>
     </visual>
     <collision>
@@ -199,7 +199,7 @@
     <visual>
       <origin xyz="0.0048 3.083943269e-34 -1.12090451e-28" rpy="-2.063598963e-22 2.335217729e-26 6.42488181e-32" />
       <geometry>
-        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_ring_dip_link.STL" />
+        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_ring_dip_link.glb" />
       </geometry>
     </visual>
     <collision>
@@ -218,7 +218,7 @@
     <visual>
       <origin xyz="0.0057 -1.734723476e-18 -1.397662915e-28" rpy="3.679613639e-18 2.452040202e-26 -6.203788448e-28" />
       <geometry>
-        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_ring_mcp_link.STL" />
+        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_ring_mcp_link.glb" />
       </geometry>
     </visual>
     <collision>
@@ -237,7 +237,7 @@
     <visual>
       <origin xyz="0.0052 -1.734723476e-18 -1.121906628e-28" rpy="-1.821044792e-18 2.157512746e-26 -6.822893809e-28" />
       <geometry>
-        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_ring_pip_link.STL" />
+        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_ring_pip_link.glb" />
       </geometry>
     </visual>
     <collision>
@@ -256,7 +256,7 @@
     <visual>
       <origin xyz="-0.0048 9.505092498e-18 -1.48709621e-19" rpy="-2.5858039e-17 -3.098117104e-17 7.476379236e-18" />
       <geometry>
-        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_thumb_dip_link.STL" />
+        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_thumb_dip_link.glb" />
       </geometry>
     </visual>
     <collision>
@@ -275,7 +275,7 @@
     <visual>
       <origin xyz="-0.0057 1.123367363e-17 -5.768743661e-20" rpy="-2.139833731e-17 -1.012060291e-17 7.373502442e-18" />
       <geometry>
-        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_thumb_mcp_link.STL" />
+        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_thumb_mcp_link.glb" />
       </geometry>
     </visual>
     <collision>
@@ -294,7 +294,7 @@
     <visual>
       <origin xyz="-0.0052 -7.001755367e-18 -1.392777602e-17" rpy="9.151287391e-17 -9.613116817e-18 1.208874299e-17" />
       <geometry>
-        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_thumb_pip_link.STL" />
+        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/finger_thumb_pip_link.glb" />
       </geometry>
     </visual>
     <collision>
@@ -313,7 +313,7 @@
     <visual>
       <origin xyz="-0.0405 4.187601851e-27 -2.093800926e-27" rpy="-2.064792879e-17 -5.169878828e-26 -1.033975766e-25" />
       <geometry>
-        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/thumb_intermediate_li_sw0002.STL" />
+        <mesh filename="package://neura_mipa_description/tools/buh-l_right/meshes/visual/thumb_intermediate_li_sw0002.glb" />
       </geometry>
     </visual>
     <collision>
