@@ -1,3 +1,9 @@
 __pycache__/
 .pytest_cache/
 .ament_prefix/
+
+# BUH-L hands use GLB/OBJ visuals; keep STLs out of git.
+tools/buh-l_left/**/*.stl
+tools/buh-l_right/**/*.stl
+tools/buh-l_left/**/*.STL
+tools/buh-l_right/**/*.STL
