@@ -36,14 +36,28 @@ the commands and paths in this README until more models land.
 
 ## Install
 
+Meshes are stored with [Git LFS](https://git-lfs.com). Install the client
+once, then pull the real mesh blobs (without this, checkout leaves small
+pointer files and RViz cannot load visuals).
+
 ```bash
+# Once per machine (Debian/Ubuntu):
+sudo apt install git-lfs
+git lfs install
+
 cd ~/ros2_ws/src
 git clone https://github.com/NEURA-Robotics/Neura_MiPA_description.git
+cd Neura_MiPA_description
+git lfs pull
 cd ~/ros2_ws
 rosdep install -i --from-path src --rosdistro $ROS_DISTRO -y
 colcon build --packages-select neura_mipa_description
 source install/setup.bash
 ```
+
+If meshes were already cloned as pointers, run `git lfs pull` in the
+package repo, then rebuild and `source install/setup.bash` again so the
+install share picks up the real files.
 
 ## How MiPA is structured
 
@@ -111,7 +125,7 @@ Useful args:
 
 | Arg | Default | Meaning |
 |---|---|---|
-| `software_gl` | `true` | Set `LIBGL_ALWAYS_SOFTWARE=1` (helps RViz in many containers). Use `software_gl:=false` on a native GPU. |
+| `software_gl` | `false` | Set `LIBGL_ALWAYS_SOFTWARE=1`. Off by default (same as `mipa_moveit_config` demo). Use `software_gl:=true` if GL init segfaults in a container. |
 
 ## Composer vs macro
 

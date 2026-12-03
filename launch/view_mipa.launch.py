@@ -11,6 +11,7 @@ PACKAGE = "neura_mipa_description"
 
 
 def generate_launch_description() -> LaunchDescription:
+    """Launch RSP, joint sliders, and RViz for the stock MiPA composer."""
     share = FindPackageShare(PACKAGE)
     software_gl = LaunchConfiguration("software_gl")
     robot_description = ParameterValue(
@@ -20,13 +21,18 @@ def generate_launch_description() -> LaunchDescription:
         ]),
         value_type=str,
     )
+    # Same description dict MoveIt RViz gets: RSP publishes it, RViz also
+    # receives it as a parameter (MotionPlanning-style) for late subscribers.
+    description = {"robot_description": robot_description}
     return LaunchDescription([
         DeclareLaunchArgument(
             "software_gl",
-            default_value="true",
-            description="Use software OpenGL (avoids RViz segfaults in many containers).",
+            default_value="false",
+            description=(
+                "Set LIBGL_ALWAYS_SOFTWARE=1. Off by default to match "
+                "mipa_moveit_config demo / GPU hosts; enable in broken-GL containers."
+            ),
         ),
-        # RViz often SIGSEGVs on GL init in Docker/VMs; mesa software GL is reliable.
         SetEnvironmentVariable(
             name="LIBGL_ALWAYS_SOFTWARE",
             value="1",
@@ -35,12 +41,13 @@ def generate_launch_description() -> LaunchDescription:
         Node(
             package="robot_state_publisher",
             executable="robot_state_publisher",
-            parameters=[{"robot_description": robot_description}],
+            parameters=[description],
         ),
         Node(package="joint_state_publisher_gui", executable="joint_state_publisher_gui"),
         Node(
             package="rviz2",
             executable="rviz2",
             arguments=["-d", PathJoinSubstitution([share, "rviz", "view.rviz"])],
+            parameters=[description],
         ),
     ])
