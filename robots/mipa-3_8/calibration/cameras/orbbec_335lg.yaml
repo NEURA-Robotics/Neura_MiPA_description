@@ -1,0 +1,42 @@
+# ROS camera_info format. The orbbec_335lg camera type of MiPA: the mean of 7 measured units at
+# the sensor's native orientation.
+camera_name: orbbec_335lg
+image_width: 640
+image_height: 480
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [367.727, 0.0, 318.863, 0.0, 367.724, 244.084, 0.0, 0.0, 1.0]
+distortion_model: rational_polynomial
+distortion_coefficients:
+  rows: 1
+  cols: 8
+  data: [-0.0310525, 0.0350708, 9.89001e-05, 4.57591e-05, -0.0124379, 0.0, 0.0, 0.0]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [367.727, 0.0, 318.863, 0.0, 0.0, 367.724, 244.084, 0.0, 0.0, 0.0, 1.0, 0.0]
+
+# NEURA extensions (ignored by ROS camera_info parsers)
+# measured lists the units averaged. cameras lists this robot's cameras of this type. rotation is
+# the clockwise turn, in degrees, of a camera's image from the native one: at 90 and 270 width and
+# height swap, and K and the tangential coefficients turn with the image.
+measured:
+- MiPA 3.7 body_front, live topics (2026-12-01)
+- MiPA 3.8 front_upper_cam, rosbag mipa_3804 (2026-12-01)
+- MiPA 3.8 front_lower_cam, rosbag mipa_3804 (2026-12-01)
+- MiPA 3.8 left_upper_cam, rosbag mipa_3804 (2026-12-01)
+- MiPA 3.8 left_lower_cam, rosbag mipa_3804 (2026-12-01)
+- MiPA 3.8 right_upper_cam, rosbag mipa_3804 (2026-12-01)
+- MiPA 3.8 right_lower_cam, rosbag mipa_3804 (2026-12-01)
+cameras:
+  front_upper_cam: {frame_id: front_upper_cam_color_optical_frame, ros_topic: /front_upper_cam/color/image_raw, rotation: 180}
+  front_lower_cam: {frame_id: front_lower_cam_color_optical_frame, ros_topic: /front_lower_cam/color/image_raw, rotation: 180}
+  left_upper_cam: {frame_id: left_upper_cam_color_optical_frame, ros_topic: /left_upper_cam/color/image_raw, rotation: 180}
+  left_lower_cam: {frame_id: left_lower_cam_color_optical_frame, ros_topic: /left_lower_cam/color/image_raw, rotation: 270}
+  right_upper_cam: {frame_id: right_upper_cam_color_optical_frame, ros_topic: /right_upper_cam/color/image_raw, rotation: 0}
+  right_lower_cam: {frame_id: right_lower_cam_color_optical_frame, ros_topic: /right_lower_cam/color/image_raw, rotation: 270}

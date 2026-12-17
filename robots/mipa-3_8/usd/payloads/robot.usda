@@ -1,0 +1,387 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "mipa"
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+over "mipa" (
+    prepend apiSchemas = ["IsaacRobotAPI"]
+)
+{
+    prepend rel isaac:physics:robotJoints = [
+        </mipa/Physics/LFwheel_rojoint>,
+        </mipa/Physics/RFwheel_rojoint>,
+        </mipa/Physics/LBwheel_rojoint>,
+        </mipa/Physics/RBwheel_rojoint>,
+        </mipa/Physics/slide_joint>,
+        </mipa/Physics/LFwheel_joint>,
+        </mipa/Physics/RFwheel_joint>,
+        </mipa/Physics/LBwheel_joint>,
+        </mipa/Physics/RBwheel_joint>,
+        </mipa/Physics/l_joint1>,
+        </mipa/Physics/r_joint1>,
+        </mipa/Physics/l_joint2>,
+        </mipa/Physics/l_joint3>,
+        </mipa/Physics/l_joint4>,
+        </mipa/Physics/l_joint5>,
+        </mipa/Physics/l_joint6>,
+        </mipa/Physics/l_joint7>,
+        </mipa/Physics/r_joint2>,
+        </mipa/Physics/r_joint3>,
+        </mipa/Physics/r_joint4>,
+        </mipa/Physics/r_joint5>,
+        </mipa/Physics/r_joint6>,
+        </mipa/Physics/r_joint7>,
+    ]
+    prepend rel isaac:physics:robotLinks = [
+        </mipa/Geometry/base_footprint>,
+        </mipa/Geometry/base_footprint/LFwheel_rolink>,
+        </mipa/Geometry/base_footprint/LFwheel_rolink/LFwheel_link>,
+        </mipa/Geometry/base_footprint/RFwheel_rolink>,
+        </mipa/Geometry/base_footprint/RFwheel_rolink/RFwheel_link>,
+        </mipa/Geometry/base_footprint/LBwheel_rolink>,
+        </mipa/Geometry/base_footprint/LBwheel_rolink/LBwheel_link>,
+        </mipa/Geometry/base_footprint/RBwheel_rolink>,
+        </mipa/Geometry/base_footprint/RBwheel_rolink/RBwheel_link>,
+        </mipa/Geometry/base_footprint/slide_link>,
+        </mipa/Geometry/base_footprint/slide_link/l_link1>,
+        </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2>,
+        </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3>,
+        </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3/l_link4>,
+        </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3/l_link4/l_link5>,
+        </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3/l_link4/l_link5/l_link6>,
+        </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3/l_link4/l_link5/l_link6/l_link7>,
+        </mipa/Geometry/base_footprint/slide_link/r_link1>,
+        </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2>,
+        </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3>,
+        </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3/r_link4>,
+        </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3/r_link4/r_link5>,
+        </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3/r_link4/r_link5/r_link6>,
+        </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3/r_link4/r_link5/r_link6/r_link7>,
+    ]
+    token isaac:robotType = "Mobile Manipulators"
+
+    over "Geometry"
+    {
+        over "base_footprint" (
+            prepend apiSchemas = ["IsaacLinkAPI"]
+        )
+        {
+            over "LFwheel_rolink" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+                over "LFwheel_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                }
+            }
+
+            over "RFwheel_rolink" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+                over "RFwheel_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                }
+            }
+
+            over "LBwheel_rolink" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+                over "LBwheel_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                }
+            }
+
+            over "RBwheel_rolink" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+                over "RBwheel_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                }
+            }
+
+            over "slide_link" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+                over "l_link1" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                    over "l_link2" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                        over "l_link3" (
+                            prepend apiSchemas = ["IsaacLinkAPI"]
+                        )
+                        {
+                            over "l_link4" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                                over "l_link5" (
+                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                )
+                                {
+                                    over "l_link6" (
+                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                    )
+                                    {
+                                        over "l_link7" (
+                                            prepend apiSchemas = ["IsaacLinkAPI"]
+                                        )
+                                        {
+                                            over "left_arm_cam_color_optical_frame" (
+                                                prepend apiSchemas = ["IsaacSiteAPI"]
+                                            )
+                                            {
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                over "r_link1" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                    over "r_link2" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                        over "r_link3" (
+                            prepend apiSchemas = ["IsaacLinkAPI"]
+                        )
+                        {
+                            over "r_link4" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                                over "r_link5" (
+                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                )
+                                {
+                                    over "r_link6" (
+                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                    )
+                                    {
+                                        over "r_link7" (
+                                            prepend apiSchemas = ["IsaacLinkAPI"]
+                                        )
+                                        {
+                                            over "right_arm_cam_color_optical_frame" (
+                                                prepend apiSchemas = ["IsaacSiteAPI"]
+                                            )
+                                            {
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "front_upper_cam_color_optical_frame" (
+                prepend apiSchemas = ["IsaacSiteAPI"]
+            )
+            {
+            }
+
+            over "front_lower_cam_color_optical_frame" (
+                prepend apiSchemas = ["IsaacSiteAPI"]
+            )
+            {
+            }
+
+            over "left_upper_cam_color_optical_frame" (
+                prepend apiSchemas = ["IsaacSiteAPI"]
+            )
+            {
+            }
+
+            over "left_lower_cam_color_optical_frame" (
+                prepend apiSchemas = ["IsaacSiteAPI"]
+            )
+            {
+            }
+
+            over "right_upper_cam_color_optical_frame" (
+                prepend apiSchemas = ["IsaacSiteAPI"]
+            )
+            {
+            }
+
+            over "right_lower_cam_color_optical_frame" (
+                prepend apiSchemas = ["IsaacSiteAPI"]
+            )
+            {
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        over "LFwheel_rojoint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "LFwheel_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "RFwheel_rojoint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "RFwheel_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "LBwheel_rojoint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "LBwheel_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "RBwheel_rojoint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "RBwheel_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "slide_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "l_joint1" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "l_joint2" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "l_joint3" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "l_joint4" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "l_joint5" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "l_joint6" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "l_joint7" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "r_joint1" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "r_joint2" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "r_joint3" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "r_joint4" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "r_joint5" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "r_joint6" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "r_joint7" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+    }
+}
+

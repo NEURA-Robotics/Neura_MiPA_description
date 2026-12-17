@@ -1,0 +1,33 @@
+# ROS camera_info format. The fisheye_shf5g camera type of MiPA: the mean of 2 measured units at
+# the sensor's native orientation.
+camera_name: fisheye_shf5g
+image_width: 2560
+image_height: 1984
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [752.593, 0.0, 1279.106, 0.0, 752.56, 993.909, 0.0, 0.0, 1.0]
+distortion_model: equidistant
+distortion_coefficients:
+  rows: 1
+  cols: 4
+  data: [0.0342651, -0.0175099, 0.0023114, -0.000325757]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [752.593, 0.0, 1279.106, 0.0, 0.0, 752.56, 993.909, 0.0, 0.0, 0.0, 1.0, 0.0]
+
+# NEURA extensions (ignored by ROS camera_info parsers)
+# measured lists the units averaged. cameras lists this robot's cameras of this type. rotation is
+# the clockwise turn, in degrees, of a camera's image from the native one: at 90 and 270 width and
+# height swap, and K and the tangential coefficients turn with the image.
+measured:
+- MiPA 3.8 left_arm_cam, ChArUco rosbag left_arm_cam_20261210_1255 (2026-12-10)
+- MiPA 3.8 right_arm_cam, ChArUco rosbag right_arm_cam_20261210_1242 (2026-12-10)
+cameras:
+  left_arm_cam: {frame_id: left_arm_cam_color_optical_frame, ros_topic: /left_arm_cam/color/image_raw, rotation: 0}
+  right_arm_cam: {frame_id: right_arm_cam_color_optical_frame, ros_topic: /right_arm_cam/color/image_raw, rotation: 0}

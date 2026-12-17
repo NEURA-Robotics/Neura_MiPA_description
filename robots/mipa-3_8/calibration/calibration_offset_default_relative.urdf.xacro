@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<!-- Relative-path merged defaults for xacro expand without ROS package find. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="platform_offsets.urdf.xacro"/>
+  <xacro:include filename="../../mipa-3_8_left_arm/calibration/arm_offsets.urdf.xacro"/>
+  <xacro:include filename="../../mipa-3_8_right_arm/calibration/arm_offsets.urdf.xacro"/>
+</robot>

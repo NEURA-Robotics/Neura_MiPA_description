@@ -1,0 +1,16 @@
+name: ROS 2 Jazzy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Check every Friday at 6:30 am against upstream ROS 2 changes.
+    - cron: "30 6 * * 5"
+      timezone: "Europe/Berlin"
+
+jobs:
+  package:
+    uses: ./.github/workflows/ros-build.yml
+    with:
+      distro: jazzy

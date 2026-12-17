@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<!-- Full-robot macro for mipa-3_8 (base + torso + selectable arms).
+
+     arm_name picks in-repo arm kits. Use "none" on arm_name to omit the arm.
+     The arms end in open wrist flanges (left/right_hand_attach_link).
+
+     Kit layout (resolved from the name — no per-kit branches here):
+       robots/<arm_name>_left_arm/mount.urdf.xacro   (this package, relative)
+       robots/<arm_name>_right_arm/mount.urdf.xacro -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="calibration/calibration_offset_default_relative.urdf.xacro"/>
+  <xacro:include filename="base.urdf.xacro"/>
+  <xacro:include filename="torso.urdf.xacro"/>
+  <xacro:include filename="camera_extrinsics.urdf.xacro"/>
+  <xacro:include filename="isaac.ros2_control.urdf.xacro"/>
+
+  <xacro:macro name="mipa_3_8"
+    params="arm_name:='mipa-3_8' use_camera_extrinsics:=false use_isaac_ros2_control:=false">
+
+  <xacro:mipa_3_8_platform_base/>
+
+  <link name="torso_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1e-9"/>
+      <inertia ixx="1e-9" ixy="0" ixz="0" iyy="1e-9" iyz="0" izz="1e-9"/>
+    </inertial>
+  </link>
+  <joint name="torso_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="torso_attach_link"/>
+    <child link="torso_link"/>
+  </joint>
+  <xacro:mipa_3_8_platform_torso parent_link="torso_link"/>
+
+  <!-- Camera driver frames, named and posed as the camera drivers publish
+       them; see camera_extrinsics.urdf.xacro. -->
+  <xacro:if value="${use_camera_extrinsics}">
+    <xacro:mipa_3_8_camera_extrinsics/>
+  </xacro:if>
+
+  <xacro:unless value="${arm_name == 'none'}">
+    <xacro:include filename="../${arm_name}_left_arm/mount.urdf.xacro"/>
+    <xacro:include filename="../${arm_name}_right_arm/mount.urdf.xacro"/>
+
+    <link name="left_tcp">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="1e-6"/>
+        <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+      </inertial>
+    </link>
+    <joint name="left_tcp_joint" type="fixed">
+      <origin xyz="-0.01 -0.12 0" rpy="0.5 -1.57 0"/>
+      <parent link="left_hand_attach_link"/>
+      <child link="left_tcp"/>
+    </joint>
+
+    <link name="right_tcp">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="1e-6"/>
+        <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+      </inertial>
+    </link>
+    <joint name="right_tcp_joint" type="fixed">
+      <origin xyz="-0.01 -0.12 0" rpy="-0.5 1.57 3.1416"/>
+      <parent link="right_hand_attach_link"/>
+      <child link="right_tcp"/>
+    </joint>
+
+  </xacro:unless>
+
+  <!-- Isaac Sim ros2_control hardware; names the joints of the stock arms. -->
+  <xacro:if value="${use_isaac_ros2_control}">
+    <xacro:mipa_3_8_isaac_ros2_control/>
+  </xacro:if>
+
+  </xacro:macro>
+</robot>

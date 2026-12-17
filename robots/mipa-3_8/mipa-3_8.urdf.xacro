@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- Full robot mipa-3_8 (base+torso+selectable arms/hands).
+
+     The committed dump is for simulation: the camera driver frames and the
+     Isaac Sim ros2_control hardware are on by default. Turn them off with
+     use_camera_extrinsics:=false / use_isaac_ros2_control:=false when the
+     camera drivers or other ros2_control hardware run.
+
+     Regenerate the URDFs (from repo root): ./scripts/generate_urdfs.sh -->
+<robot name="mipa-3_8" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="arm_name" default="mipa-3_8"/>
+  <xacro:arg name="use_camera_extrinsics" default="true"/>
+  <xacro:arg name="use_isaac_ros2_control" default="true"/>
+
+  <xacro:include filename="mipa-3_8_macro.urdf.xacro"/>
+
+  <xacro:mipa_3_8 arm_name="$(arg arm_name)"
+    use_camera_extrinsics="$(arg use_camera_extrinsics)"
+    use_isaac_ros2_control="$(arg use_isaac_ros2_control)"/>
+</robot>
