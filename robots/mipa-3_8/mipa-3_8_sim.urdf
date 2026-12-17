@@ -67,7 +67,7 @@
     <parent link="base_link"/>
     <child link="LFwheel_rolink"/>
     <axis xyz="0 0 -1"/>
-    <limit effort="60" lower="-2.26" upper="2.26" velocity="16.022"/>
+    <limit effort="45" lower="-2.26" upper="2.26" velocity="6.283"/>
   </joint>
   <link name="LFwheel_link">
     <inertial>
@@ -96,6 +96,7 @@
     <parent link="LFwheel_rolink"/>
     <child link="LFwheel_link"/>
     <axis xyz="0 1 0"/>
+    <limit effort="20" velocity="30"/>
   </joint>
   <link name="RFwheel_rolink">
     <inertial>
@@ -124,7 +125,7 @@
     <parent link="base_link"/>
     <child link="RFwheel_rolink"/>
     <axis xyz="0 0 -1"/>
-    <limit effort="60" lower="-2.26" upper="2.26" velocity="16.022"/>
+    <limit effort="45" lower="-2.26" upper="2.26" velocity="6.283"/>
   </joint>
   <link name="RFwheel_link">
     <inertial>
@@ -153,6 +154,7 @@
     <parent link="RFwheel_rolink"/>
     <child link="RFwheel_link"/>
     <axis xyz="0 1 0"/>
+    <limit effort="20" velocity="30"/>
   </joint>
   <link name="LBwheel_rolink">
     <inertial>
@@ -181,7 +183,7 @@
     <parent link="base_link"/>
     <child link="LBwheel_rolink"/>
     <axis xyz="0 0 -1"/>
-    <limit effort="60" lower="-2.26" upper="2.26" velocity="16.022"/>
+    <limit effort="45" lower="-2.26" upper="2.26" velocity="6.283"/>
   </joint>
   <link name="LBwheel_link">
     <inertial>
@@ -210,6 +212,7 @@
     <parent link="LBwheel_rolink"/>
     <child link="LBwheel_link"/>
     <axis xyz="0 -1 0"/>
+    <limit effort="20" velocity="30"/>
   </joint>
   <link name="RBwheel_rolink">
     <inertial>
@@ -238,7 +241,7 @@
     <parent link="base_link"/>
     <child link="RBwheel_rolink"/>
     <axis xyz="0 0 -1"/>
-    <limit effort="60" lower="-2.26" upper="2.26" velocity="16.022"/>
+    <limit effort="45" lower="-2.26" upper="2.26" velocity="6.283"/>
   </joint>
   <link name="RBwheel_link">
     <inertial>
@@ -267,6 +270,7 @@
     <parent link="RBwheel_rolink"/>
     <child link="RBwheel_link"/>
     <axis xyz="0 1 0"/>
+    <limit effort="20" velocity="30"/>
   </joint>
   <link name="frontlidar_link">
     <inertial>
