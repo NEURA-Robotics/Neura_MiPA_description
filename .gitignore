@@ -2,3 +2,9 @@ __pycache__/
 .pytest_cache/
 .ament_prefix/
 
+
+# Neura Hands use GLB/OBJ visuals; keep STLs out of git.
+tools/neura_hand_left/**/*.stl
+tools/neura_hand_right/**/*.stl
+tools/neura_hand_left/**/*.STL
+tools/neura_hand_right/**/*.STL

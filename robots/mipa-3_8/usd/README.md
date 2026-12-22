@@ -34,7 +34,8 @@ The `.usda` layers are plain text.
   URDF keeps the full tree, which `robot_state_publisher` publishes on `/tf`.
 - **Physics:** one articulation with the URDF's joint limits, self-collision off. The four drive
   wheels are velocity-driven, collide as spheres fitted to their tread, and take a limit of
-  20 N·m and 30 rad/s where the URDF gives none. Every other joint is position-driven. Colliders
+  20 N·m and 30 rad/s where the URDF gives none. Every other joint is position-driven. The mimic
+  finger joints have no drive and follow their source joint at the URDF `<mimic>` ratio. Colliders
   have a wheel or a body physics material. The drive gains hold the robot steady; they are not
   tuned against hardware.
 - **Asset info:** `/mipa` has `assetInfo` with the robot's name, a description, and as its
@@ -64,7 +65,7 @@ It publishes:
 | Topic | Type | Rate | Contents |
 |---|---|---|---|
 | `/clock` | `rosgraph_msgs/Clock` | every update | Simulation time |
-| `/isaac_joint_states` | `sensor_msgs/JointState` | every update | `name`, `position`, `velocity`, `effort` of all 23 movable joints |
+| `/isaac_joint_states` | `sensor_msgs/JointState` | every update | `name`, `position`, `velocity`, `effort` of all 55 movable joints, the mimic joints included |
 | `/odom` | `nav_msgs/Odometry` | every update | Chassis pose and twist. Frame `odom`, child `base_footprint` |
 | `/tf` | `tf2_msgs/TFMessage` | every update | `map` to `odom` to `base_footprint` |
 | `/<camera>/color/image_raw` | `sensor_msgs/Image` | 30 Hz of simulation time | `rgb8`, at the camera's resolution |
@@ -77,6 +78,8 @@ the joints it leaves out keep their last target. Positions are radians, and metr
 | Topic | Type | Applies |
 |---|---|---|
 | `/torso/position_commands` | `sensor_msgs/JointState` | `position` of `slide_joint`, `l_joint1`, `l_joint2`, `l_joint3`, `l_joint4`, `l_joint5`, `l_joint6`, `l_joint7`, `r_joint1`, `r_joint2`, `r_joint3`, `r_joint4`, `r_joint5`, `r_joint6`, `r_joint7` |
+| `/right_hand_controller/position_commands` | `sensor_msgs/JointState` | `position` of `right_index_finger_proximal`, `right_middle_finger_proximal`, `right_pinky_finger_proximal`, `right_ring_finger_proximal`, `right_thumb_finger_proximal_yaw`, `right_thumb_finger_proximal_pitch` |
+| `/left_hand_controller/position_commands` | `sensor_msgs/JointState` | `position` of `left_index_finger_proximal`, `left_middle_finger_proximal`, `left_pinky_finger_proximal`, `left_ring_finger_proximal`, `left_thumb_finger_proximal_yaw`, `left_thumb_finger_proximal_pitch` |
 | `/swerve/steering_commands` | `sensor_msgs/JointState` | `position` of `LFwheel_rojoint`, `RFwheel_rojoint`, `LBwheel_rojoint`, `RBwheel_rojoint` |
 | `/swerve/wheel_commands` | `sensor_msgs/JointState` | `velocity` of `LFwheel_joint`, `RFwheel_joint`, `LBwheel_joint`, `RBwheel_joint` |
 

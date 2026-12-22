@@ -159,6 +159,230 @@ def "mipa"
         )
         {
         }
+
+        over "left_index_finger_proximal" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "mimic_left_index_intermediate" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "mimic_left_index_distal" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "left_middle_finger_proximal" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "mimic_left_middle_intermediate" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "mimic_left_middle_distal" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "left_ring_finger_proximal" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "mimic_left_ring_intermediate" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "mimic_left_ring_distal" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "left_pinky_finger_proximal" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "mimic_left_pinky_intermediate" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "mimic_left_pinky_distal" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "left_thumb_finger_proximal_yaw" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "left_thumb_finger_proximal_pitch" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "mimic_left_thumb_intermediate" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "mimic_left_thumb_distal" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "right_index_finger_proximal" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "mimic_right_index_intermediate" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "mimic_right_index_distal" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "right_middle_finger_proximal" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "mimic_right_middle_intermediate" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "mimic_right_middle_distal" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "right_ring_finger_proximal" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "mimic_right_ring_intermediate" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "mimic_right_ring_distal" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "right_pinky_finger_proximal" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "mimic_right_pinky_intermediate" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "mimic_right_pinky_distal" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "right_thumb_finger_proximal_yaw" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "right_thumb_finger_proximal_pitch" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "mimic_right_thumb_intermediate" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
+
+        over "mimic_right_thumb_distal" (
+            prepend apiSchemas = ["PhysxJointAPI"]
+        )
+        {
+            float physxJoint:armature = 0.001
+        }
     }
 
     over "Geometry"

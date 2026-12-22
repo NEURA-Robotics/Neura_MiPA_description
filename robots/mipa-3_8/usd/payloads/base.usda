@@ -19,15 +19,15 @@ def Xform "mipa" (
     prepend apiSchemas = ["GeomModelAPI", "SemanticsLabelsAPI:wikidata_qcode"]
     assetInfo = {
         string description = "MiPA 3.8 mobile manipulator: swerve drive base, two 7-DOF arms, and two hands."
-        string license = "NEURA proprietary"
+        string license = "Apache-2.0"
         string name = "MiPA 3.8"
-        string source = "robot_descriptions/neura/mipa_g3_8"
-        string version = "40526fd071520addd5806e53d09433e552e2b4d8"
+        string source = "robots/mipa-3_8"
+        string version = "6c8331327369392c27eac337a7bbcbca0469b326"
     }
     kind = "component"
 )
 {
-    float3[] extentsHint = [(-0.39999905, -1.0989411, 0.000014379322), (0.3890175, 1.0989443, 1.45668), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.399999, -1.0989411, -5.963445e-7), (0.389017, 1.0989443, 1.45668)]
+    float3[] extentsHint = [(-0.39999905, -1.3213526, 0.000014379322), (0.3890175, 1.321356, 1.45668), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.399999, -1.3213526, -5.963445e-7), (0.389017, 1.321356, 1.45668)]
     token[] semantics:labels:wikidata_qcode = ["Q11012"]
 
     def Scope "Geometry"
@@ -354,6 +354,960 @@ def Xform "mipa" (
                                             double3 xformOp:translate = (0, -0.085, 0)
                                             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
+                                            def Xform "left_index_mcp_link"
+                                            {
+                                                quatf xformOp:orient = (0.0000018120971, 0.0000018604816, 0.013089595, 0.99991435)
+                                                float3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0.03900048303, -1.432403366e-7, 0.2244998567)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                def Xform "left_index_pip_link"
+                                                {
+                                                    quatf xformOp:orient = (0.9997576, -0.02201739, 0, 0)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.0002, 0.004, 0.044)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "left_index_dip_link"
+                                                    {
+                                                        quatf xformOp:orient = (0.9999601, 0.008930254, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0002, 0, 0.028)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "finger_index_dip_link"
+                                                        {
+                                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                                            float3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.0056, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                            def Xform "d3d3d3" (
+                                                                instanceable = false
+                                                                prepend references = @./instances.usda@</Instances/d3d3d3>
+                                                            )
+                                                            {
+                                                                over "VisualMaterials"
+                                                                {
+                                                                    over "mat_d3d3d3" (
+                                                                        instanceable = false
+                                                                    )
+                                                                    {
+                                                                    }
+                                                                }
+                                                            }
+
+                                                            def Xform "tn__080808_" (
+                                                                displayName = "080808"
+                                                                instanceable = false
+                                                                prepend references = @./instances.usda@</Instances/tn__080808__2>
+                                                                uiHints = {
+                                                                    string displayName = "080808"
+                                                                }
+                                                            )
+                                                            {
+                                                                over "VisualMaterials"
+                                                                {
+                                                                    over "mat_080808" (
+                                                                        instanceable = false
+                                                                    )
+                                                                    {
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+
+                                                        def Xform "finger_index_dip_link_convex_hull" (
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/finger_index_dip_link_convex_hull>
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.0056, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+                                                    }
+
+                                                    def Xform "finger_index_pip_link"
+                                                    {
+                                                        quatf xformOp:orient = (1, 0, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0058, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "ffffff" (
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/ffffff_1>
+                                                        )
+                                                        {
+                                                            over "VisualMaterials"
+                                                            {
+                                                                over "mat_ffffff_1" (
+                                                                    instanceable = false
+                                                                )
+                                                                {
+                                                                }
+                                                            }
+                                                        }
+
+                                                        def Xform "tn__080808_" (
+                                                            displayName = "080808"
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/tn__080808__1>
+                                                            uiHints = {
+                                                                string displayName = "080808"
+                                                            }
+                                                        )
+                                                        {
+                                                            over "VisualMaterials"
+                                                            {
+                                                                over "mat_080808_2" (
+                                                                    instanceable = false
+                                                                )
+                                                                {
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+
+                                                    def Xform "finger_index_pip_link_convex_hull" (
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/finger_index_pip_link_convex_hull>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0058, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+                                                }
+
+                                                def Xform "finger_index_mcp_link"
+                                                {
+                                                    quatf xformOp:orient = (1, 0, 0, 0)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.006, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "ffffff" (
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/ffffff>
+                                                    )
+                                                    {
+                                                        over "VisualMaterials"
+                                                        {
+                                                            over "mat_ffffff" (
+                                                                instanceable = false
+                                                            )
+                                                            {
+                                                            }
+                                                        }
+                                                    }
+
+                                                    def Xform "tn__080808_" (
+                                                        displayName = "080808"
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/tn__080808_>
+                                                        uiHints = {
+                                                            string displayName = "080808"
+                                                        }
+                                                    )
+                                                    {
+                                                        over "VisualMaterials"
+                                                        {
+                                                            over "mat_080808_1" (
+                                                                instanceable = false
+                                                            )
+                                                            {
+                                                            }
+                                                        }
+                                                    }
+                                                }
+
+                                                def Xform "finger_index_mcp_link_convex_hull" (
+                                                    instanceable = false
+                                                    prepend references = @./instances.usda@</Instances/finger_index_mcp_link_convex_hull>
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.006, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+                                            }
+
+                                            def Xform "left_middle_mcp_link"
+                                            {
+                                                quatf xformOp:orient = (0.0000018120971, 0.0000018604816, 0.013089595, 0.99991435)
+                                                float3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0.01700049221, -0.002500062439, 0.2294999376)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                def Xform "left_middle_pip_link"
+                                                {
+                                                    quatf xformOp:orient = (0.9997576, -0.02201739, 0, 0)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.0002, 0.004, 0.044)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "left_middle_dip_link"
+                                                    {
+                                                        quatf xformOp:orient = (0.9999601, 0.008930254, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0002, 0, 0.028)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "finger_middle_dip_link"
+                                                        {
+                                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                                            float3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.0056, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                            def Xform "d3d3d3" (
+                                                                instanceable = false
+                                                                prepend references = @./instances.usda@</Instances/d3d3d3_1>
+                                                            )
+                                                            {
+                                                                over "VisualMaterials"
+                                                                {
+                                                                    over "mat_d3d3d3_1" (
+                                                                        instanceable = false
+                                                                    )
+                                                                    {
+                                                                    }
+                                                                }
+                                                            }
+
+                                                            def Xform "tn__080808_" (
+                                                                displayName = "080808"
+                                                                instanceable = false
+                                                                prepend references = @./instances.usda@</Instances/tn__080808__2_1>
+                                                                uiHints = {
+                                                                    string displayName = "080808"
+                                                                }
+                                                            )
+                                                            {
+                                                                over "VisualMaterials"
+                                                                {
+                                                                    over "mat_080808_3" (
+                                                                        instanceable = false
+                                                                    )
+                                                                    {
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+
+                                                        def Xform "finger_middle_dip_link_convex_hull" (
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/finger_index_dip_link_convex_hull>
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.0056, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+                                                    }
+
+                                                    def Xform "finger_middle_pip_link"
+                                                    {
+                                                        quatf xformOp:orient = (1, 0, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0058, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "ffffff" (
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/ffffff_1_1>
+                                                        )
+                                                        {
+                                                            over "VisualMaterials"
+                                                            {
+                                                                over "mat_ffffff_4" (
+                                                                    instanceable = false
+                                                                )
+                                                                {
+                                                                }
+                                                            }
+                                                        }
+
+                                                        def Xform "tn__080808_" (
+                                                            displayName = "080808"
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/tn__080808__1_1>
+                                                            uiHints = {
+                                                                string displayName = "080808"
+                                                            }
+                                                        )
+                                                        {
+                                                            over "VisualMaterials"
+                                                            {
+                                                                over "mat_080808_7" (
+                                                                    instanceable = false
+                                                                )
+                                                                {
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+
+                                                    def Xform "finger_middle_pip_link_convex_hull" (
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/finger_index_pip_link_convex_hull>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0058, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+                                                }
+
+                                                def Xform "finger_middle_mcp_link"
+                                                {
+                                                    quatf xformOp:orient = (1, 0, 0, 0)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.006, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "ffffff" (
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/ffffff_2>
+                                                    )
+                                                    {
+                                                        over "VisualMaterials"
+                                                        {
+                                                            over "mat_ffffff_2" (
+                                                                instanceable = false
+                                                            )
+                                                            {
+                                                            }
+                                                        }
+                                                    }
+
+                                                    def Xform "tn__080808_" (
+                                                        displayName = "080808"
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/tn__080808__3>
+                                                        uiHints = {
+                                                            string displayName = "080808"
+                                                        }
+                                                    )
+                                                    {
+                                                        over "VisualMaterials"
+                                                        {
+                                                            over "mat_080808_5" (
+                                                                instanceable = false
+                                                            )
+                                                            {
+                                                            }
+                                                        }
+                                                    }
+                                                }
+
+                                                def Xform "finger_middle_mcp_link_convex_hull" (
+                                                    instanceable = false
+                                                    prepend references = @./instances.usda@</Instances/finger_index_mcp_link_convex_hull>
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.006, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+                                            }
+
+                                            def Xform "left_ring_mcp_link"
+                                            {
+                                                quatf xformOp:orient = (0.0000018120971, 0.0000018604816, 0.013089595, 0.99991435)
+                                                float3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (-0.004999540848, -0.002499981637, 0.2205000184)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                def Xform "left_ring_pip_link"
+                                                {
+                                                    quatf xformOp:orient = (0.9997576, -0.02201739, 0, 0)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.0002, 0.004, 0.044)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "left_ring_dip_link"
+                                                    {
+                                                        quatf xformOp:orient = (0.9999601, 0.008930254, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0002, 0, 0.028)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "finger_ring_dip_link"
+                                                        {
+                                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                                            float3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.0056, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                            def Xform "d3d3d3" (
+                                                                instanceable = false
+                                                                prepend references = @./instances.usda@</Instances/d3d3d3_2>
+                                                            )
+                                                            {
+                                                                over "VisualMaterials"
+                                                                {
+                                                                    over "mat_d3d3d3_2" (
+                                                                        instanceable = false
+                                                                    )
+                                                                    {
+                                                                    }
+                                                                }
+                                                            }
+
+                                                            def Xform "tn__080808_" (
+                                                                displayName = "080808"
+                                                                instanceable = false
+                                                                prepend references = @./instances.usda@</Instances/tn__080808__2_2>
+                                                                uiHints = {
+                                                                    string displayName = "080808"
+                                                                }
+                                                            )
+                                                            {
+                                                                over "VisualMaterials"
+                                                                {
+                                                                    over "mat_080808_4" (
+                                                                        instanceable = false
+                                                                    )
+                                                                    {
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+
+                                                        def Xform "finger_ring_dip_link_convex_hull" (
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/finger_index_dip_link_convex_hull>
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.0056, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+                                                    }
+
+                                                    def Xform "finger_ring_pip_link"
+                                                    {
+                                                        quatf xformOp:orient = (1, 0, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0058, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "ffffff" (
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/ffffff_1_2>
+                                                        )
+                                                        {
+                                                            over "VisualMaterials"
+                                                            {
+                                                                over "mat_ffffff_5" (
+                                                                    instanceable = false
+                                                                )
+                                                                {
+                                                                }
+                                                            }
+                                                        }
+
+                                                        def Xform "tn__080808_" (
+                                                            displayName = "080808"
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/tn__080808__1_2>
+                                                            uiHints = {
+                                                                string displayName = "080808"
+                                                            }
+                                                        )
+                                                        {
+                                                            over "VisualMaterials"
+                                                            {
+                                                                over "mat_080808_8" (
+                                                                    instanceable = false
+                                                                )
+                                                                {
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+
+                                                    def Xform "finger_ring_pip_link_convex_hull" (
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/finger_index_pip_link_convex_hull>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0058, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+                                                }
+
+                                                def Xform "finger_ring_mcp_link"
+                                                {
+                                                    quatf xformOp:orient = (1, 0, 0, 0)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.006, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "ffffff" (
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/ffffff_3>
+                                                    )
+                                                    {
+                                                        over "VisualMaterials"
+                                                        {
+                                                            over "mat_ffffff_3" (
+                                                                instanceable = false
+                                                            )
+                                                            {
+                                                            }
+                                                        }
+                                                    }
+
+                                                    def Xform "tn__080808_" (
+                                                        displayName = "080808"
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/tn__080808__4>
+                                                        uiHints = {
+                                                            string displayName = "080808"
+                                                        }
+                                                    )
+                                                    {
+                                                        over "VisualMaterials"
+                                                        {
+                                                            over "mat_080808_6" (
+                                                                instanceable = false
+                                                            )
+                                                            {
+                                                            }
+                                                        }
+                                                    }
+                                                }
+
+                                                def Xform "finger_ring_mcp_link_convex_hull" (
+                                                    instanceable = false
+                                                    prepend references = @./instances.usda@</Instances/finger_index_mcp_link_convex_hull>
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.006, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+                                            }
+
+                                            def Xform "left_pinky_mcp_link"
+                                            {
+                                                quatf xformOp:orient = (0.0000018120971, 0.0000018604816, 0.013089595, 0.99991435)
+                                                float3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (-0.02699956105, 9.91642885e-8, 0.2125000992)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                def Xform "left_pinky_pip_link"
+                                                {
+                                                    quatf xformOp:orient = (0.9997576, -0.02201739, 0, 0)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.0002, 0.004, 0.044)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "left_pinky_dip_link"
+                                                    {
+                                                        quatf xformOp:orient = (0.9999601, 0.008930254, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0002, 0, 0.028)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "finger_pinky_dip_link"
+                                                        {
+                                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                                            float3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.0056, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                            def Xform "d3d3d3" (
+                                                                instanceable = false
+                                                                prepend references = @./instances.usda@</Instances/d3d3d3_3>
+                                                            )
+                                                            {
+                                                                over "VisualMaterials"
+                                                                {
+                                                                    over "mat_d3d3d3_3" (
+                                                                        instanceable = false
+                                                                    )
+                                                                    {
+                                                                    }
+                                                                }
+                                                            }
+
+                                                            def Xform "tn__080808_" (
+                                                                displayName = "080808"
+                                                                instanceable = false
+                                                                prepend references = @./instances.usda@</Instances/tn__080808__2_3>
+                                                                uiHints = {
+                                                                    string displayName = "080808"
+                                                                }
+                                                            )
+                                                            {
+                                                                over "VisualMaterials"
+                                                                {
+                                                                    over "mat_080808_9" (
+                                                                        instanceable = false
+                                                                    )
+                                                                    {
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+
+                                                        def Xform "finger_pinky_dip_link_convex_hull" (
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/finger_index_dip_link_convex_hull>
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.0056, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+                                                    }
+
+                                                    def Xform "finger_pinky_pip_link"
+                                                    {
+                                                        quatf xformOp:orient = (1, 0, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0058, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "ffffff" (
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/ffffff_1_3>
+                                                        )
+                                                        {
+                                                            over "VisualMaterials"
+                                                            {
+                                                                over "mat_ffffff_7" (
+                                                                    instanceable = false
+                                                                )
+                                                                {
+                                                                }
+                                                            }
+                                                        }
+
+                                                        def Xform "tn__080808_" (
+                                                            displayName = "080808"
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/tn__080808__1_3>
+                                                            uiHints = {
+                                                                string displayName = "080808"
+                                                            }
+                                                        )
+                                                        {
+                                                            over "VisualMaterials"
+                                                            {
+                                                                over "mat_080808_11" (
+                                                                    instanceable = false
+                                                                )
+                                                                {
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+
+                                                    def Xform "finger_pinky_pip_link_convex_hull" (
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/finger_index_pip_link_convex_hull>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0058, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+                                                }
+
+                                                def Xform "finger_pinky_mcp_link"
+                                                {
+                                                    quatf xformOp:orient = (1, 0, 0, 0)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.006, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "ffffff" (
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/ffffff_4>
+                                                    )
+                                                    {
+                                                        over "VisualMaterials"
+                                                        {
+                                                            over "mat_ffffff_6" (
+                                                                instanceable = false
+                                                            )
+                                                            {
+                                                            }
+                                                        }
+                                                    }
+
+                                                    def Xform "tn__080808_" (
+                                                        displayName = "080808"
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/tn__080808__5>
+                                                        uiHints = {
+                                                            string displayName = "080808"
+                                                        }
+                                                    )
+                                                    {
+                                                        over "VisualMaterials"
+                                                        {
+                                                            over "mat_080808_10" (
+                                                                instanceable = false
+                                                            )
+                                                            {
+                                                            }
+                                                        }
+                                                    }
+                                                }
+
+                                                def Xform "finger_pinky_mcp_link_convex_hull" (
+                                                    instanceable = false
+                                                    prepend references = @./instances.usda@</Instances/finger_index_mcp_link_convex_hull>
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.006, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+                                            }
+
+                                            def Xform "left_thumb_abduction_link"
+                                            {
+                                                quatf xformOp:orient = (3.5974563e-7, 0.9806614, -0.195712, -0.0000018011478)
+                                                float3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0.02375037283, 0.01099991277, 0.1834999128)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                def Xform "left_thumb_mcp_link"
+                                                {
+                                                    quatf xformOp:orient = (0.42926055, 0.7664999, 0.41680595, 0.23342256)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.006978772, -0.011667765, 0.028)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "left_thumb_pip_link"
+                                                    {
+                                                        quatf xformOp:orient = (0.99991167, -0.013291365, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0002, 0.004, 0.044)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "left_thumb_dip_link"
+                                                        {
+                                                            quatf xformOp:orient = (0.9999601, 0.008930254, 0, 0)
+                                                            float3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.0002, 0, 0.028)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                            def Xform "finger_thumb_dip_link"
+                                                            {
+                                                                quatf xformOp:orient = (1, 0, 0, 0)
+                                                                float3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0.0056, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                                def Xform "d3d3d3" (
+                                                                    instanceable = false
+                                                                    prepend references = @./instances.usda@</Instances/d3d3d3_4>
+                                                                )
+                                                                {
+                                                                    over "VisualMaterials"
+                                                                    {
+                                                                        over "mat_d3d3d3_4" (
+                                                                            instanceable = false
+                                                                        )
+                                                                        {
+                                                                        }
+                                                                    }
+                                                                }
+
+                                                                def Xform "tn__080808_" (
+                                                                    displayName = "080808"
+                                                                    instanceable = false
+                                                                    prepend references = @./instances.usda@</Instances/tn__080808__2_4>
+                                                                    uiHints = {
+                                                                        string displayName = "080808"
+                                                                    }
+                                                                )
+                                                                {
+                                                                    over "VisualMaterials"
+                                                                    {
+                                                                        over "mat_080808_12" (
+                                                                            instanceable = false
+                                                                        )
+                                                                        {
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+
+                                                            def Xform "finger_thumb_dip_link_convex_hull" (
+                                                                instanceable = false
+                                                                prepend references = @./instances.usda@</Instances/finger_index_dip_link_convex_hull>
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0.0056, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+                                                        }
+
+                                                        def Xform "finger_thumb_pip_link"
+                                                        {
+                                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                                            float3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.0058, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                            def Xform "ffffff" (
+                                                                instanceable = false
+                                                                prepend references = @./instances.usda@</Instances/ffffff_1_4>
+                                                            )
+                                                            {
+                                                                over "VisualMaterials"
+                                                                {
+                                                                    over "mat_ffffff_9" (
+                                                                        instanceable = false
+                                                                    )
+                                                                    {
+                                                                    }
+                                                                }
+                                                            }
+
+                                                            def Xform "tn__080808_" (
+                                                                displayName = "080808"
+                                                                instanceable = false
+                                                                prepend references = @./instances.usda@</Instances/tn__080808__1_4>
+                                                                uiHints = {
+                                                                    string displayName = "080808"
+                                                                }
+                                                            )
+                                                            {
+                                                                over "VisualMaterials"
+                                                                {
+                                                                    over "mat_080808_14" (
+                                                                        instanceable = false
+                                                                    )
+                                                                    {
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+
+                                                        def Xform "finger_thumb_pip_link_convex_hull" (
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/finger_index_pip_link_convex_hull>
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.0058, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+                                                    }
+
+                                                    def Xform "finger_thumb_mcp_link"
+                                                    {
+                                                        quatf xformOp:orient = (1, 0, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.006, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "ffffff" (
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/ffffff_5>
+                                                        )
+                                                        {
+                                                            over "VisualMaterials"
+                                                            {
+                                                                over "mat_ffffff_8" (
+                                                                    instanceable = false
+                                                                )
+                                                                {
+                                                                }
+                                                            }
+                                                        }
+
+                                                        def Xform "tn__080808_" (
+                                                            displayName = "080808"
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/tn__080808__6>
+                                                            uiHints = {
+                                                                string displayName = "080808"
+                                                            }
+                                                        )
+                                                        {
+                                                            over "VisualMaterials"
+                                                            {
+                                                                over "mat_080808_13" (
+                                                                    instanceable = false
+                                                                )
+                                                                {
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+
+                                                    def Xform "finger_thumb_mcp_link_convex_hull" (
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/finger_index_mcp_link_convex_hull>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.006, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+                                                }
+
+                                                def Xform "thumb_abduction_link" (
+                                                    instanceable = false
+                                                    prepend references = @./instances.usda@</Instances/thumb_abduction_link>
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (-0.006, 0.02375, 0.0605)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    over "VisualMaterials"
+                                                    {
+                                                        over "thumb_intermediate_link_d3d3d3" (
+                                                            instanceable = false
+                                                        )
+                                                        {
+                                                        }
+                                                    }
+                                                }
+
+                                                def Xform "thumb_abduction_link_convex_hull" (
+                                                    instanceable = false
+                                                    prepend references = @./instances.usda@</Instances/thumb_abduction_link_convex_hull>
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (-0.006, 0.02375, 0.0605)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+                                            }
+
                                             def Xform "l_link7" (
                                                 instanceable = false
                                                 prepend references = @./instances.usda@</Instances/l_link7>
@@ -443,6 +1397,63 @@ def Xform "mipa" (
                                                 }
                                             }
 
+                                            def Cylinder "cylinder" (
+                                                prepend apiSchemas = ["MaterialBindingAPI"]
+                                            )
+                                            {
+                                                uniform token axis = "Z"
+                                                float3[] extent = [(-0.025, -0.025, -0.015), (0.025, 0.025, 0.015)]
+                                                double height = 0.03
+                                                rel material:binding = </mipa/Materials/neura_hand_adaptor_steel>
+                                                double radius = 0.025
+                                                quatf xformOp:orient = (0.7071081, 0.0000012986709, 0.0000012986661, 0.70710546)
+                                                float3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (5.509807654e-8, 0, 0.108)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                            }
+
+                                            def Xform "palm_link"
+                                            {
+                                                quatf xformOp:orient = (0.7071081, 0.0000012986709, 0.0000012986661, 0.70710546)
+                                                float3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (1.285601276e-7, 0.005, 0.123)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                def Xform "b4b4b4" (
+                                                    instanceable = false
+                                                    prepend references = @./instances.usda@</Instances/b4b4b4>
+                                                )
+                                                {
+                                                    over "VisualMaterials"
+                                                    {
+                                                        over "mat_b4b4b4" (
+                                                            instanceable = false
+                                                        )
+                                                        {
+                                                        }
+                                                    }
+                                                }
+
+                                                def Xform "tn__121212_" (
+                                                    displayName = "121212"
+                                                    instanceable = false
+                                                    prepend references = @./instances.usda@</Instances/tn__121212_>
+                                                    uiHints = {
+                                                        string displayName = "121212"
+                                                    }
+                                                )
+                                                {
+                                                    over "VisualMaterials"
+                                                    {
+                                                        over "mat_121212" (
+                                                            instanceable = false
+                                                        )
+                                                        {
+                                                        }
+                                                    }
+                                                }
+                                            }
+
                                             def Xform "l_link7_convex_hull" (
                                                 instanceable = false
                                                 prepend references = @./instances.usda@</Instances/l_link7_convex_hull>
@@ -473,6 +1484,36 @@ def Xform "mipa" (
                                                 quatd xformOp:orient = (0.003488340415, -0.01755743865, -0.08711008076, -0.9960378515)
                                                 double3 xformOp:scale = (1, 1, 1)
                                                 double3 xformOp:translate = (-0.023442, 0.047545, 0.0883637)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                            }
+
+                                            def Cylinder "cylinder_1" (
+                                                prepend apiSchemas = ["PhysicsCollisionAPI"]
+                                                displayName = "cylinder"
+                                                uiHints = {
+                                                    string displayName = "cylinder"
+                                                }
+                                            )
+                                            {
+                                                uniform token axis = "Z"
+                                                float3[] extent = [(-0.025, -0.025, -0.015), (0.025, 0.025, 0.015)]
+                                                double height = 0.03
+                                                uniform token purpose = "guide"
+                                                double radius = 0.025
+                                                quatf xformOp:orient = (0.7071081, 0.0000012986709, 0.0000012986661, 0.70710546)
+                                                float3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (5.509807654e-8, 0, 0.108)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                            }
+
+                                            def Xform "palm_link_convex_hull" (
+                                                instanceable = false
+                                                prepend references = @./instances.usda@</Instances/palm_link_convex_hull>
+                                            )
+                                            {
+                                                quatd xformOp:orient = (0.7071080804, 0.000001298670939, 0.000001298666164, 0.707105482)
+                                                double3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (1.285601276e-7, 0.005, 0.123)
                                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                                             }
                                         }
@@ -822,6 +1863,960 @@ def Xform "mipa" (
                                             double3 xformOp:translate = (0, -0.085, 0)
                                             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
+                                            def Xform "right_index_mcp_link"
+                                            {
+                                                quatf xformOp:orient = (0.99991435, 0.013088025, -0.0000018121888, 0.0000018601598)
+                                                float3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0.02699951697, 9.916405916e-8, 0.2245000992)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                def Xform "right_index_pip_link"
+                                                {
+                                                    quatf xformOp:orient = (0.9997576, -0.02201739, 0, 0)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.0002, 0.004, 0.044)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "right_index_dip_link"
+                                                    {
+                                                        quatf xformOp:orient = (0.9999601, 0.008930254, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0002, 0, 0.028)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "finger_index_dip_link"
+                                                        {
+                                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                                            float3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.0056, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                            def Xform "d3d3d3" (
+                                                                instanceable = false
+                                                                prepend references = @./instances.usda@</Instances/d3d3d3_5>
+                                                            )
+                                                            {
+                                                                over "VisualMaterials"
+                                                                {
+                                                                    over "mat_d3d3d3_5" (
+                                                                        instanceable = false
+                                                                    )
+                                                                    {
+                                                                    }
+                                                                }
+                                                            }
+
+                                                            def Xform "tn__080808_" (
+                                                                displayName = "080808"
+                                                                instanceable = false
+                                                                prepend references = @./instances.usda@</Instances/tn__080808__2_5>
+                                                                uiHints = {
+                                                                    string displayName = "080808"
+                                                                }
+                                                            )
+                                                            {
+                                                                over "VisualMaterials"
+                                                                {
+                                                                    over "mat_080808_15" (
+                                                                        instanceable = false
+                                                                    )
+                                                                    {
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+
+                                                        def Xform "finger_index_dip_link_convex_hull" (
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/finger_index_dip_link_convex_hull>
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.0056, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+                                                    }
+
+                                                    def Xform "finger_index_pip_link"
+                                                    {
+                                                        quatf xformOp:orient = (1, 0, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0058, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "ffffff" (
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/ffffff_1_5>
+                                                        )
+                                                        {
+                                                            over "VisualMaterials"
+                                                            {
+                                                                over "mat_ffffff_11" (
+                                                                    instanceable = false
+                                                                )
+                                                                {
+                                                                }
+                                                            }
+                                                        }
+
+                                                        def Xform "tn__080808_" (
+                                                            displayName = "080808"
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/tn__080808__1_5>
+                                                            uiHints = {
+                                                                string displayName = "080808"
+                                                            }
+                                                        )
+                                                        {
+                                                            over "VisualMaterials"
+                                                            {
+                                                                over "mat_080808_17" (
+                                                                    instanceable = false
+                                                                )
+                                                                {
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+
+                                                    def Xform "finger_index_pip_link_convex_hull" (
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/finger_index_pip_link_convex_hull>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0058, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+                                                }
+
+                                                def Xform "finger_index_mcp_link"
+                                                {
+                                                    quatf xformOp:orient = (1, 0, 0, 0)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.006, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "ffffff" (
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/ffffff_6>
+                                                    )
+                                                    {
+                                                        over "VisualMaterials"
+                                                        {
+                                                            over "mat_ffffff_10" (
+                                                                instanceable = false
+                                                            )
+                                                            {
+                                                            }
+                                                        }
+                                                    }
+
+                                                    def Xform "tn__080808_" (
+                                                        displayName = "080808"
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/tn__080808__7>
+                                                        uiHints = {
+                                                            string displayName = "080808"
+                                                        }
+                                                    )
+                                                    {
+                                                        over "VisualMaterials"
+                                                        {
+                                                            over "mat_080808_16" (
+                                                                instanceable = false
+                                                            )
+                                                            {
+                                                            }
+                                                        }
+                                                    }
+                                                }
+
+                                                def Xform "finger_index_mcp_link_convex_hull" (
+                                                    instanceable = false
+                                                    prepend references = @./instances.usda@</Instances/finger_index_mcp_link_convex_hull>
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.006, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+                                            }
+
+                                            def Xform "right_middle_mcp_link"
+                                            {
+                                                quatf xformOp:orient = (0.99991435, 0.013088025, -0.0000018121888, 0.0000018601598)
+                                                float3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0.004999489425, 0.002500018362, 0.2295000184)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                def Xform "right_middle_pip_link"
+                                                {
+                                                    quatf xformOp:orient = (0.9997576, -0.02201739, 0, 0)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.0002, 0.004, 0.044)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "right_middle_dip_link"
+                                                    {
+                                                        quatf xformOp:orient = (0.9999601, 0.008930254, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0002, 0, 0.028)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "finger_middle_dip_link"
+                                                        {
+                                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                                            float3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.0056, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                            def Xform "d3d3d3" (
+                                                                instanceable = false
+                                                                prepend references = @./instances.usda@</Instances/d3d3d3_6>
+                                                            )
+                                                            {
+                                                                over "VisualMaterials"
+                                                                {
+                                                                    over "mat_d3d3d3_6" (
+                                                                        instanceable = false
+                                                                    )
+                                                                    {
+                                                                    }
+                                                                }
+                                                            }
+
+                                                            def Xform "tn__080808_" (
+                                                                displayName = "080808"
+                                                                instanceable = false
+                                                                prepend references = @./instances.usda@</Instances/tn__080808__2_6>
+                                                                uiHints = {
+                                                                    string displayName = "080808"
+                                                                }
+                                                            )
+                                                            {
+                                                                over "VisualMaterials"
+                                                                {
+                                                                    over "mat_080808_18" (
+                                                                        instanceable = false
+                                                                    )
+                                                                    {
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+
+                                                        def Xform "finger_middle_dip_link_convex_hull" (
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/finger_index_dip_link_convex_hull>
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.0056, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+                                                    }
+
+                                                    def Xform "finger_middle_pip_link"
+                                                    {
+                                                        quatf xformOp:orient = (1, 0, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0058, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "ffffff" (
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/ffffff_1_6>
+                                                        )
+                                                        {
+                                                            over "VisualMaterials"
+                                                            {
+                                                                over "mat_ffffff_13" (
+                                                                    instanceable = false
+                                                                )
+                                                                {
+                                                                }
+                                                            }
+                                                        }
+
+                                                        def Xform "tn__080808_" (
+                                                            displayName = "080808"
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/tn__080808__1_6>
+                                                            uiHints = {
+                                                                string displayName = "080808"
+                                                            }
+                                                        )
+                                                        {
+                                                            over "VisualMaterials"
+                                                            {
+                                                                over "mat_080808_20" (
+                                                                    instanceable = false
+                                                                )
+                                                                {
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+
+                                                    def Xform "finger_middle_pip_link_convex_hull" (
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/finger_index_pip_link_convex_hull>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0058, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+                                                }
+
+                                                def Xform "finger_middle_mcp_link_v2"
+                                                {
+                                                    quatf xformOp:orient = (1, 0, 0, 0)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.006, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "ffffff" (
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/ffffff_7>
+                                                    )
+                                                    {
+                                                        over "VisualMaterials"
+                                                        {
+                                                            over "mat_ffffff_12" (
+                                                                instanceable = false
+                                                            )
+                                                            {
+                                                            }
+                                                        }
+                                                    }
+
+                                                    def Xform "tn__080808_" (
+                                                        displayName = "080808"
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/tn__080808__8>
+                                                        uiHints = {
+                                                            string displayName = "080808"
+                                                        }
+                                                    )
+                                                    {
+                                                        over "VisualMaterials"
+                                                        {
+                                                            over "mat_080808_19" (
+                                                                instanceable = false
+                                                            )
+                                                            {
+                                                            }
+                                                        }
+                                                    }
+                                                }
+
+                                                def Xform "finger_middle_mcp_link_v2_convex_hull" (
+                                                    instanceable = false
+                                                    prepend references = @./instances.usda@</Instances/finger_index_mcp_link_convex_hull>
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.006, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+                                            }
+
+                                            def Xform "right_ring_mcp_link"
+                                            {
+                                                quatf xformOp:orient = (0.99991435, 0.013088025, -0.0000018121888, 0.0000018601598)
+                                                float3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (-0.01700047752, 0.002499937561, 0.2204999376)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                def Xform "right_ring_pip_link"
+                                                {
+                                                    quatf xformOp:orient = (0.9997576, -0.02201739, 0, 0)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.0002, 0.004, 0.044)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "right_ring_dip_link"
+                                                    {
+                                                        quatf xformOp:orient = (0.9999601, 0.008930254, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0002, 0, 0.028)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "finger_ring_dip_link"
+                                                        {
+                                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                                            float3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.0056, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                            def Xform "d3d3d3" (
+                                                                instanceable = false
+                                                                prepend references = @./instances.usda@</Instances/d3d3d3_7>
+                                                            )
+                                                            {
+                                                                over "VisualMaterials"
+                                                                {
+                                                                    over "mat_d3d3d3_8" (
+                                                                        instanceable = false
+                                                                    )
+                                                                    {
+                                                                    }
+                                                                }
+                                                            }
+
+                                                            def Xform "tn__080808_" (
+                                                                displayName = "080808"
+                                                                instanceable = false
+                                                                prepend references = @./instances.usda@</Instances/tn__080808__2_7>
+                                                                uiHints = {
+                                                                    string displayName = "080808"
+                                                                }
+                                                            )
+                                                            {
+                                                                over "VisualMaterials"
+                                                                {
+                                                                    over "mat_080808_24" (
+                                                                        instanceable = false
+                                                                    )
+                                                                    {
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+
+                                                        def Xform "finger_ring_dip_link_convex_hull" (
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/finger_index_dip_link_convex_hull>
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.0056, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+                                                    }
+
+                                                    def Xform "finger_ring_pip_link"
+                                                    {
+                                                        quatf xformOp:orient = (1, 0, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0058, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "ffffff" (
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/ffffff_1_7>
+                                                        )
+                                                        {
+                                                            over "VisualMaterials"
+                                                            {
+                                                                over "mat_ffffff_17" (
+                                                                    instanceable = false
+                                                                )
+                                                                {
+                                                                }
+                                                            }
+                                                        }
+
+                                                        def Xform "tn__080808_" (
+                                                            displayName = "080808"
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/tn__080808__1_7>
+                                                            uiHints = {
+                                                                string displayName = "080808"
+                                                            }
+                                                        )
+                                                        {
+                                                            over "VisualMaterials"
+                                                            {
+                                                                over "mat_080808_26" (
+                                                                    instanceable = false
+                                                                )
+                                                                {
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+
+                                                    def Xform "finger_ring_pip_link_convex_hull" (
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/finger_index_pip_link_convex_hull>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0058, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+                                                }
+
+                                                def Xform "finger_ring_mcp_link"
+                                                {
+                                                    quatf xformOp:orient = (1, 0, 0, 0)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.006, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "ffffff" (
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/ffffff_8>
+                                                    )
+                                                    {
+                                                        over "VisualMaterials"
+                                                        {
+                                                            over "mat_ffffff_16" (
+                                                                instanceable = false
+                                                            )
+                                                            {
+                                                            }
+                                                        }
+                                                    }
+
+                                                    def Xform "tn__080808_" (
+                                                        displayName = "080808"
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/tn__080808__9>
+                                                        uiHints = {
+                                                            string displayName = "080808"
+                                                        }
+                                                    )
+                                                    {
+                                                        over "VisualMaterials"
+                                                        {
+                                                            over "mat_080808_25" (
+                                                                instanceable = false
+                                                            )
+                                                            {
+                                                            }
+                                                        }
+                                                    }
+                                                }
+
+                                                def Xform "finger_ring_mcp_link_convex_hull" (
+                                                    instanceable = false
+                                                    prepend references = @./instances.usda@</Instances/finger_index_mcp_link_convex_hull>
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.006, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+                                            }
+
+                                            def Xform "right_pinky_mcp_link"
+                                            {
+                                                quatf xformOp:orient = (0.99991435, 0.013088025, -0.0000018121888, 0.0000018601598)
+                                                float3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (-0.03900043895, -1.432402421e-7, 0.2124998567)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                def Xform "right_pinky_pip_link"
+                                                {
+                                                    quatf xformOp:orient = (0.9997576, -0.02201739, 0, 0)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.0002, 0.004, 0.044)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "right_pinky_dip_link"
+                                                    {
+                                                        quatf xformOp:orient = (0.9999601, 0.008930254, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0002, 0, 0.028)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "finger_pinky_dip_link"
+                                                        {
+                                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                                            float3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.0056, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                            def Xform "d3d3d3" (
+                                                                instanceable = false
+                                                                prepend references = @./instances.usda@</Instances/d3d3d3_8>
+                                                            )
+                                                            {
+                                                                over "VisualMaterials"
+                                                                {
+                                                                    over "mat_d3d3d3_7" (
+                                                                        instanceable = false
+                                                                    )
+                                                                    {
+                                                                    }
+                                                                }
+                                                            }
+
+                                                            def Xform "tn__080808_" (
+                                                                displayName = "080808"
+                                                                instanceable = false
+                                                                prepend references = @./instances.usda@</Instances/tn__080808__2_8>
+                                                                uiHints = {
+                                                                    string displayName = "080808"
+                                                                }
+                                                            )
+                                                            {
+                                                                over "VisualMaterials"
+                                                                {
+                                                                    over "mat_080808_21" (
+                                                                        instanceable = false
+                                                                    )
+                                                                    {
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+
+                                                        def Xform "finger_pinky_dip_link_convex_hull" (
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/finger_index_dip_link_convex_hull>
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.0056, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+                                                    }
+
+                                                    def Xform "finger_pinky_pip_link"
+                                                    {
+                                                        quatf xformOp:orient = (1, 0, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0058, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "ffffff" (
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/ffffff_1_8>
+                                                        )
+                                                        {
+                                                            over "VisualMaterials"
+                                                            {
+                                                                over "mat_ffffff_15" (
+                                                                    instanceable = false
+                                                                )
+                                                                {
+                                                                }
+                                                            }
+                                                        }
+
+                                                        def Xform "tn__080808_" (
+                                                            displayName = "080808"
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/tn__080808__1_8>
+                                                            uiHints = {
+                                                                string displayName = "080808"
+                                                            }
+                                                        )
+                                                        {
+                                                            over "VisualMaterials"
+                                                            {
+                                                                over "mat_080808_23" (
+                                                                    instanceable = false
+                                                                )
+                                                                {
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+
+                                                    def Xform "finger_pinky_pip_link_convex_hull" (
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/finger_index_pip_link_convex_hull>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0.0058, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+                                                }
+
+                                                def Xform "finger_pinky_mcp_link"
+                                                {
+                                                    quatf xformOp:orient = (1, 0, 0, 0)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.006, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "ffffff" (
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/ffffff_9>
+                                                    )
+                                                    {
+                                                        over "VisualMaterials"
+                                                        {
+                                                            over "mat_ffffff_14" (
+                                                                instanceable = false
+                                                            )
+                                                            {
+                                                            }
+                                                        }
+                                                    }
+
+                                                    def Xform "tn__080808_" (
+                                                        displayName = "080808"
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/tn__080808__10>
+                                                        uiHints = {
+                                                            string displayName = "080808"
+                                                        }
+                                                    )
+                                                    {
+                                                        over "VisualMaterials"
+                                                        {
+                                                            over "mat_080808_22" (
+                                                                instanceable = false
+                                                            )
+                                                            {
+                                                            }
+                                                        }
+                                                    }
+                                                }
+
+                                                def Xform "finger_pinky_mcp_link_convex_hull" (
+                                                    instanceable = false
+                                                    prepend references = @./instances.usda@</Instances/finger_index_mcp_link_convex_hull>
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0.006, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+                                            }
+
+                                            def Xform "right_thumb_abduction_link"
+                                            {
+                                                quatf xformOp:orient = (-0.66155964, 0.24967374, 0.6615621, 0.24967466)
+                                                float3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0.02374970798, -0.01099991277, 0.1835000872)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                def Xform "right_thumb_mcp_link"
+                                                {
+                                                    quatf xformOp:orient = (0.37276396, -0.6008719, 0.7070351, -0.01006654)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (-0.028, 0.001140128, -0.013547698)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "right_thumb_pip_link"
+                                                    {
+                                                        quatf xformOp:orient = (0.9997576, -0.02201739, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (-0.0002, 0.004, 0.044)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "right_thumb_dip_link"
+                                                        {
+                                                            quatf xformOp:orient = (0.9999601, 0.008930254, 0, 0)
+                                                            float3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (-0.0002, 0, 0.028)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                            def Xform "finger_thumb_dip_link"
+                                                            {
+                                                                quatf xformOp:orient = (1, 0, 0, 0)
+                                                                float3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (-0.0056, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                                def Xform "d3d3d3" (
+                                                                    instanceable = false
+                                                                    prepend references = @./instances.usda@</Instances/d3d3d3_9>
+                                                                )
+                                                                {
+                                                                    over "VisualMaterials"
+                                                                    {
+                                                                        over "mat_d3d3d3_9" (
+                                                                            instanceable = false
+                                                                        )
+                                                                        {
+                                                                        }
+                                                                    }
+                                                                }
+
+                                                                def Xform "tn__080808_" (
+                                                                    displayName = "080808"
+                                                                    instanceable = false
+                                                                    prepend references = @./instances.usda@</Instances/tn__080808__2_9>
+                                                                    uiHints = {
+                                                                        string displayName = "080808"
+                                                                    }
+                                                                )
+                                                                {
+                                                                    over "VisualMaterials"
+                                                                    {
+                                                                        over "mat_080808_27" (
+                                                                            instanceable = false
+                                                                        )
+                                                                        {
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+
+                                                            def Xform "finger_thumb_dip_link_convex_hull" (
+                                                                instanceable = false
+                                                                prepend references = @./instances.usda@</Instances/finger_index_dip_link_convex_hull>
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (-0.0056, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+                                                        }
+
+                                                        def Xform "finger_thumb_pip_link"
+                                                        {
+                                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                                            float3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (-0.0058, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                            def Xform "ffffff" (
+                                                                instanceable = false
+                                                                prepend references = @./instances.usda@</Instances/ffffff_1_9>
+                                                            )
+                                                            {
+                                                                over "VisualMaterials"
+                                                                {
+                                                                    over "mat_ffffff_19" (
+                                                                        instanceable = false
+                                                                    )
+                                                                    {
+                                                                    }
+                                                                }
+                                                            }
+
+                                                            def Xform "tn__080808_" (
+                                                                displayName = "080808"
+                                                                instanceable = false
+                                                                prepend references = @./instances.usda@</Instances/tn__080808__1_9>
+                                                                uiHints = {
+                                                                    string displayName = "080808"
+                                                                }
+                                                            )
+                                                            {
+                                                                over "VisualMaterials"
+                                                                {
+                                                                    over "mat_080808_29" (
+                                                                        instanceable = false
+                                                                    )
+                                                                    {
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+
+                                                        def Xform "finger_thumb_pip_link_convex_hull" (
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/finger_index_pip_link_convex_hull>
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (-0.0058, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+                                                    }
+
+                                                    def Xform "finger_thumb_mcp_link"
+                                                    {
+                                                        quatf xformOp:orient = (1, 0, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (-0.006, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "ffffff" (
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/ffffff_10>
+                                                        )
+                                                        {
+                                                            over "VisualMaterials"
+                                                            {
+                                                                over "mat_ffffff_18" (
+                                                                    instanceable = false
+                                                                )
+                                                                {
+                                                                }
+                                                            }
+                                                        }
+
+                                                        def Xform "tn__080808_" (
+                                                            displayName = "080808"
+                                                            instanceable = false
+                                                            prepend references = @./instances.usda@</Instances/tn__080808__11>
+                                                            uiHints = {
+                                                                string displayName = "080808"
+                                                            }
+                                                        )
+                                                        {
+                                                            over "VisualMaterials"
+                                                            {
+                                                                over "mat_080808_28" (
+                                                                    instanceable = false
+                                                                )
+                                                                {
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+
+                                                    def Xform "finger_thumb_mcp_link_convex_hull" (
+                                                        instanceable = false
+                                                        prepend references = @./instances.usda@</Instances/finger_index_mcp_link_convex_hull>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (-0.006, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+                                                }
+
+                                                def Xform "thumb_abduction_link" (
+                                                    instanceable = false
+                                                    prepend references = @./instances.usda@</Instances/thumb_abduction_link_1>
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (-0.0405, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    over "VisualMaterials"
+                                                    {
+                                                        over "thumb_intermediate_link_d3d3d3_1" (
+                                                            instanceable = false
+                                                        )
+                                                        {
+                                                        }
+                                                    }
+                                                }
+
+                                                def Xform "thumb_abduction_link_convex_hull" (
+                                                    instanceable = false
+                                                    prepend references = @./instances.usda@</Instances/thumb_abduction_link_convex_hull_1>
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (-0.0405, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+                                            }
+
                                             def Xform "r_link7" (
                                                 instanceable = false
                                                 prepend references = @./instances.usda@</Instances/r_link7>
@@ -911,6 +2906,63 @@ def Xform "mipa" (
                                                 }
                                             }
 
+                                            def Cylinder "cylinder" (
+                                                prepend apiSchemas = ["MaterialBindingAPI"]
+                                            )
+                                            {
+                                                uniform token axis = "Z"
+                                                float3[] extent = [(-0.025, -0.025, -0.015), (0.025, 0.025, 0.015)]
+                                                double height = 0.03
+                                                rel material:binding = </mipa/Materials/neura_hand_adaptor_steel>
+                                                double radius = 0.025
+                                                quatf xformOp:orient = (0.7071081, 0.0000012986709, -0.0000012986661, -0.70710546)
+                                                float3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (-5.509807654e-8, 0, 0.108)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                            }
+
+                                            def Xform "palm_link"
+                                            {
+                                                quatf xformOp:orient = (-0.0000012988125, 0.7071081, -0.70710546, 0.0000012988078)
+                                                float3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (-9.183217861e-8, -0.005, 0.123)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                def Xform "b4b4b4" (
+                                                    instanceable = false
+                                                    prepend references = @./instances.usda@</Instances/b4b4b4_1>
+                                                )
+                                                {
+                                                    over "VisualMaterials"
+                                                    {
+                                                        over "mat_b4b4b4_1" (
+                                                            instanceable = false
+                                                        )
+                                                        {
+                                                        }
+                                                    }
+                                                }
+
+                                                def Xform "tn__121212_" (
+                                                    displayName = "121212"
+                                                    instanceable = false
+                                                    prepend references = @./instances.usda@</Instances/tn__121212__1>
+                                                    uiHints = {
+                                                        string displayName = "121212"
+                                                    }
+                                                )
+                                                {
+                                                    over "VisualMaterials"
+                                                    {
+                                                        over "mat_121212_1" (
+                                                            instanceable = false
+                                                        )
+                                                        {
+                                                        }
+                                                    }
+                                                }
+                                            }
+
                                             def Xform "r_link7_convex_hull" (
                                                 instanceable = false
                                                 prepend references = @./instances.usda@</Instances/r_link7_convex_hull>
@@ -941,6 +2993,36 @@ def Xform "mipa" (
                                                 quatd xformOp:orient = (0.9960438609, 0.08717964889, 0.01721093118, 0.0003461669376)
                                                 double3 xformOp:scale = (1, 1, 1)
                                                 double3 xformOp:translate = (-0.023445, -0.047543, 0.0883577)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                            }
+
+                                            def Cylinder "cylinder_1" (
+                                                prepend apiSchemas = ["PhysicsCollisionAPI"]
+                                                displayName = "cylinder"
+                                                uiHints = {
+                                                    string displayName = "cylinder"
+                                                }
+                                            )
+                                            {
+                                                uniform token axis = "Z"
+                                                float3[] extent = [(-0.025, -0.025, -0.015), (0.025, 0.025, 0.015)]
+                                                double height = 0.03
+                                                uniform token purpose = "guide"
+                                                double radius = 0.025
+                                                quatf xformOp:orient = (0.7071081, 0.0000012986709, -0.0000012986661, -0.70710546)
+                                                float3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (-5.509807654e-8, 0, 0.108)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                            }
+
+                                            def Xform "palm_link_convex_hull" (
+                                                instanceable = false
+                                                prepend references = @./instances.usda@</Instances/palm_link_convex_hull_1>
+                                            )
+                                            {
+                                                quatd xformOp:orient = (0.000001298812549, -0.7071080925, 0.7071054699, -0.000001298807796)
+                                                double3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (-9.183217861e-8, -0.005, 0.123)
                                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                                             }
                                         }
@@ -2029,6 +4111,13 @@ def Xform "mipa" (
         def Material "material_34" (
             instanceable = false
             prepend references = @./materials.usda@</Materials/material_27>
+        )
+        {
+        }
+
+        def Material "neura_hand_adaptor_steel" (
+            instanceable = false
+            prepend references = @./materials.usda@</Materials/neura_hand_adaptor_steel>
         )
         {
         }

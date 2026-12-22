@@ -1,12 +1,18 @@
 <?xml version="1.0"?>
-<!-- Full-robot macro for mipa-3_8 (base + torso + selectable arms).
+<!-- Full-robot macro for mipa-3_8 (base + torso + selectable arms/hands).
 
-     arm_name picks in-repo arm kits. Use "none" on arm_name to omit the arm.
-     The arms end in open wrist flanges (left/right_hand_attach_link).
+     arm_name picks in-repo arm kits. hand_name + hand_pkg pick a hand kit
+     from any ROS package that exposes the tools/ layout below. Use "none"
+     on arm_name / hand_name to omit that role.
 
-     Kit layout (resolved from the name — no per-kit branches here):
+     Kit layout (resolved from the names — no per-kit branches here):
        robots/<arm_name>_left_arm/mount.urdf.xacro   (this package, relative)
-       robots/<arm_name>_right_arm/mount.urdf.xacro -->
+       robots/<arm_name>_right_arm/mount.urdf.xacro
+       tools/<hand_name>_{left,right}/mount.urdf.xacro
+         — relative when hand_pkg is neura_mipa_description
+         — else $(find <hand_pkg>)/tools/...
+
+     Each kit hardcodes its own package:// mesh URIs. -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:include filename="calibration/calibration_offset_default_relative.urdf.xacro"/>
   <xacro:include filename="base.urdf.xacro"/>
@@ -15,7 +21,7 @@
   <xacro:include filename="isaac.ros2_control.urdf.xacro"/>
 
   <xacro:macro name="mipa_3_8"
-    params="arm_name:='mipa-3_8' use_camera_extrinsics:=false use_isaac_ros2_control:=false">
+    params="arm_name:='mipa-3_8' hand_name:='neura_hand' hand_pkg:='neura_mipa_description' use_camera_extrinsics:=false use_isaac_ros2_control:=false">
 
   <xacro:mipa_3_8_platform_base/>
 
@@ -69,9 +75,26 @@
       <child link="right_tcp"/>
     </joint>
 
+    <xacro:unless value="${hand_name == 'none'}">
+      <!-- Same-package mounts stay relative so source-tree / pip xacro works
+           without ament_index. Other packages resolve via $(find hand_pkg). -->
+      <xacro:if value="${hand_pkg == 'neura_mipa_description'}">
+        <xacro:include filename="../../tools/${hand_name}_left/mount.urdf.xacro"/>
+      </xacro:if>
+      <xacro:unless value="${hand_pkg == 'neura_mipa_description'}">
+        <xacro:include filename="$(find ${hand_pkg})/tools/${hand_name}_left/mount.urdf.xacro"/>
+      </xacro:unless>
+      <xacro:if value="${hand_pkg == 'neura_mipa_description'}">
+        <xacro:include filename="../../tools/${hand_name}_right/mount.urdf.xacro"/>
+      </xacro:if>
+      <xacro:unless value="${hand_pkg == 'neura_mipa_description'}">
+        <xacro:include filename="$(find ${hand_pkg})/tools/${hand_name}_right/mount.urdf.xacro"/>
+      </xacro:unless>
+    </xacro:unless>
   </xacro:unless>
 
-  <!-- Isaac Sim ros2_control hardware; names the joints of the stock arms. -->
+  <!-- Isaac Sim ros2_control hardware; names the joints of the stock arms and
+       Neura Hands. -->
   <xacro:if value="${use_isaac_ros2_control}">
     <xacro:mipa_3_8_isaac_ros2_control/>
   </xacro:if>

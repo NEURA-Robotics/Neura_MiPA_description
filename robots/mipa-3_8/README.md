@@ -6,8 +6,9 @@ Platform geometry for MiPA-3.8:
   arm flange on `slide_link_to_*_arm_calib_joint`; flange mount meshes
   live on the arm packages as `*_arm_mount_link`)
 - Full-robot macro: `mipa-3_8_macro.urdf.xacro` (`mipa_3_8`:
-  base+torso+selectable arms; default `arm_name:=mipa-3_8`, or `none` to
-  omit the arm)
+  base+torso+selectable arms/hands; defaults `arm_name:=mipa-3_8`,
+  `hand_name:=neura_hand`, `hand_pkg:=neura_mipa_description`, or `none` on
+  arm/hand names to omit)
 - Full-robot composer: `mipa-3_8.urdf.xacro` (calls `mipa_3_8`)
 - Meshes: `meshes/{visual,collision}/` (visuals `.glb`, collision
   convex-hull `.obj`)
@@ -29,8 +30,9 @@ Platform geometry for MiPA-3.8:
 Arm geometry is in siblings `../mipa-3_8_left_arm/` and
 `../mipa-3_8_right_arm/` (meshes + kinematics, wrist cameras,
 `*_arm_mount_link` flange meshes; right arm inertias X-mirrored).
-The arms end in open wrist flanges (`left_hand_attach_link` /
-`right_hand_attach_link`).
+Hands are in `../../tools/neura_hand_left/` and `../../tools/neura_hand_right/`,
+attached through a Ø50×30 mm wrist adaptor on `left_hand_attach_link` /
+`right_hand_attach_link`.
 
 ## RViz (URDF only)
 
