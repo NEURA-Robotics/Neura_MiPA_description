@@ -63,17 +63,17 @@ install share picks up the real files.
 
 Each MiPA is assembled from kit roles. Every role is its own folder of
 xacro macros + meshes; the full-robot macro wires them together at fixed
-attach frames. Robot kits live under `robots/`. Stock models ship with
-open wrist flanges (no hands). Per-model notes live under
-`robots/<model>/README.md`.
+attach frames. Robot kits live under `robots/`; end effectors under
+`tools/`. Stock models ship with Neura Hands and a wrist adaptor on each
+flange. Per-model notes live under `robots/<model>/README.md`.
 
 ```
 base_footprint
 └── base_link                    # mobile base (wheels, chassis cams, radars)
     └── … → torso_attach_link
         └── torso_link / slide_link   # prismatic lift + body cameras
-            ├── left_arm_attach_link  → left arm → left_hand_attach_link  (open flange)
-            └── right_arm_attach_link → right arm → right_hand_attach_link (open flange)
+            ├── left_arm_attach_link  → left arm → left_hand_attach_link  → hand
+            └── right_arm_attach_link → right arm → right_hand_attach_link → hand
 ```
 
 | Role | Folder | Macro | Mounts on |
@@ -82,6 +82,8 @@ base_footprint
 | Platform torso | `robots/<model>/` | platform torso macro | `torso_link` |
 | Left arm | `robots/<model>_left_arm/` | left-arm macro | `left_arm_attach_link` (via `left_arm_link`) |
 | Right arm | `robots/<model>_right_arm/` | right-arm macro | `right_arm_attach_link` (via `right_arm_link`) |
+| Left hand | `tools/<hand>_left/` | left-hand macro | `left_hand_attach_link` (via wrist adaptor) |
+| Right hand | `tools/<hand>_right/` | right-hand macro | `right_hand_attach_link` (via wrist adaptor) |
 
 **Attach contract**
 
@@ -89,8 +91,8 @@ base_footprint
   `*_arm_mount_joint` is identity onto that parent, and `*base_joint`
   carries the flange offset. The arm creates `*_hand_attach_link` at the
   wrist.
-- The arm ends in an open `*_hand_attach_link` flange. The stock robot ships
-  without an end effector.
+- Hands hang off `*_hand_attach_link`. The stock full-robot macro inserts a
+  Ø50×30 mm wrist adaptor (`link_*_hand_base`) between flange and palm.
 - Kit meshes use `package://…/meshes/...` URIs hardcoded in each kit.
 
 ```
@@ -100,6 +102,9 @@ robots/
     usd/                   # Isaac Sim USD + ROS 2 layer
   <model>_left_arm/        # left arm kinematics + meshes
   <model>_right_arm/       # right arm kinematics + meshes
+tools/
+  <hand>_left/             # left hand
+  <hand>_right/            # right hand
 launch/view_mipa.launch.py
 rviz/view.rviz
 ```
@@ -179,12 +184,19 @@ of that type. See `robots/<model>/usd/README.md`.
 
 ## Examples
 
-The full-robot macro selects arm kits in this package with `arm_name`. Use
-`none` to omit the arm.
+The full-robot macro selects arm kits in this package with `arm_name`, and
+hand kits from any ROS package with `hand_name` + `hand_pkg`. Use `none` to
+omit a role. Hands require an arm kit so `*_hand_attach_link` exists.
 
 | Arg | Meaning |
 |---|---|
 | `arm_name` | Resolves `robots/<arm_name>_{left,right}_arm/mount.urdf.xacro` in this package (`none` to omit) |
+| `hand_name` | Kit folder name under `tools/` (`none` to omit) |
+| `hand_pkg` | ROS package that owns `tools/<hand_name>_{left,right}/mount.urdf.xacro` (default `neura_mipa_description`) |
+
+New hand kit = those `mount.urdf.xacro` files (plus meshes/macros) in
+`hand_pkg`. The full-robot macro includes them by name; you do not edit the
+model macro. Hand kits own their `package://…` mesh URIs.
 
 The full-robot xacro name is the model id with hyphens turned into
 underscores (folder `mipa-3_8` → macro `mipa_3_8`). Examples below use
@@ -201,18 +213,58 @@ From your own top-level robot xacro, include the **macro** (not the composer):
 </robot>
 ```
 
+### Arms without hands (open flanges)
+
+```xml
+<xacro:MODEL hand_name="none"/>
+```
+
+Or via the composer:
+
+```bash
+xacro $(ros2 pkg prefix --share neura_mipa_description)/robots/<model>/<model>.urdf.xacro \
+  hand_name:=none
+```
+
 ### Platform only (no arms)
 
 ```xml
-<xacro:MODEL arm_name="none"/>
+<xacro:MODEL arm_name="none" hand_name="none"/>
 ```
+
+### Hands from another package
+
+Ship the same layout in your package (must be on the ament index — build and
+`source` that workspace; `hand_pkg` resolves with `$(find)`):
+
+```
+my_hand_description/
+  tools/
+    my_gripper_left/mount.urdf.xacro
+    my_gripper_right/mount.urdf.xacro
+```
+
+Each mount must attach under `left_hand_attach_link` /
+`right_hand_attach_link` and hardcode its own `package://…` mesh paths. Then:
+
+```xml
+<xacro:MODEL hand_name="my_gripper" hand_pkg="my_hand_description"/>
+```
+
+```bash
+xacro $(ros2 pkg prefix --share neura_mipa_description)/robots/<model>/<model>.urdf.xacro \
+  hand_name:=my_gripper hand_pkg:=my_hand_description
+```
+
+Stock hands (`hand_pkg:=neura_mipa_description`) keep relative includes so
+source-tree dumps work without ROS.
 
 ### Future in-repo arm kits
 
 Add `robots/<name>_{left,right}_arm/mount.urdf.xacro`, then:
 
 ```xml
-<xacro:MODEL arm_name="my_arm"/>
+<xacro:MODEL arm_name="my_arm" hand_name="neura_hand"/>
 ```
 
 Out-of-tree **arms** are not selected by name yet: compose them on

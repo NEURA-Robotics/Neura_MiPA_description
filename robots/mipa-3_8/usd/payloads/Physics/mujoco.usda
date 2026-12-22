@@ -179,12 +179,236 @@ over "mipa"
         {
         }
 
+        over "left_index_finger_proximal" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_left_index_intermediate" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_left_index_distal" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "left_middle_finger_proximal" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_left_middle_intermediate" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_left_middle_distal" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "left_ring_finger_proximal" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_left_ring_intermediate" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_left_ring_distal" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "left_pinky_finger_proximal" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_left_pinky_intermediate" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_left_pinky_distal" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "left_thumb_finger_proximal_yaw" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "left_thumb_finger_proximal_pitch" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_left_thumb_intermediate" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_left_thumb_distal" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "right_index_finger_proximal" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_right_index_intermediate" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_right_index_distal" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "right_middle_finger_proximal" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_right_middle_intermediate" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_right_middle_distal" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "right_ring_finger_proximal" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_right_ring_intermediate" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_right_ring_distal" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "right_pinky_finger_proximal" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_right_pinky_intermediate" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_right_pinky_distal" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "right_thumb_finger_proximal_yaw" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "right_thumb_finger_proximal_pitch" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_right_thumb_intermediate" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_right_thumb_distal" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
         def MjcActuator "LFwheel_rojoint_actuator"
         {
             uniform double[] mjc:biasPrm = [0, -17.453292846679688, -0.8726646304130554, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 60
-            uniform double mjc:forceRange:min = -60
+            uniform double mjc:forceRange:max = 45
+            uniform double mjc:forceRange:min = -45
             uniform double[] mjc:gainPrm = [17.453292846679688, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
@@ -207,8 +431,8 @@ over "mipa"
         {
             uniform double[] mjc:biasPrm = [0, -17.453292846679688, -0.8726646304130554, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 60
-            uniform double mjc:forceRange:min = -60
+            uniform double mjc:forceRange:max = 45
+            uniform double mjc:forceRange:min = -45
             uniform double[] mjc:gainPrm = [17.453292846679688, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
@@ -231,8 +455,8 @@ over "mipa"
         {
             uniform double[] mjc:biasPrm = [0, -17.453292846679688, -0.8726646304130554, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 60
-            uniform double mjc:forceRange:min = -60
+            uniform double mjc:forceRange:max = 45
+            uniform double mjc:forceRange:min = -45
             uniform double[] mjc:gainPrm = [17.453292846679688, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
@@ -255,8 +479,8 @@ over "mipa"
         {
             uniform double[] mjc:biasPrm = [0, -17.453292846679688, -0.8726646304130554, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 60
-            uniform double mjc:forceRange:min = -60
+            uniform double mjc:forceRange:max = 45
+            uniform double mjc:forceRange:min = -45
             uniform double[] mjc:gainPrm = [17.453292846679688, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
@@ -453,6 +677,310 @@ over "mipa"
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
             append rel mjc:target = </mipa/Physics/r_joint7>
+        }
+
+        def MjcActuator "left_index_finger_proximal_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.3490658402442932, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 0.699999988079071
+            uniform double mjc:forceRange:min = -0.699999988079071
+            uniform double[] mjc:gainPrm = [0.3490658402442932, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/left_index_finger_proximal>
+        }
+
+        def MjcActuator "mimic_left_index_intermediate_actuator"
+        {
+            uniform double mjc:forceRange:max = 1000000000
+            uniform double mjc:forceRange:min = -1000000000
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/mimic_left_index_intermediate>
+        }
+
+        def MjcActuator "mimic_left_index_distal_actuator"
+        {
+            uniform double mjc:forceRange:max = 1000000000
+            uniform double mjc:forceRange:min = -1000000000
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/mimic_left_index_distal>
+        }
+
+        def MjcActuator "left_middle_finger_proximal_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.3490658402442932, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 0.699999988079071
+            uniform double mjc:forceRange:min = -0.699999988079071
+            uniform double[] mjc:gainPrm = [0.3490658402442932, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/left_middle_finger_proximal>
+        }
+
+        def MjcActuator "mimic_left_middle_intermediate_actuator"
+        {
+            uniform double mjc:forceRange:max = 1000000000
+            uniform double mjc:forceRange:min = -1000000000
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/mimic_left_middle_intermediate>
+        }
+
+        def MjcActuator "mimic_left_middle_distal_actuator"
+        {
+            uniform double mjc:forceRange:max = 1000000000
+            uniform double mjc:forceRange:min = -1000000000
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/mimic_left_middle_distal>
+        }
+
+        def MjcActuator "left_ring_finger_proximal_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.3490658402442932, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 0.699999988079071
+            uniform double mjc:forceRange:min = -0.699999988079071
+            uniform double[] mjc:gainPrm = [0.3490658402442932, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/left_ring_finger_proximal>
+        }
+
+        def MjcActuator "mimic_left_ring_intermediate_actuator"
+        {
+            uniform double mjc:forceRange:max = 1000000000
+            uniform double mjc:forceRange:min = -1000000000
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/mimic_left_ring_intermediate>
+        }
+
+        def MjcActuator "mimic_left_ring_distal_actuator"
+        {
+            uniform double mjc:forceRange:max = 1000000000
+            uniform double mjc:forceRange:min = -1000000000
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/mimic_left_ring_distal>
+        }
+
+        def MjcActuator "left_pinky_finger_proximal_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.3490658402442932, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 0.699999988079071
+            uniform double mjc:forceRange:min = -0.699999988079071
+            uniform double[] mjc:gainPrm = [0.3490658402442932, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/left_pinky_finger_proximal>
+        }
+
+        def MjcActuator "mimic_left_pinky_intermediate_actuator"
+        {
+            uniform double mjc:forceRange:max = 1000000000
+            uniform double mjc:forceRange:min = -1000000000
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/mimic_left_pinky_intermediate>
+        }
+
+        def MjcActuator "mimic_left_pinky_distal_actuator"
+        {
+            uniform double mjc:forceRange:max = 1000000000
+            uniform double mjc:forceRange:min = -1000000000
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/mimic_left_pinky_distal>
+        }
+
+        def MjcActuator "left_thumb_finger_proximal_yaw_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.3490658402442932, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 0.17000000178813934
+            uniform double mjc:forceRange:min = -0.17000000178813934
+            uniform double[] mjc:gainPrm = [0.3490658402442932, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/left_thumb_finger_proximal_yaw>
+        }
+
+        def MjcActuator "left_thumb_finger_proximal_pitch_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.3490658402442932, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 0.699999988079071
+            uniform double mjc:forceRange:min = -0.699999988079071
+            uniform double[] mjc:gainPrm = [0.3490658402442932, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/left_thumb_finger_proximal_pitch>
+        }
+
+        def MjcActuator "mimic_left_thumb_intermediate_actuator"
+        {
+            uniform double mjc:forceRange:max = 1000000000
+            uniform double mjc:forceRange:min = -1000000000
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/mimic_left_thumb_intermediate>
+        }
+
+        def MjcActuator "mimic_left_thumb_distal_actuator"
+        {
+            uniform double mjc:forceRange:max = 1000000000
+            uniform double mjc:forceRange:min = -1000000000
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/mimic_left_thumb_distal>
+        }
+
+        def MjcActuator "right_index_finger_proximal_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.3490658402442932, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 0.699999988079071
+            uniform double mjc:forceRange:min = -0.699999988079071
+            uniform double[] mjc:gainPrm = [0.3490658402442932, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/right_index_finger_proximal>
+        }
+
+        def MjcActuator "mimic_right_index_intermediate_actuator"
+        {
+            uniform double mjc:forceRange:max = 1000000000
+            uniform double mjc:forceRange:min = -1000000000
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/mimic_right_index_intermediate>
+        }
+
+        def MjcActuator "mimic_right_index_distal_actuator"
+        {
+            uniform double mjc:forceRange:max = 1000000000
+            uniform double mjc:forceRange:min = -1000000000
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/mimic_right_index_distal>
+        }
+
+        def MjcActuator "right_middle_finger_proximal_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.3490658402442932, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 0.699999988079071
+            uniform double mjc:forceRange:min = -0.699999988079071
+            uniform double[] mjc:gainPrm = [0.3490658402442932, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/right_middle_finger_proximal>
+        }
+
+        def MjcActuator "mimic_right_middle_intermediate_actuator"
+        {
+            uniform double mjc:forceRange:max = 1000000000
+            uniform double mjc:forceRange:min = -1000000000
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/mimic_right_middle_intermediate>
+        }
+
+        def MjcActuator "mimic_right_middle_distal_actuator"
+        {
+            uniform double mjc:forceRange:max = 1000000000
+            uniform double mjc:forceRange:min = -1000000000
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/mimic_right_middle_distal>
+        }
+
+        def MjcActuator "right_ring_finger_proximal_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.3490658402442932, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 0.699999988079071
+            uniform double mjc:forceRange:min = -0.699999988079071
+            uniform double[] mjc:gainPrm = [0.3490658402442932, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/right_ring_finger_proximal>
+        }
+
+        def MjcActuator "mimic_right_ring_intermediate_actuator"
+        {
+            uniform double mjc:forceRange:max = 1000000000
+            uniform double mjc:forceRange:min = -1000000000
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/mimic_right_ring_intermediate>
+        }
+
+        def MjcActuator "mimic_right_ring_distal_actuator"
+        {
+            uniform double mjc:forceRange:max = 1000000000
+            uniform double mjc:forceRange:min = -1000000000
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/mimic_right_ring_distal>
+        }
+
+        def MjcActuator "right_pinky_finger_proximal_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.3490658402442932, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 0.699999988079071
+            uniform double mjc:forceRange:min = -0.699999988079071
+            uniform double[] mjc:gainPrm = [0.3490658402442932, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/right_pinky_finger_proximal>
+        }
+
+        def MjcActuator "mimic_right_pinky_intermediate_actuator"
+        {
+            uniform double mjc:forceRange:max = 1000000000
+            uniform double mjc:forceRange:min = -1000000000
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/mimic_right_pinky_intermediate>
+        }
+
+        def MjcActuator "mimic_right_pinky_distal_actuator"
+        {
+            uniform double mjc:forceRange:max = 1000000000
+            uniform double mjc:forceRange:min = -1000000000
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/mimic_right_pinky_distal>
+        }
+
+        def MjcActuator "right_thumb_finger_proximal_yaw_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.3490658402442932, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 0.17000000178813934
+            uniform double mjc:forceRange:min = -0.17000000178813934
+            uniform double[] mjc:gainPrm = [0.3490658402442932, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/right_thumb_finger_proximal_yaw>
+        }
+
+        def MjcActuator "right_thumb_finger_proximal_pitch_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.3490658402442932, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 0.699999988079071
+            uniform double mjc:forceRange:min = -0.699999988079071
+            uniform double[] mjc:gainPrm = [0.3490658402442932, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/right_thumb_finger_proximal_pitch>
+        }
+
+        def MjcActuator "mimic_right_thumb_intermediate_actuator"
+        {
+            uniform double mjc:forceRange:max = 1000000000
+            uniform double mjc:forceRange:min = -1000000000
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/mimic_right_thumb_intermediate>
+        }
+
+        def MjcActuator "mimic_right_thumb_distal_actuator"
+        {
+            uniform double mjc:forceRange:max = 1000000000
+            uniform double mjc:forceRange:min = -1000000000
+            custom rel mjc:target
+            append rel mjc:target = </mipa/Physics/mimic_right_thumb_distal>
         }
     }
 }

@@ -33,12 +33,44 @@ over "mipa" (
         </mipa/Physics/l_joint5>,
         </mipa/Physics/l_joint6>,
         </mipa/Physics/l_joint7>,
+        </mipa/Physics/left_index_finger_proximal>,
+        </mipa/Physics/left_middle_finger_proximal>,
+        </mipa/Physics/left_ring_finger_proximal>,
+        </mipa/Physics/left_pinky_finger_proximal>,
+        </mipa/Physics/left_thumb_finger_proximal_yaw>,
+        </mipa/Physics/mimic_left_index_intermediate>,
+        </mipa/Physics/mimic_left_index_distal>,
+        </mipa/Physics/mimic_left_middle_intermediate>,
+        </mipa/Physics/mimic_left_middle_distal>,
+        </mipa/Physics/mimic_left_ring_intermediate>,
+        </mipa/Physics/mimic_left_ring_distal>,
+        </mipa/Physics/mimic_left_pinky_intermediate>,
+        </mipa/Physics/mimic_left_pinky_distal>,
+        </mipa/Physics/left_thumb_finger_proximal_pitch>,
+        </mipa/Physics/mimic_left_thumb_intermediate>,
+        </mipa/Physics/mimic_left_thumb_distal>,
         </mipa/Physics/r_joint2>,
         </mipa/Physics/r_joint3>,
         </mipa/Physics/r_joint4>,
         </mipa/Physics/r_joint5>,
         </mipa/Physics/r_joint6>,
         </mipa/Physics/r_joint7>,
+        </mipa/Physics/right_index_finger_proximal>,
+        </mipa/Physics/right_middle_finger_proximal>,
+        </mipa/Physics/right_ring_finger_proximal>,
+        </mipa/Physics/right_pinky_finger_proximal>,
+        </mipa/Physics/right_thumb_finger_proximal_yaw>,
+        </mipa/Physics/mimic_right_index_intermediate>,
+        </mipa/Physics/mimic_right_index_distal>,
+        </mipa/Physics/mimic_right_middle_intermediate>,
+        </mipa/Physics/mimic_right_middle_distal>,
+        </mipa/Physics/mimic_right_ring_intermediate>,
+        </mipa/Physics/mimic_right_ring_distal>,
+        </mipa/Physics/mimic_right_pinky_intermediate>,
+        </mipa/Physics/mimic_right_pinky_distal>,
+        </mipa/Physics/right_thumb_finger_proximal_pitch>,
+        </mipa/Physics/mimic_right_thumb_intermediate>,
+        </mipa/Physics/mimic_right_thumb_distal>,
     ]
     prepend rel isaac:physics:robotLinks = [
         </mipa/Geometry/base_footprint>,
@@ -58,6 +90,22 @@ over "mipa" (
         </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3/l_link4/l_link5>,
         </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3/l_link4/l_link5/l_link6>,
         </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3/l_link4/l_link5/l_link6/l_link7>,
+        </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3/l_link4/l_link5/l_link6/l_link7/left_index_mcp_link>,
+        </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3/l_link4/l_link5/l_link6/l_link7/left_index_mcp_link/left_index_pip_link>,
+        </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3/l_link4/l_link5/l_link6/l_link7/left_index_mcp_link/left_index_pip_link/left_index_dip_link>,
+        </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3/l_link4/l_link5/l_link6/l_link7/left_middle_mcp_link>,
+        </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3/l_link4/l_link5/l_link6/l_link7/left_middle_mcp_link/left_middle_pip_link>,
+        </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3/l_link4/l_link5/l_link6/l_link7/left_middle_mcp_link/left_middle_pip_link/left_middle_dip_link>,
+        </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3/l_link4/l_link5/l_link6/l_link7/left_ring_mcp_link>,
+        </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3/l_link4/l_link5/l_link6/l_link7/left_ring_mcp_link/left_ring_pip_link>,
+        </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3/l_link4/l_link5/l_link6/l_link7/left_ring_mcp_link/left_ring_pip_link/left_ring_dip_link>,
+        </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3/l_link4/l_link5/l_link6/l_link7/left_pinky_mcp_link>,
+        </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3/l_link4/l_link5/l_link6/l_link7/left_pinky_mcp_link/left_pinky_pip_link>,
+        </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3/l_link4/l_link5/l_link6/l_link7/left_pinky_mcp_link/left_pinky_pip_link/left_pinky_dip_link>,
+        </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3/l_link4/l_link5/l_link6/l_link7/left_thumb_abduction_link>,
+        </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3/l_link4/l_link5/l_link6/l_link7/left_thumb_abduction_link/left_thumb_mcp_link>,
+        </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3/l_link4/l_link5/l_link6/l_link7/left_thumb_abduction_link/left_thumb_mcp_link/left_thumb_pip_link>,
+        </mipa/Geometry/base_footprint/slide_link/l_link1/l_link2/l_link3/l_link4/l_link5/l_link6/l_link7/left_thumb_abduction_link/left_thumb_mcp_link/left_thumb_pip_link/left_thumb_dip_link>,
         </mipa/Geometry/base_footprint/slide_link/r_link1>,
         </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2>,
         </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3>,
@@ -65,6 +113,22 @@ over "mipa" (
         </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3/r_link4/r_link5>,
         </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3/r_link4/r_link5/r_link6>,
         </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3/r_link4/r_link5/r_link6/r_link7>,
+        </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3/r_link4/r_link5/r_link6/r_link7/right_index_mcp_link>,
+        </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3/r_link4/r_link5/r_link6/r_link7/right_index_mcp_link/right_index_pip_link>,
+        </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3/r_link4/r_link5/r_link6/r_link7/right_index_mcp_link/right_index_pip_link/right_index_dip_link>,
+        </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3/r_link4/r_link5/r_link6/r_link7/right_middle_mcp_link>,
+        </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3/r_link4/r_link5/r_link6/r_link7/right_middle_mcp_link/right_middle_pip_link>,
+        </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3/r_link4/r_link5/r_link6/r_link7/right_middle_mcp_link/right_middle_pip_link/right_middle_dip_link>,
+        </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3/r_link4/r_link5/r_link6/r_link7/right_ring_mcp_link>,
+        </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3/r_link4/r_link5/r_link6/r_link7/right_ring_mcp_link/right_ring_pip_link>,
+        </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3/r_link4/r_link5/r_link6/r_link7/right_ring_mcp_link/right_ring_pip_link/right_ring_dip_link>,
+        </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3/r_link4/r_link5/r_link6/r_link7/right_pinky_mcp_link>,
+        </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3/r_link4/r_link5/r_link6/r_link7/right_pinky_mcp_link/right_pinky_pip_link>,
+        </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3/r_link4/r_link5/r_link6/r_link7/right_pinky_mcp_link/right_pinky_pip_link/right_pinky_dip_link>,
+        </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3/r_link4/r_link5/r_link6/r_link7/right_thumb_abduction_link>,
+        </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3/r_link4/r_link5/r_link6/r_link7/right_thumb_abduction_link/right_thumb_mcp_link>,
+        </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3/r_link4/r_link5/r_link6/r_link7/right_thumb_abduction_link/right_thumb_mcp_link/right_thumb_pip_link>,
+        </mipa/Geometry/base_footprint/slide_link/r_link1/r_link2/r_link3/r_link4/r_link5/r_link6/r_link7/right_thumb_abduction_link/right_thumb_mcp_link/right_thumb_pip_link/right_thumb_dip_link>,
     ]
     token isaac:robotType = "Mobile Manipulators"
 
@@ -150,6 +214,91 @@ over "mipa" (
                                             prepend apiSchemas = ["IsaacLinkAPI"]
                                         )
                                         {
+                                            over "left_index_mcp_link" (
+                                                prepend apiSchemas = ["IsaacLinkAPI"]
+                                            )
+                                            {
+                                                over "left_index_pip_link" (
+                                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                                )
+                                                {
+                                                    over "left_index_dip_link" (
+                                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                                    )
+                                                    {
+                                                    }
+                                                }
+                                            }
+
+                                            over "left_middle_mcp_link" (
+                                                prepend apiSchemas = ["IsaacLinkAPI"]
+                                            )
+                                            {
+                                                over "left_middle_pip_link" (
+                                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                                )
+                                                {
+                                                    over "left_middle_dip_link" (
+                                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                                    )
+                                                    {
+                                                    }
+                                                }
+                                            }
+
+                                            over "left_ring_mcp_link" (
+                                                prepend apiSchemas = ["IsaacLinkAPI"]
+                                            )
+                                            {
+                                                over "left_ring_pip_link" (
+                                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                                )
+                                                {
+                                                    over "left_ring_dip_link" (
+                                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                                    )
+                                                    {
+                                                    }
+                                                }
+                                            }
+
+                                            over "left_pinky_mcp_link" (
+                                                prepend apiSchemas = ["IsaacLinkAPI"]
+                                            )
+                                            {
+                                                over "left_pinky_pip_link" (
+                                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                                )
+                                                {
+                                                    over "left_pinky_dip_link" (
+                                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                                    )
+                                                    {
+                                                    }
+                                                }
+                                            }
+
+                                            over "left_thumb_abduction_link" (
+                                                prepend apiSchemas = ["IsaacLinkAPI"]
+                                            )
+                                            {
+                                                over "left_thumb_mcp_link" (
+                                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                                )
+                                                {
+                                                    over "left_thumb_pip_link" (
+                                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                                    )
+                                                    {
+                                                        over "left_thumb_dip_link" (
+                                                            prepend apiSchemas = ["IsaacLinkAPI"]
+                                                        )
+                                                        {
+                                                        }
+                                                    }
+                                                }
+                                            }
+
                                             over "left_arm_cam_color_optical_frame" (
                                                 prepend apiSchemas = ["IsaacSiteAPI"]
                                             )
@@ -191,6 +340,91 @@ over "mipa" (
                                             prepend apiSchemas = ["IsaacLinkAPI"]
                                         )
                                         {
+                                            over "right_index_mcp_link" (
+                                                prepend apiSchemas = ["IsaacLinkAPI"]
+                                            )
+                                            {
+                                                over "right_index_pip_link" (
+                                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                                )
+                                                {
+                                                    over "right_index_dip_link" (
+                                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                                    )
+                                                    {
+                                                    }
+                                                }
+                                            }
+
+                                            over "right_middle_mcp_link" (
+                                                prepend apiSchemas = ["IsaacLinkAPI"]
+                                            )
+                                            {
+                                                over "right_middle_pip_link" (
+                                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                                )
+                                                {
+                                                    over "right_middle_dip_link" (
+                                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                                    )
+                                                    {
+                                                    }
+                                                }
+                                            }
+
+                                            over "right_ring_mcp_link" (
+                                                prepend apiSchemas = ["IsaacLinkAPI"]
+                                            )
+                                            {
+                                                over "right_ring_pip_link" (
+                                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                                )
+                                                {
+                                                    over "right_ring_dip_link" (
+                                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                                    )
+                                                    {
+                                                    }
+                                                }
+                                            }
+
+                                            over "right_pinky_mcp_link" (
+                                                prepend apiSchemas = ["IsaacLinkAPI"]
+                                            )
+                                            {
+                                                over "right_pinky_pip_link" (
+                                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                                )
+                                                {
+                                                    over "right_pinky_dip_link" (
+                                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                                    )
+                                                    {
+                                                    }
+                                                }
+                                            }
+
+                                            over "right_thumb_abduction_link" (
+                                                prepend apiSchemas = ["IsaacLinkAPI"]
+                                            )
+                                            {
+                                                over "right_thumb_mcp_link" (
+                                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                                )
+                                                {
+                                                    over "right_thumb_pip_link" (
+                                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                                    )
+                                                    {
+                                                        over "right_thumb_dip_link" (
+                                                            prepend apiSchemas = ["IsaacLinkAPI"]
+                                                        )
+                                                        {
+                                                        }
+                                                    }
+                                                }
+                                            }
+
                                             over "right_arm_cam_color_optical_frame" (
                                                 prepend apiSchemas = ["IsaacSiteAPI"]
                                             )
@@ -378,6 +612,198 @@ over "mipa" (
         }
 
         over "r_joint7" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_index_finger_proximal" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_left_index_intermediate" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_left_index_distal" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_middle_finger_proximal" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_left_middle_intermediate" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_left_middle_distal" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_ring_finger_proximal" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_left_ring_intermediate" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_left_ring_distal" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_pinky_finger_proximal" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_left_pinky_intermediate" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_left_pinky_distal" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_thumb_finger_proximal_yaw" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_thumb_finger_proximal_pitch" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_left_thumb_intermediate" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_left_thumb_distal" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_index_finger_proximal" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_right_index_intermediate" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_right_index_distal" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_middle_finger_proximal" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_right_middle_intermediate" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_right_middle_distal" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_ring_finger_proximal" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_right_ring_intermediate" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_right_ring_distal" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_pinky_finger_proximal" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_right_pinky_intermediate" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_right_pinky_distal" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_thumb_finger_proximal_yaw" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_thumb_finger_proximal_pitch" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_right_thumb_intermediate" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "mimic_right_thumb_distal" (
             prepend apiSchemas = ["IsaacJointAPI"]
         )
         {

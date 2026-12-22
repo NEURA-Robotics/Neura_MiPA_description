@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="neura_hand_right">
+  <xacro:macro name="neura_hand_right" params="palm_link:=right_palm_link index_dip_link:=right_index_dip_link index_mcp_link:=right_index_mcp_link index_pip_link:=right_index_pip_link middle_dip_link:=right_middle_dip_link middle_mcp_link:=right_middle_mcp_link middle_pip_link:=right_middle_pip_link pinky_dip_link:=right_pinky_dip_link pinky_mcp_link:=right_pinky_mcp_link pinky_pip_link:=right_pinky_pip_link ring_dip_link:=right_ring_dip_link ring_mcp_link:=right_ring_mcp_link ring_pip_link:=right_ring_pip_link thumb_dip_link:=right_thumb_dip_link thumb_mcp_link:=right_thumb_mcp_link thumb_pip_link:=right_thumb_pip_link thumb_abduction_link:=right_thumb_abduction_link joint_index_mcp:=joint_index_mcp joint_index_pip:=joint_index_pip joint_index_dip:=joint_index_dip joint_middle_mcp:=joint_middle_mcp joint_middle_pip:=joint_middle_pip joint_middle_dip:=joint_middle_dip joint_ring_mcp:=joint_ring_mcp joint_ring_pip:=joint_ring_pip joint_ring_dip:=joint_ring_dip joint_pinky_mcp:=joint_pinky_mcp joint_pinky_pip:=joint_pinky_pip joint_pinky_dip:=joint_pinky_dip joint_thumb_cmc_abduction:=joint_thumb_cmc_abduction joint_thumb_cmc_flexion:=joint_thumb_cmc_flexion joint_thumb_pip:=joint_thumb_pip joint_thumb_dip:=joint_thumb_dip">
+  <link name="${palm_link}">
+      <inertial>
+        <origin xyz="-0.010192728 0.003433966 0.052793664" rpy="0 0 0"/>
+        <mass value="0.479000"/>
+        <inertia ixx="0.000608808" ixy="-0.000006239" ixz="0.000037292" iyy="0.000411357" iyz="-0.000022042" izz="0.000307700"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="-3.141592653 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/visual/palm_link.glb"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="-3.141592653 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/collision/palm_link_convex_hull.obj"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="${index_dip_link}">
+      <inertial>
+        <origin xyz="0.005600088 0.000173077 0.009534031" rpy="0 0 0"/>
+        <mass value="0.010000"/>
+        <inertia ixx="0.000000802" ixy="0.000000000" ixz="0.000000000" iyy="0.000000797" iyz="0.000000027" izz="0.000000279"/>
+      </inertial>
+      <visual>
+        <origin xyz="0.0056 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/visual/finger_index_dip_link.glb"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.0056 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/collision/finger_index_dip_link_convex_hull.obj"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="${index_mcp_link}">
+      <inertial>
+        <origin xyz="0.006064607 0.002068377 0.021985750" rpy="0 0 0"/>
+        <mass value="0.020000"/>
+        <inertia ixx="0.000003697" ixy="0.000000002" ixz="0.000000011" iyy="0.000003801" iyz="-0.000000575" izz="0.000001194"/>
+      </inertial>
+      <visual>
+        <origin xyz="0.006 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/visual/finger_index_mcp_link.glb"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.006 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/collision/finger_index_mcp_link_convex_hull.obj"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="${index_pip_link}">
+      <inertial>
+        <origin xyz="0.005915592 -0.000169908 0.013055334" rpy="0 0 0"/>
+        <mass value="0.013000"/>
+        <inertia ixx="0.000001201" ixy="0.000000003" ixz="0.000000007" iyy="0.000001273" iyz="-0.000000038" izz="0.000000532"/>
+      </inertial>
+      <visual>
+        <origin xyz="0.0058 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/visual/finger_index_pip_link.glb"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.0058 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/collision/finger_index_pip_link_convex_hull.obj"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="${middle_dip_link}">
+      <inertial>
+        <origin xyz="0.005600088 0.000173077 0.009534031" rpy="0 0 0"/>
+        <mass value="0.010000"/>
+        <inertia ixx="0.000000802" ixy="0.000000000" ixz="0.000000000" iyy="0.000000797" iyz="0.000000027" izz="0.000000279"/>
+      </inertial>
+      <visual>
+        <origin xyz="0.0056 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/visual/finger_middle_dip_link.glb"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.0056 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/collision/finger_middle_dip_link_convex_hull.obj"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="${middle_mcp_link}">
+      <inertial>
+        <origin xyz="0.006064607 0.002068377 0.021985750" rpy="0 0 0"/>
+        <mass value="0.020000"/>
+        <inertia ixx="0.000003697" ixy="0.000000002" ixz="0.000000011" iyy="0.000003801" iyz="-0.000000575" izz="0.000001194"/>
+      </inertial>
+      <visual>
+        <origin xyz="0.006 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/visual/finger_middle_mcp_link_v2.glb"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.006 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/collision/finger_middle_mcp_link_v2_convex_hull.obj"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="${middle_pip_link}">
+      <inertial>
+        <origin xyz="0.005915592 -0.000169908 0.013055334" rpy="0 0 0"/>
+        <mass value="0.013000"/>
+        <inertia ixx="0.000001201" ixy="0.000000003" ixz="0.000000007" iyy="0.000001273" iyz="-0.000000038" izz="0.000000532"/>
+      </inertial>
+      <visual>
+        <origin xyz="0.0058 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/visual/finger_middle_pip_link.glb"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.0058 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/collision/finger_middle_pip_link_convex_hull.obj"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="${pinky_dip_link}">
+      <inertial>
+        <origin xyz="0.005600088 0.000173077 0.009534031" rpy="0 0 0"/>
+        <mass value="0.010000"/>
+        <inertia ixx="0.000000802" ixy="0.000000000" ixz="0.000000000" iyy="0.000000797" iyz="0.000000027" izz="0.000000279"/>
+      </inertial>
+      <visual>
+        <origin xyz="0.0056 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/visual/finger_pinky_dip_link.glb"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.0056 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/collision/finger_pinky_dip_link_convex_hull.obj"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="${pinky_mcp_link}">
+      <inertial>
+        <origin xyz="0.006064607 0.002068377 0.021985750" rpy="0 0 0"/>
+        <mass value="0.020000"/>
+        <inertia ixx="0.000003697" ixy="0.000000002" ixz="0.000000011" iyy="0.000003801" iyz="-0.000000575" izz="0.000001194"/>
+      </inertial>
+      <visual>
+        <origin xyz="0.006 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/visual/finger_pinky_mcp_link.glb"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.006 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/collision/finger_pinky_mcp_link_convex_hull.obj"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="${pinky_pip_link}">
+      <inertial>
+        <origin xyz="0.005915592 -0.000169908 0.013055334" rpy="0 0 0"/>
+        <mass value="0.013000"/>
+        <inertia ixx="0.000001201" ixy="0.000000003" ixz="0.000000007" iyy="0.000001273" iyz="-0.000000038" izz="0.000000532"/>
+      </inertial>
+      <visual>
+        <origin xyz="0.0058 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/visual/finger_pinky_pip_link.glb"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.0058 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/collision/finger_pinky_pip_link_convex_hull.obj"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="${ring_dip_link}">
+      <inertial>
+        <origin xyz="0.005600088 0.000173077 0.009534031" rpy="0 0 0"/>
+        <mass value="0.010000"/>
+        <inertia ixx="0.000000802" ixy="0.000000000" ixz="0.000000000" iyy="0.000000797" iyz="0.000000027" izz="0.000000279"/>
+      </inertial>
+      <visual>
+        <origin xyz="0.0056 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/visual/finger_ring_dip_link.glb"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.0056 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/collision/finger_ring_dip_link_convex_hull.obj"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="${ring_mcp_link}">
+      <inertial>
+        <origin xyz="0.006064607 0.002068377 0.021985750" rpy="0 0 0"/>
+        <mass value="0.020000"/>
+        <inertia ixx="0.000003697" ixy="0.000000002" ixz="0.000000011" iyy="0.000003801" iyz="-0.000000575" izz="0.000001194"/>
+      </inertial>
+      <visual>
+        <origin xyz="0.006 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/visual/finger_ring_mcp_link.glb"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.006 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/collision/finger_ring_mcp_link_convex_hull.obj"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="${ring_pip_link}">
+      <inertial>
+        <origin xyz="0.005915592 -0.000169908 0.013055334" rpy="0 0 0"/>
+        <mass value="0.013000"/>
+        <inertia ixx="0.000001201" ixy="0.000000003" ixz="0.000000007" iyy="0.000001273" iyz="-0.000000038" izz="0.000000532"/>
+      </inertial>
+      <visual>
+        <origin xyz="0.0058 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/visual/finger_ring_pip_link.glb"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0.0058 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/collision/finger_ring_pip_link_convex_hull.obj"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="${thumb_dip_link}">
+      <inertial>
+        <origin xyz="-0.005599912 0.000173077 0.009534031" rpy="0 0 0"/>
+        <mass value="0.010000"/>
+        <inertia ixx="0.000000802" ixy="0.000000000" ixz="0.000000000" iyy="0.000000797" iyz="0.000000027" izz="0.000000279"/>
+      </inertial>
+      <visual>
+        <origin xyz="-0.0056 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/visual/finger_thumb_dip_link.glb"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="-0.0056 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/collision/finger_thumb_dip_link_convex_hull.obj"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="${thumb_mcp_link}">
+      <inertial>
+        <origin xyz="-0.005935393 0.002068377 0.021985750" rpy="0 0 0"/>
+        <mass value="0.020000"/>
+        <inertia ixx="0.000003697" ixy="0.000000002" ixz="0.000000011" iyy="0.000003801" iyz="-0.000000575" izz="0.000001194"/>
+      </inertial>
+      <visual>
+        <origin xyz="-0.006 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/visual/finger_thumb_mcp_link.glb"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="-0.006 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/collision/finger_thumb_mcp_link_convex_hull.obj"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="${thumb_pip_link}">
+      <inertial>
+        <origin xyz="-0.005684408 -0.000169908 0.013055334" rpy="0 0 0"/>
+        <mass value="0.013000"/>
+        <inertia ixx="0.000001201" ixy="0.000000003" ixz="0.000000007" iyy="0.000001273" iyz="-0.000000038" izz="0.000000532"/>
+      </inertial>
+      <visual>
+        <origin xyz="-0.0058 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/visual/finger_thumb_pip_link.glb"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="-0.0058 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/collision/finger_thumb_pip_link_convex_hull.obj"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="${thumb_abduction_link}">
+      <inertial>
+        <origin xyz="-0.028088728 0.001796553 -0.002982625" rpy="0 0 0"/>
+        <mass value="0.038000"/>
+        <inertia ixx="0.000002349" ixy="0.000000075" ixz="-0.000000130" iyy="0.000003938" iyz="0.000000094" izz="0.000003838"/>
+      </inertial>
+      <visual>
+        <origin xyz="-0.0405 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/visual/thumb_abduction_link.glb"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="-0.0405 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://neura_mipa_description/tools/neura_hand_right/meshes/collision/thumb_abduction_link_convex_hull.obj"/>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${joint_index_mcp}" type="revolute">
+      <origin xyz="-0.005 0.027 0.1015" rpy="0.026179939 0 1.570796327"/>
+      <axis xyz="1 0 0"/>
+      <parent link="${palm_link}"/>
+      <child link="${index_mcp_link}"/>
+      <limit lower="0" upper="1.570796327" effort="0.7" velocity="1.5"/>
+      <dynamics damping="0" friction="0"/>
+    </joint>
+    <joint name="${joint_index_pip}" type="revolute">
+      <origin xyz="0.0002 0.004 0.044" rpy="-0.044038031 0 0"/>
+      <axis xyz="1 0 0"/>
+      <parent link="${index_mcp_link}"/>
+      <child link="${index_pip_link}"/>
+      <limit lower="0" upper="1.687523947" effort="1e+09" velocity="1.611466667"/>
+      <mimic joint="${joint_index_mcp}" multiplier="1.074311111" offset="0.0"/>
+      <dynamics damping="0" friction="0"/>
+    </joint>
+    <joint name="${joint_index_dip}" type="revolute">
+      <origin xyz="0.0002 0 0.028" rpy="0.017858092 0 0"/>
+      <axis xyz="1 0 0"/>
+      <parent link="${index_pip_link}"/>
+      <child link="${index_dip_link}"/>
+      <limit lower="0" upper="1.371357553" effort="1e+09" velocity="1.309549999"/>
+      <mimic joint="${joint_index_mcp}" multiplier="0.873033333" offset="0.0"/>
+      <dynamics damping="0" friction="0"/>
+    </joint>
+    <joint name="${joint_middle_mcp}" type="revolute">
+      <origin xyz="-0.0075 0.005 0.1065" rpy="0.026179939 0 1.570796327"/>
+      <axis xyz="1 0 0"/>
+      <parent link="${palm_link}"/>
+      <child link="${middle_mcp_link}"/>
+      <limit lower="0" upper="1.570796327" effort="0.7" velocity="1.5"/>
+      <dynamics damping="0" friction="0"/>
+    </joint>
+    <joint name="${joint_middle_pip}" type="revolute">
+      <origin xyz="0.0002 0.004 0.044" rpy="-0.044038031 0 0"/>
+      <axis xyz="1 0 0"/>
+      <parent link="${middle_mcp_link}"/>
+      <child link="${middle_pip_link}"/>
+      <limit lower="0" upper="1.687523947" effort="1e+09" velocity="1.611466667"/>
+      <mimic joint="${joint_middle_mcp}" multiplier="1.074311111" offset="0.0"/>
+      <dynamics damping="0" friction="0"/>
+    </joint>
+    <joint name="${joint_middle_dip}" type="revolute">
+      <origin xyz="0.0002 0 0.028" rpy="0.017854718 0 0"/>
+      <axis xyz="1 0 0"/>
+      <parent link="${middle_pip_link}"/>
+      <child link="${middle_dip_link}"/>
+      <limit lower="0" upper="1.371357553" effort="1e+09" velocity="1.309549999"/>
+      <mimic joint="${joint_middle_mcp}" multiplier="0.873033333" offset="0.0"/>
+      <dynamics damping="0" friction="0"/>
+    </joint>
+    <joint name="${joint_ring_mcp}" type="revolute">
+      <origin xyz="-0.0075 -0.017 0.0975" rpy="0.026179939 0 1.570796327"/>
+      <axis xyz="1 0 0"/>
+      <parent link="${palm_link}"/>
+      <child link="${ring_mcp_link}"/>
+      <limit lower="0" upper="1.570796327" effort="0.7" velocity="1.5"/>
+      <dynamics damping="0" friction="0"/>
+    </joint>
+    <joint name="${joint_ring_pip}" type="revolute">
+      <origin xyz="0.0002 0.004 0.044" rpy="-0.044038031 0 0"/>
+      <axis xyz="1 0 0"/>
+      <parent link="${ring_mcp_link}"/>
+      <child link="${ring_pip_link}"/>
+      <limit lower="0" upper="1.687523947" effort="1e+09" velocity="1.611466667"/>
+      <mimic joint="${joint_ring_mcp}" multiplier="1.074311111" offset="0.0"/>
+      <dynamics damping="0" friction="0"/>
+    </joint>
+    <joint name="${joint_ring_dip}" type="revolute">
+      <origin xyz="0.0002 0 0.028" rpy="0.017854718 0 0"/>
+      <axis xyz="1 0 0"/>
+      <parent link="${ring_pip_link}"/>
+      <child link="${ring_dip_link}"/>
+      <limit lower="0" upper="1.371357553" effort="1e+09" velocity="1.309549999"/>
+      <mimic joint="${joint_ring_mcp}" multiplier="0.873033333" offset="0.0"/>
+      <dynamics damping="0" friction="0"/>
+    </joint>
+    <joint name="${joint_pinky_mcp}" type="revolute">
+      <origin xyz="-0.005 -0.039 0.0895" rpy="0.026179939 0 1.570796327"/>
+      <axis xyz="1 0 0"/>
+      <parent link="${palm_link}"/>
+      <child link="${pinky_mcp_link}"/>
+      <limit lower="0" upper="1.570796327" effort="0.7" velocity="1.5"/>
+      <dynamics damping="0" friction="0"/>
+    </joint>
+    <joint name="${joint_pinky_pip}" type="revolute">
+      <origin xyz="0.0002 0.004 0.044" rpy="-0.044038031 0 0"/>
+      <axis xyz="1 0 0"/>
+      <parent link="${pinky_mcp_link}"/>
+      <child link="${pinky_pip_link}"/>
+      <limit lower="0" upper="1.687523947" effort="1e+09" velocity="1.611466667"/>
+      <mimic joint="${joint_pinky_mcp}" multiplier="1.074311111" offset="0.0"/>
+      <dynamics damping="0" friction="0"/>
+    </joint>
+    <joint name="${joint_pinky_dip}" type="revolute">
+      <origin xyz="0.0002 0 0.028" rpy="0.017854718 0 0"/>
+      <axis xyz="1 0 0"/>
+      <parent link="${pinky_pip_link}"/>
+      <child link="${pinky_dip_link}"/>
+      <limit lower="0" upper="1.371357553" effort="1e+09" velocity="1.309549999"/>
+      <mimic joint="${joint_pinky_mcp}" multiplier="0.873033333" offset="0.0"/>
+      <dynamics damping="0" friction="0"/>
+    </joint>
+    <joint name="${joint_thumb_cmc_abduction}" type="revolute">
+      <origin xyz="0.006 0.02375 0.0605" rpy="0.849043476 -1.570796327 0.000000000"/>
+      <axis xyz="-1 0 0"/>
+      <parent link="${palm_link}"/>
+      <child link="${thumb_abduction_link}"/>
+      <limit lower="0" upper="1.710422667" effort="0.17" velocity="6.350806452"/>
+      <dynamics damping="0" friction="0"/>
+    </joint>
+    <joint name="${joint_thumb_cmc_flexion}" type="revolute">
+      <origin xyz="-0.028 0.001140128 -0.013547698" rpy="-2.572091719 0.541027497 -1.570796327"/>
+      <axis xyz="1 0 0"/>
+      <parent link="${thumb_abduction_link}"/>
+      <child link="${thumb_mcp_link}"/>
+      <limit lower="0" upper="0.698023490" effort="0.7" velocity="1.5"/>
+      <dynamics damping="0" friction="0"/>
+    </joint>
+    <joint name="${joint_thumb_pip}" type="revolute">
+      <origin xyz="-0.0002 0.004 0.044" rpy="-0.044038031 0 0"/>
+      <axis xyz="1 0 0"/>
+      <parent link="${thumb_mcp_link}"/>
+      <child link="${thumb_pip_link}"/>
+      <limit lower="0" upper="0.640675462" effort="1e+09" velocity="1.376763397"/>
+      <mimic joint="${joint_thumb_cmc_flexion}" multiplier="0.917842265" offset="0.0"/>
+      <dynamics damping="0" friction="0"/>
+    </joint>
+    <joint name="${joint_thumb_dip}" type="revolute">
+      <origin xyz="-0.0002 0 0.028" rpy="0.017858092 0 0"/>
+      <axis xyz="1 0 0"/>
+      <parent link="${thumb_pip_link}"/>
+      <child link="${thumb_dip_link}"/>
+      <limit lower="0" upper="0.730507558" effort="1e+09" velocity="1.569805819"/>
+      <mimic joint="${joint_thumb_cmc_flexion}" multiplier="1.046537213" offset="0.0"/>
+      <dynamics damping="0" friction="0"/>
+    </joint>
+  </xacro:macro>
+</robot>
